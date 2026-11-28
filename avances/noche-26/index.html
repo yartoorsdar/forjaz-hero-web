@@ -1,0 +1,1014 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Noche del 26 de noviembre · Forjaz Hero</title>
+<meta name="description" content="Noche terminada, todo validado: mazmorra con jefe, misiones, mascotas, talentos con arte propio, forja y una ciudad élfica más viva.">
+<meta name="theme-color" content="#110e0b">
+<link rel="icon" href="/assets/img/icon-192.png" type="image/png">
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+
+/* Diseño: libro de forja oscuro. Una columna de lectura, cabeceras de sección como placas de hierro con remache, estado por color de brasa. */
+:root{
+  color-scheme: dark;
+  --bg:#110f0d; --panel:#1b1814; --panel-2:#231f1a; --line:#3a3128; --fg:#e9e1d4; --muted:#a99c89;
+  --gold:#d6a64f; --ember:#e0662c; --ok:#6fbf73; --verif:#6aa7d8; --pend:#e3b341; --curso:#e0662c;
+  --display:"Cinzel", "Trajan Pro", Georgia, serif;
+  --body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", Consolas, monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 48px}
+.wrap{max-width:900px;margin:0 auto}
+a{color:var(--gold)}
+code,.mono{font-family:var(--mono);font-size:.82em;background:var(--panel-2);border:1px solid var(--line);border-radius:4px;padding:0 .3em;overflow-wrap:anywhere}
+header.hero{margin-top:calc(-1 * env(safe-area-inset-top, 0px));padding-top:calc(env(safe-area-inset-top, 0px) + 2.2rem);padding-bottom:1.6rem;
+  background:radial-gradient(120% 80% at 50% 0%, #3a1f10 0%, var(--bg) 70%);margin-left:calc(-1 * max(16px, env(safe-area-inset-left, 0px)));margin-right:calc(-1 * max(16px, env(safe-area-inset-right, 0px)))}
+header.hero .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ember)}
+h1{font-family:var(--display);font-size:clamp(1.8rem,6vw,2.8rem);line-height:1.15;margin:.3rem 0 .6rem;color:var(--gold);text-wrap:balance}
+h2{font-family:var(--display);font-size:1.35rem;line-height:1.25;margin:0;color:var(--gold);text-wrap:balance}
+h3{font-family:var(--display);font-size:1.05rem;color:var(--fg);margin:1.4rem 0 .4rem;letter-spacing:.02em}
+p{margin:.5rem 0}
+.lead{color:var(--muted);max-width:65ch}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:1.2rem}
+.summary div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.7rem .8rem}
+.summary b{display:block;font-family:var(--display);font-size:1.3rem;color:var(--fg)}
+.summary span{font-size:.85rem;color:var(--muted)}
+nav.toc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem;margin:1.4rem 0}
+nav.toc h2{font-size:1rem;margin-bottom:.5rem}
+nav.toc ol{margin:0;padding-left:1.4rem;columns:2 260px;column-gap:1.6rem}
+nav.toc li{break-inside:avoid;margin:.15rem 0}
+nav.toc a{text-decoration:none;color:var(--fg)}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--gold);text-decoration:underline}
+.tag{display:inline-block;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;padding:1px 6px;border-radius:3px;margin-left:.35rem;vertical-align:2px;border:1px solid currentColor}
+.t-ok{color:var(--ok)} .t-ver{color:var(--verif)} .t-pend{color:var(--pend)} .t-curso{color:var(--curso)}
+section{margin-top:2.6rem;scroll-margin-top:12px}
+.plate{display:flex;align-items:center;gap:.7rem;padding:.65rem .9rem;background:linear-gradient(180deg,#2a241d,#1d1915);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:4px}
+.plate .rivet{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f2d18c,#7a5a24);flex:none}
+.plate .num{font-family:var(--mono);color:var(--muted);font-size:.8rem;margin-left:auto}
+.estado{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:1rem 0}
+.estado>div{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:6px;padding:.6rem .85rem;min-width:0}
+.estado h4{margin:0 0 .3rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.estado ul{margin:0;padding-left:1.1rem;font-size:.95rem}
+.estado li{margin:.2rem 0}
+.c-ok{--c:var(--ok)} .c-ver{--c:var(--verif)} .c-pend{--c:var(--pend)} .c-curso{--c:var(--curso)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:.8rem 0}
+.gal.wide{grid-template-columns:1fr}
+.gal.two{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;min-width:0}
+figure button{all:unset;display:block;cursor:zoom-in;width:100%}
+figure button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+figure img{display:block;width:100%;height:auto;max-width:100%}
+figcaption{font-size:.84rem;color:var(--muted);padding:.45rem .6rem;line-height:1.4}
+.tbl{overflow-x:auto;margin:.8rem 0;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:520px}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--panel-2);font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hueco{border:1px dashed var(--ember);border-radius:6px;padding:.8rem 1rem;color:var(--muted);background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(224,102,44,.05) 10px 20px);margin:.8rem 0}
+.hueco b{color:var(--ember)}
+.note{border-left:3px solid var(--verif);background:var(--panel);padding:.6rem .9rem;border-radius:0 6px 6px 0;margin:.8rem 0;font-size:.95rem}
+ul.plain{padding-left:1.1rem}
+.top{position:fixed;right:calc(14px + env(safe-area-inset-right, 0px));bottom:calc(14px + env(safe-area-inset-bottom, 0px));background:var(--panel-2);color:var(--gold);border:1px solid var(--gold);border-radius:20px;padding:.4rem .8rem;font-family:var(--mono);font-size:.75rem;text-decoration:none;z-index:5}
+#lb{position:fixed;inset:0;background:rgba(6,5,4,.94);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:calc(12px + env(safe-area-inset-top, 0px)) calc(8px + env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) calc(8px + env(safe-area-inset-left, 0px))}
+#lb .scroller{overflow:auto;max-width:100%;max-height:calc(100% - 3.5rem);touch-action:pinch-zoom pan-x pan-y}
+#lb img{display:block;max-width:100%;height:auto}
+#lb.zoom img{max-width:none;width:200%}
+#lb p{color:var(--fg);font-size:.9rem;margin:.6rem 0 0;text-align:center;max-width:70ch}
+#lb .bar{display:flex;gap:8px;margin-top:.5rem}
+#lb button{background:var(--panel-2);color:var(--gold);border:1px solid var(--gold);border-radius:4px;padding:.35rem .8rem;font:inherit;font-size:.85rem;cursor:pointer}
+.star .plate{border-left-color:var(--ember);background:linear-gradient(180deg,#3a2112,#1d1915)}
+.star{border:1px solid #5a3420;border-radius:8px;padding:12px;background:#16120e}
+.kicker{margin:.6rem 0}
+nav.toc li.hot{column-span:all;margin-bottom:.4rem}
+nav.toc li.hot a{color:var(--ember);font-weight:700}
+.mono-note{color:var(--muted);font-size:.85rem}
+.banner{background:#2a1a0f;border:1px solid var(--ember);border-radius:6px;padding:.7rem .9rem;margin:.4rem 0 .8rem;max-width:70ch}
+footer{margin-top:3rem;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:1rem}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+
+</style>
+<style>
+.fh-nav{margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)))}
+.fh-nav .fh-in,.fh-foot .fh-in{max-width:1120px;margin:0 auto;padding:0 18px}
+.fh-nav .fh-in{display:flex;align-items:center;gap:14px;height:100%}
+.fh-foot{margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));margin-top:3rem}
+body{background-image:none}
+[hidden]:not([hidden=until-found i]){display:none!important}
+img{max-width:100%}
+</style>
+</head><body>
+<div class="fh-nav"><div class="fh-in">
+  <a class="fh-brand" href="/"><img src="/assets/img/icon-192.png" alt="" width="38" height="38"><span>Forjaz Hero</span></a>
+  <button class="fh-burger" aria-expanded="false" aria-controls="menu">MENÚ</button>
+  <nav class="fh-links" id="menu" aria-label="Principal">
+    <a href="/#juego">El juego</a><a href="/#clases">Clases</a><a href="/#duelo">Duelo</a><a href="/#mundo">Mundo</a><a href="/#sistemas">Sistemas</a><a href="/#plataformas">Plataformas</a><a href="/#galeria">Galería</a><a href="/avances/" aria-current="page">Avances</a>
+  </nav>
+</div></div>
+
+
+
+
+
+
+
+
+<header class="hero"><div class="wrap">
+ <div class="eyebrow">Forjaz Hero · informe de la noche · 26-nov-2026</div>
+ <h1>Noche terminada: todo validado</h1>
+ <div class="banner"><b>Noche terminada: todo validado.</b> Todos los frentes de trabajo acabaron y la validación final pasó: compila sin errores, validador sin errores, 538/538 tests y botín, mazmorra, forja e intro probados en Play. Se encontró y arregló un fallo al reiniciar con cadáveres. Tus PlayerPrefs están restaurados. Abajo, lo que queda pendiente y el <a href="#siguiente">siguiente paso sugerido</a>.</div>
+ <p class="lead">Todo lo hecho en la sesión nocturna, sección por sección, con capturas reales del Editor y de Play. Cada sección separa lo <b style="color:var(--ok)">hecho</b>, lo <b style="color:var(--verif)">verificado</b> y lo <b style="color:var(--pend)">pendiente</b>. Al final están la validación, el estudio de sonidos de WoW y el siguiente paso. Toca cualquier captura para verla en grande.</p>
+ <div class="summary">
+ <div><b>0 commits</b><span>Nada está en commit: todo es trabajo local sin guardar en git.</span></div>
+ <div><b>1955 archivos</b><span>cambiados según (incluye los vendors quitados).</span></div>
+ <div><b>538 / 538</b><span>tests EditMode en verde en la última pasada (equipo y mazmorra).</span></div>
+ <div><b>~350 iconos</b><span>hechos en local con Krea 2 Turbo: 90 talentos, 164 de hechizos, mascotas y equipo, 84 de equipo PvP y 13 del Lobo.</span></div>
+ </div>
+</div></header>
+
+<div class="wrap">
+<nav class="toc" aria-label="Índice">
+ <h2>Índice</h2>
+ <ol>
+ <li class="hot"><a href="#mazmorra-destacada">★ Destacado: misiones, Gorvak y la mazmorra de Hondavena</a></li>
+ <li><a href="#escenario">Escenario: bosque, aldea, cielo y muralla</a></li>
+ <li><a href="#npc">NPC y diálogo con voz (gossip)</a></li>
+ <li><a href="#reinicio">Reiniciar lo deja todo como al empezar</a></li>
+ <li><a href="#conversacion">Animaciones de conversación</a></li>
+ <li><a href="#envainar">Arma envainada fuera de combate</a></li>
+ <li><a href="#casteo">Animación de casteo nueva</a></li>
+ <li><a href="#conos">Conos frontales</a></li>
+ <li><a href="#fuego">Efectos de fuego</a></li>
+ <li><a href="#autoobjetivo">Autoobjetivo y menú por pestañas</a></li>
+ <li><a href="#placas">Placas y marco de objetivo</a></li>
+ <li><a href="#iconos">Iconos Krea 2</a></li>
+ <li><a href="#sonidos">Sonidos de hechizos</a></li>
+ <li><a href="#noche">Lo que se hizo esta noche</a></li>
+ <li><a href="#validacion">Validación final</a></li>
+ <li><a href="#estudio-sonidos">Estudio de sonidos de WoW</a></li>
+ <li><a href="#vigilantes">Vigilantes: uso y rendimiento</a></li>
+ <li><a href="#siguiente">Siguiente paso sugerido</a></li>
+ </ol>
+</nav>
+
+
+<section id="mazmorra-destacada" class="star">
+ <div class="plate"><span class="rivet"></span><h2>Destacado: misiones, Gorvak y la mazmorra de Hondavena</h2><span class="num">★</span></div>
+ <p class="kicker"><span class="tag t-ver">terminado y probado en Play como host</span> <span class="tag t-ok">538 / 538 tests</span></p>
+ <p>Lo más grande de la noche: la primera cadena de <b>misiones estilo WoW</b>, un gigante en el bosque y una <b>mazmorra completa con jefe</b>. Se puede jugar de principio a fin desde el claro de inicio.</p>
+
+ <h3>La historia</h3>
+ <p><b>Hondavena, el Salón del Rey Hundido</b>, era un salón enano bajo las montañas. Hace 50 años lo tomó <b>Morgrath, el Rey Trol</b>, y <b>Grimbald Barbarrúnica</b> selló el portal. Ahora busca a alguien que entre.</p>
+
+ <h3>Misiones</h3>
+ <ul class="plain">
+ <li><b>Odo</b> da la misión del gigante; <b>Grimbald</b> el enano, la del portal.</li>
+ <li>Signos <b>!</b> (misión disponible) y <b>?</b> (lista para entregar) sobre los NPC, seguimiento en pantalla y registro con la tecla <b>L</b>.</li>
+ <li>Recompensas: piezas de equipo y puntos de arena.</li>
+ </ul>
+
+ <h3>1 · Gorvak el Quiebrarrobles</h3>
+ <p>Gigante de Synty Fantasy Rivals, en el bosque a unos 25 m del inicio. Golpes, <b>pisotón con casteo</b> y <b>furia</b>. Al morir deja un cadáver con botín.</p>
+ <div class="gal two">
+ <figure><button><img src="img/maz_01_odo_oferta_mision.jpg" alt="Odo ofrece la misión del gigante" loading="lazy"></button><figcaption>Odo ofrece la misión del gigante.</figcaption></figure>
+ <figure><button><img src="img/maz_02_odo_mision_aceptada.jpg" alt="Misión aceptada: aparece el seguimiento en pantalla" loading="lazy"></button><figcaption>Misión aceptada: aparece el seguimiento en pantalla.</figcaption></figure>
+ <figure><button><img src="img/maz_03_registro_misiones_pc.jpg" alt="Registro de misiones (tecla L) en PC" loading="lazy"></button><figcaption>Registro de misiones (tecla L) en PC.</figcaption></figure>
+ <figure><button><img src="img/maz_04_gorvak_en_el_bosque.jpg" alt="Gorvak el Quiebrarrobles en el bosque, a ~25 m del inicio" loading="lazy"></button><figcaption>Gorvak el Quiebrarrobles en el bosque, a ~25 m del inicio.</figcaption></figure>
+ <figure><button><img src="img/maz_05_gorvak_combate.jpg" alt="Combate contra Gorvak" loading="lazy"></button><figcaption>Combate contra Gorvak.</figcaption></figure>
+ <figure><button><img src="img/maz_06_gorvak_muerto_botin.jpg" alt="Gorvak muerto: cadáver con botín" loading="lazy"></button><figcaption>Gorvak muerto: cadáver con botín.</figcaption></figure>
+ <figure><button><img src="img/maz_07_mision1_cumplida_hud.jpg" alt="La misión se marca cumplida en el seguimiento" loading="lazy"></button><figcaption>La misión se marca cumplida en el seguimiento.</figcaption></figure>
+ <figure><button><img src="img/maz_08_botin_gorvak.jpg" alt="Ventana de botín de Gorvak" loading="lazy"></button><figcaption>Ventana de botín de Gorvak.</figcaption></figure>
+ <figure><button><img src="img/maz_09_odo_entrega.jpg" alt="Entrega a Odo y recompensa" loading="lazy"></button><figcaption>Entrega a Odo y recompensa.</figcaption></figure>
+ </div>
+
+ <h3>2 · El portal de Grimbald</h3>
+ <p>El portal de la aldea está apagado hasta que aceptas la misión de Grimbald. Entonces se enciende verde y te lleva a la antecámara de Hondavena.</p>
+ <div class="gal two">
+ <figure><button><img src="img/maz_e5_portal_aldea.jpg" alt="El portal de la aldea" loading="lazy"></button><figcaption>El portal de la aldea.</figcaption></figure>
+ <figure><button><img src="img/maz_10_portal_apagado_enano.jpg" alt="Portal apagado junto a Grimbald el enano" loading="lazy"></button><figcaption>Portal apagado junto a Grimbald el enano.</figcaption></figure>
+ <figure><button><img src="img/maz_11b_grimbald_oferta.jpg" alt="Grimbald ofrece la misión del portal" loading="lazy"></button><figcaption>Grimbald ofrece la misión del portal.</figcaption></figure>
+ <figure><button><img src="img/maz_12b_grimbald_aceptada.jpg" alt="Misión de Grimbald aceptada" loading="lazy"></button><figcaption>Misión de Grimbald aceptada.</figcaption></figure>
+ <figure><button><img src="img/maz_13_portal_encendido.jpg" alt="El portal se enciende verde" loading="lazy"></button><figcaption>El portal se enciende verde.</figcaption></figure>
+ <figure><button><img src="img/maz_14b_llegada_antecamara.jpg" alt="Llegada a la antecámara de Hondavena" loading="lazy"></button><figcaption>Llegada a la antecámara de Hondavena.</figcaption></figure>
+ </div>
+
+ <h3>3 · El Salón del Rey Hundido</h3>
+ <p>Montado como la referencia: pilares, estandartes y alfombra rojos, candelabros, antorchas, escombros, escalinata, trono y estatua. Hay <b>4 grupos de 2-3 monstruos enlazados</b> junto a los pilares: si atacas a uno, viene el grupo entero.</p>
+ <div class="gal two">
+ <figure><button><img src="img/maz_15_salon_desde_la_puerta.jpg" alt="El Salón del Rey Hundido desde la puerta" loading="lazy"></button><figcaption>El Salón del Rey Hundido desde la puerta.</figcaption></figure>
+ <figure><button><img src="img/maz_16_salon_alto.jpg" alt="El salón desde arriba: pilares, estandartes y alfombra rojos" loading="lazy"></button><figcaption>El salón desde arriba: pilares, estandartes y alfombra rojos.</figcaption></figure>
+ <figure><button><img src="img/maz_17_grupos_pilares.jpg" alt="Grupos de monstruos enlazados junto a los pilares" loading="lazy"></button><figcaption>Grupos de monstruos enlazados junto a los pilares.</figcaption></figure>
+ <figure><button><img src="img/maz_18_trono_escalinata.jpg" alt="Escalinata, trono y estatua al fondo" loading="lazy"></button><figcaption>Escalinata, trono y estatua al fondo.</figcaption></figure>
+ <figure><button><img src="img/maz_19_pack1_aggro.jpg" alt="El primer grupo entra en combate" loading="lazy"></button><figcaption>El primer grupo entra en combate.</figcaption></figure>
+ </div>
+
+ <h3>4 · Morgrath, el Rey Trol</h3>
+ <div class="tbl"><table>
+ <thead><tr><th>Momento</th><th>Qué hace</th><th>Qué dice</th></tr></thead>
+ <tbody>
+ <tr><td>Al acercarte</td><td>Te ve llegar</td><td>«Huelo a enano... ¿Grimbald manda niños a morir en mi salón? Jejeje... Vengan. Acérquense.»</td></tr>
+ <tr><td>Entra en combate</td><td>Golpe Demoledor, Temblor (casteo de 2 s), embestida</td><td>«¡Carne de la superficie! Hondavena es mía... ¡y sus huesos adornarán mi trono!»</td></tr>
+ <tr><td>60 % de vida</td><td>Invoca a los «hijos de la piedra»</td><td>«¡Hijos de la piedra, despierten! ¡Tráiganme sus cabezas!»</td></tr>
+ <tr><td>30 % de vida</td><td>Furia</td><td>«¡Basta! ¡Ahora conocerán la furia del Rey Trol!»</td></tr>
+ <tr><td>Muere</td><td>Botín, cofre «Tesoro de Morgrath» y portal de vuelta</td><td>«No... la montaña... recuerda... Volveré... de la piedra...»</td></tr>
+ </tbody>
+ </table></div>
+ <p>Cada fase se oye con su <b>voz malvada</b>.</p>
+ <div class="gal two">
+ <figure><button><img src="img/maz_20_jefe_frase_entrada.jpg" alt="Morgrath habla al acercarte" loading="lazy"></button><figcaption>Morgrath habla al acercarte.</figcaption></figure>
+ <figure><button><img src="img/maz_21_jefe_aggro.jpg" alt="Empieza el combate con el Rey Trol" loading="lazy"></button><figcaption>Empieza el combate con el Rey Trol.</figcaption></figure>
+ <figure><button><img src="img/maz_22_morgrath_combate.jpg" alt="Morgrath en combate" loading="lazy"></button><figcaption>Morgrath en combate.</figcaption></figure>
+ <figure><button><img src="img/maz_23_jefe_fase_hijos.jpg" alt="Fase del 60 %: invoca a los hijos de la piedra" loading="lazy"></button><figcaption>Fase del 60 %: invoca a los hijos de la piedra.</figcaption></figure>
+ <figure><button><img src="img/maz_24_hijos_de_la_piedra.jpg" alt="Los hijos de la piedra" loading="lazy"></button><figcaption>Los hijos de la piedra.</figcaption></figure>
+ <figure><button><img src="img/maz_25_jefe_fase_furia.jpg" alt="Fase de furia al 30 %" loading="lazy"></button><figcaption>Fase de furia al 30 %.</figcaption></figure>
+ <figure><button><img src="img/maz_26b_jefe_muerte.jpg" alt="Morgrath muere" loading="lazy"></button><figcaption>Morgrath muere.</figcaption></figure>
+ <figure><button><img src="img/maz_27b_cofre_y_portal_vuelta.jpg" alt="Cofre «Tesoro de Morgrath» y portal de vuelta" loading="lazy"></button><figcaption>Cofre «Tesoro de Morgrath» y portal de vuelta.</figcaption></figure>
+ <figure><button><img src="img/maz_28_cofre_morgrath_botin.jpg" alt="Botín del cofre de Morgrath" loading="lazy"></button><figcaption>Botín del cofre de Morgrath.</figcaption></figure>
+ </div>
+
+ <h3>5 · Reinicio y vuelta a casa</h3>
+ <p>«Reiniciar» dentro de la mazmorra la deja como recién entrada: los grupos vuelven a su sitio. Por el portal de vuelta llegas a la aldea a entregar la misión.</p>
+ <div class="gal two">
+ <figure><button><img src="img/maz_29_reinicio_en_mazmorra.jpg" alt="«Reiniciar» dentro de la mazmorra" loading="lazy"></button><figcaption>«Reiniciar» dentro de la mazmorra.</figcaption></figure>
+ <figure><button><img src="img/maz_30_reinicio_packs_de_nuevo.jpg" alt="Tras reiniciar, los grupos vuelven a estar en su sitio" loading="lazy"></button><figcaption>Tras reiniciar, los grupos vuelven a estar en su sitio.</figcaption></figure>
+ <figure><button><img src="img/maz_31_vuelta_a_la_aldea.jpg" alt="De vuelta en la aldea por el portal" loading="lazy"></button><figcaption>De vuelta en la aldea por el portal.</figcaption></figure>
+ <figure><button><img src="img/maz_32_grimbald_entrega.jpg" alt="Entrega a Grimbald" loading="lazy"></button><figcaption>Entrega a Grimbald.</figcaption></figure>
+ </div>
+
+ <h3>En el móvil</h3>
+ <div class="gal two">
+ <figure><button><img src="img/maz_40_movil_dialogo_grimbald.jpg" alt="Móvil: diálogo con Grimbald" loading="lazy"></button><figcaption>Móvil: diálogo con Grimbald.</figcaption></figure>
+ <figure><button><img src="img/maz_41_movil_registro.jpg" alt="Móvil: registro de misiones" loading="lazy"></button><figcaption>Móvil: registro de misiones.</figcaption></figure>
+ <figure><button><img src="img/maz_42_movil_seguimiento.jpg" alt="Móvil: seguimiento en pantalla" loading="lazy"></button><figcaption>Móvil: seguimiento en pantalla.</figcaption></figure>
+ <figure><button><img src="img/maz_43_movil_seguimiento_mision.jpg" alt="Móvil: seguimiento con la misión en curso" loading="lazy"></button><figcaption>Móvil: seguimiento con la misión en curso.</figcaption></figure>
+ </div>
+
+ <div class="note"><b>Para jugarla con un amigo:</b> en el PC 1, «Crear partida»; en el PC 2, «Unirse» con la IP del primero. Cada uno acepta sus propias misiones; los monstruos y el botín los decide el anfitrión.</div>
+ <div class="estado">
+ <div class="c-ok"><h4>Hecho</h4><ul><li>Misiones con !, ?, seguimiento, registro (L) y recompensas</li><li>Gorvak con pisotón, furia y botín</li><li>Portal que se enciende con la misión</li><li>Salón con 4 grupos enlazados</li><li>Morgrath: fases con voz, invocación, furia, cofre y portal de vuelta</li><li>Reinicio de la mazmorra</li></ul></div>
+ <div class="c-ver"><h4>Verificado</h4><ul><li>Recorrido completo en Play como host</li><li>538 de 538 tests</li><li>Capturas de PC y móvil</li></ul></div>
+ <div class="c-pend"><h4>Pendiente</h4><ul><li>Sin probar con 2 clientes reales</li><li>El registro de misiones no se guarda en disco</li><li>Las misiones se pueden repetir (modo dev)</li><li>Agarre de las armas de los monstruos sin calibrar</li><li>Rendija de cielo entre el muro y el techo</li><li>Rendimiento en móvil sin medir</li><li>Los de cuerpo a cuerpo tienen que pegarse mucho a los monstruos grandes</li></ul></div>
+ </div>
+ 
+</section>
+
+
+<section id="escenario">
+ <div class="plate"><span class="rivet"></span><h2>Escenario: bosque circular, aldea amurallada</h2><span class="num">01</span></div>
+ <p>Pediste, con tres capturas, que los terrenos se unieran, quitar el brillo raro del suelo del bosque y de las farolas, un bosque <b>mucho más pequeño, circular y llano</b> como la zona de inicio de los elfos de la noche, cielo de día con nubes, montañas altas al fondo y una aldea con muralla y gente con razón de estar ahí.</p>
+ <div class="tbl"><table>
+ <thead><tr><th>Problema</th><th>Causa real</th><th>Solución</th></tr></thead>
+ <tbody>
+ <tr><td>Terrenos que no se unían</td><td>El suelo del bosque de la demo eran ~257 montículos (14 818 mallas) en una meseta de 9-12 m sobre un lago, pegados a otro terreno</td><td><b>Un solo terreno</b> para claro, pradera, arroyo, aldea y laderas </td></tr>
+ <tr><td>Brillo raro en el suelo del bosque</td><td>Montículos con material triplanar y miles de piezas de detalle</td><td>Fuera. El claro usa las capas mate del terreno y ~190 plantas sueltas (<code>ScatterGlade</code>)</td></tr>
+ <tr><td>Farolas que brillaban por arriba</td><td>La luz estaba a 4,1 m, junto a la voluta dorada; el cristal del farol está a 3,1 m</td><td><code>AddLanternLight</code>: la luz va dentro del farol (sendero, vado, calle y puerta)</td></tr>
+ <tr><td>Bosque enorme</td><td>Se copiaba la demo entera</td><td><code>ShapeForest</code>: solo lo que cae en un círculo de 44 m, con talud de árboles que cierra el claro salvo hacia el vado</td></tr>
+ </tbody>
+ </table></div>
+ <ul class="plain">
+ <li><b>Arroyo</b> movido a x = 90 (220 m de largo) para que quepa la <b>muralla</b>: radio 46 m alrededor de la plaza, zócalo que entra en el suelo, muro élfico, pilares, banderolas y enredaderas; arco en la puerta oeste con dos farolas.</li>
+ <li><b>Cielo de día y montañas</b>: nuevo <code>SkyAndMountainsBuilder</code> (nubes y cordillera alta alrededor).</li>
+ <li><b>Vida en la aldea</b>: Brann en la forja (tocón con martillo, fuego con brasas y luz que parpadea, mesa de armas, golpes de martillo), Taelor en el mostrador de pociones y dos corrillos de vecinos que charlan con gestos.</li>
+ </ul>
+ <div class="gal two">
+ <figure><button><img src="img/esc_aereo.jpg" alt="Vista aérea del bosque circular y la aldea" loading="lazy"></button><figcaption>Vista aérea: el bosque circular del inicio y, al fondo, la aldea.</figcaption></figure>
+ <figure><button><img src="img/esc_claro.jpg" alt="Claro del bosque de inicio" loading="lazy"></button><figcaption>El claro de inicio, ya llano y con la vegetación justa.</figcaption></figure>
+ <figure><button><img src="img/esc_salida.jpg" alt="Salida del bosque hacia la aldea" loading="lazy"></button><figcaption>Salida del bosque: la aldea se ve desde el talud.</figcaption></figure>
+ <figure><button><img src="img/esc_puerta.jpg" alt="Arroyo y puerta oeste con muralla" loading="lazy"></button><figcaption>El arroyo y la puerta oeste con su arco y la muralla.</figcaption></figure>
+ <figure><button><img src="img/esc_plaza.jpg" alt="Plaza de la aldea" loading="lazy"></button><figcaption>La plaza de Ellandor con sus casas y torres élficas.</figcaption></figure>
+ <figure><button><img src="img/esc_forja.jpg" alt="Rincón de la forja de Brann" loading="lazy"></button><figcaption>Rincón de la forja de Brann, al noroeste de la plaza.</figcaption></figure>
+ <figure><button><img src="img/esc_mercader.jpg" alt="Tienda del mercader" loading="lazy"></button><figcaption>La tienda de Taelor junto a la muralla.</figcaption></figure>
+ <figure><button><img src="img/esc_oeste.jpg" alt="Sendero del bosque mirando al oeste" loading="lazy"></button><figcaption>El sendero del bosque, con setas luminosas y farolas.</figcaption></figure>
+ <figure><button><img src="img/esc_cielo.jpg" alt="Cielo de día con sol y montañas" loading="lazy"></button><figcaption>Prueba del cielo de día: sol, nubes y montañas altas.</figcaption></figure>
+ <figure><button><img src="img/esc_bosqueN.jpg" alt="Prueba de árboles y montañas" loading="lazy"></button><figcaption>Prueba intermedia de árboles contra la cordillera (antes de vestir el claro).</figcaption></figure>
+ </div>
+ <div class="estado">
+ <div class="c-ok"><h4>Hecho</h4><ul><li>Terreno único, bosque circular de 44 m, talud de árboles</li><li>Muralla, arco y farolas con la luz en el farol</li><li>Cielo de día y montañas</li><li>Forja, mostrador y corrillos de vecinos</li></ul></div>
+ <div class="c-ver"><h4>Verificado</h4><ul><li>Capturas del recorrido completo (arriba)</li><li>Caminata simulada del sendero: 0 atascos (versión anterior; la colisión no cambió)</li></ul></div>
+ <div class="c-pend"><h4>Pendiente</h4><ul><li>Tu visto bueno al recorrido en Play</li><li>Probar en el teléfono y leer </li><li>Modos gráficos medio y bajo</li><li>Commit cuando lo pidas</li></ul></div>
+ </div>
+</section>
+
+
+<section id="npc">
+ <div class="plate"><span class="rivet"></span><h2>NPC y diálogo con voz</h2><span class="num">02</span></div>
+ <p>Interacción estilo «gossip» de los MMO clásicos, pero <b>hablada</b>. Clic o toque sobre el NPC: ventana dark fantasy con nombre, título, texto y hasta 4 opciones. Las preguntas ya hechas desaparecen; despedida y acciones se repiten. Si estás lejos, sale «Estás demasiado lejos». Es solo presentación local: no viaja por red ni toca el combate.</p>
+ <div class="tbl"><table>
+ <thead><tr><th>NPC</th><th>Dónde</th><th>Papel</th><th>Voz</th></tr></thead>
+ <tbody>
+ <tr><td><b>Lirael</b></td><td>Plaza, al oeste del pozo</td><td>Elfa que recibe (modelo <i>Priestess</i> de Elven Realm, con orejas élficas y tiara)</td><td>Elfa nocturna</td></tr>
+ <tr><td><b>Nerys</b></td><td>Fuera de la puerta oeste</td><td>Vigía: indica plaza, herrero, mercader y arena</td><td>Guardiana (nueva)</td></tr>
+ <tr><td><b>Brann</b></td><td>Forja</td><td>Herrero: abre la Forja</td><td>Herrero</td></tr>
+ <tr><td><b>Taelor</b></td><td>Mostrador</td><td>Mercader: abre la tienda</td><td>Elfo nocturno</td></tr>
+ <tr><td>Ilse, Maren</td><td>Corrillos</td><td>Vecinas de Ellandor</td><td>Aldeana (nueva)</td></tr>
+ <tr><td>Corwin, Tobías, Edrik</td><td>Corrillos</td><td>Vecinos de Ellandor</td><td>Aldeano (nueva)</td></tr>
+ <tr><td><b>Ysolde</b></td><td>Plaza (−14, 10)</td><td>Intendente de la arena</td><td>Intendente (nueva)</td></tr>
+ </tbody>
+ </table></div>
+ <p>Voces generadas gratis en local con Qwen3-TTS. La ventana es la misma en PC (a la izquierda) y en móvil (centrada y más grande).</p>
+ <div class="gal two">
+ <figure><button><img src="img/npc_saludo.jpg" alt="Lirael saluda con cuatro opciones" loading="lazy"></button><figcaption>En Play: clic en Lirael, saludo con voz y 4 opciones.</figcaption></figure>
+ <figure><button><img src="img/npc_opcion.jpg" alt="Respuesta tras elegir opción" loading="lazy"></button><figcaption>Tras elegir una opción, la pregunta ya hecha desaparece.</figcaption></figure>
+ <figure><button><img src="img/npc_gossip_pc.jpg" alt="Ventana de diálogo en PC" loading="lazy"></button><figcaption>Ventana de diálogo, versión PC.</figcaption></figure>
+ <figure><button><img src="img/npc_gossip_movil.jpg" alt="Ventana de diálogo en móvil" loading="lazy"></button><figcaption>La misma ventana en móvil, más grande.</figcaption></figure>
+ <figure><button><img src="img/npc_vendor_pc.jpg" alt="Tienda de Taelor en PC" loading="lazy"></button><figcaption>Mercancía de Taelor (modo dev, gratis): 3 moradas y 3 azules de tu clase.</figcaption></figure>
+ <figure><button><img src="img/npc_vendor_movil.jpg" alt="Tienda en móvil" loading="lazy"></button><figcaption>La tienda en móvil, con «Comprar».</figcaption></figure>
+ <figure><button><img src="img/npc_elfa_frente.jpg" alt="Modelo de Lirael de frente" loading="lazy"></button><figcaption>Lirael con el modelo élfico de Elven Realm, de frente.</figcaption></figure>
+ <figure><button><img src="img/npc_elfa_perfil.jpg" alt="Modelo de Lirael de perfil" loading="lazy"></button><figcaption>De perfil: orejas élficas y tiara.</figcaption></figure>
+ </div>
+ <div class="note"><b>«La mujer de la puerta a veces hablaba con voz de hombre».</b> Causa: la línea <code>saludo</code> de Lirael salió de Qwen3-TTS con tono masculino (mediana de 143 Hz frente a ~190 Hz del resto de sus líneas), y era justo la primera que se oye. Cada toma de una voz clonada lleva semilla aleatoria y una voz grave puede caer al registro de hombre. Ahora mide el tono de cada clip y marca <code>SUENA_A_HOMBRE</code> o <code>AGUDA</code> según el género del NPC; una toma marcada se repite antes de copiarla al juego. Excepción conocida: el Herrero grita agudo (~260 Hz) y es masculino.</div>
+ <h3>Voces por género: terminado y probado en Play <span class="tag t-ver">verificado</span></h3>
+ <p>El saludo de Lirael se regeneró: ahora sale a <b>198 Hz</b> (antes 143 Hz). Se revisaron los <b>40 clips</b> de los NPC con, que avisa si el tono de un clip no encaja con el género. Brann y Taelor no cambian.</p>
+ <div class="tbl"><table>
+ <thead><tr><th>Voz nueva</th><th>Quién la usa</th><th>Semilla</th><th>Tono medido</th></tr></thead>
+ <tbody>
+ <tr><td>Guardiana</td><td>Nerys, vigía de la puerta</td><td>303</td><td>~310-400 Hz</td></tr>
+ <tr><td>Aldeana</td><td>Ilse y Maren</td><td>101</td><td>~210-310 Hz</td></tr>
+ <tr><td>Aldeano</td><td>Corwin, Tobías y Edrik</td><td>303</td><td>~105-160 Hz</td></tr>
+ <tr><td>Intendente</td><td>Ysolde, intendente de la arena</td><td>101</td><td>~200-285 Hz</td></tr>
+ </tbody>
+ </table></div>
+ <p>Transcripción de control con Whisper: entre 0,90 y 1,00 de acierto. Algunas frases:</p>
+ <ul class="plain">
+ <li><b>Nerys</b>: «¡Alto ahí, viajero! Ah, vienes del bosque. Bienvenido a Ellandor…»</li>
+ <li><b>Ilse</b>: «¡Ay, hola, mijo! ¿Vienes a la arena? ¡Ten cuidado! El último que entró salió con un ojo morado. ¡Ja, ja, ja!»</li>
+ <li><b>Corwin</b>: «Mmm, buenas, joven… En mis tiempos peleábamos con palos, ¿sabe?»</li>
+ </ul>
+ <div class="gal two">
+ <figure><button><img src="img/voz_play_lirael.jpg" alt="Lirael en Play" loading="lazy"></button><figcaption>Lirael en la plaza, junto al pozo.</figcaption></figure>
+ <figure><button><img src="img/voz_play_nerys.jpg" alt="Nerys en Play" loading="lazy"></button><figcaption>Nerys, vigía de la puerta.</figcaption></figure>
+ <figure><button><img src="img/voz_play_ilse.jpg" alt="Ilse en Play" loading="lazy"></button><figcaption>Ilse, vecina de Ellandor.</figcaption></figure>
+ <figure><button><img src="img/voz_play_corwin.jpg" alt="Corwin en Play" loading="lazy"></button><figcaption>Corwin, vecino de Ellandor.</figcaption></figure>
+ <figure><button><img src="img/voz_play_ysolde.jpg" alt="Ysolde en Play" loading="lazy"></button><figcaption>Ysolde, intendente de la arena.</figcaption></figure>
+ </div>
+ <div class="gal">
+ <figure><button><img src="img/voz_retrato_Lirael.jpg" alt="Retrato de Lirael" loading="lazy"></button><figcaption>Lirael.</figcaption></figure>
+ <figure><button><img src="img/voz_retrato_Nerys.jpg" alt="Retrato de Nerys" loading="lazy"></button><figcaption>Nerys.</figcaption></figure>
+ <figure><button><img src="img/voz_retrato_Ysolde.jpg" alt="Retrato de Ysolde" loading="lazy"></button><figcaption>Ysolde.</figcaption></figure>
+ <figure><button><img src="img/voz_retrato_Ilse.jpg" alt="Retrato de Ilse" loading="lazy"></button><figcaption>Ilse.</figcaption></figure>
+ <figure><button><img src="img/voz_retrato_Maren.jpg" alt="Retrato de Maren" loading="lazy"></button><figcaption>Maren.</figcaption></figure>
+ <figure><button><img src="img/voz_retrato_Corwin.jpg" alt="Retrato de Corwin" loading="lazy"></button><figcaption>Corwin.</figcaption></figure>
+ </div>
+ <div class="estado">
+ <div class="c-ok"><h4>Hecho</h4><ul><li>Diálogo hablado con 10 NPC con nombre</li><li>Cuatro voces nuevas: Guardiana, Aldeana, Aldeano, Intendente</li><li>Saludo de Lirael regenerado (198 Hz)</li><li>Lirael con modelo élfico en la plaza; Nerys en la puerta; Ysolde con voz</li><li>Revisión automática del tono por género</li></ul></div>
+ <div class="c-ver"><h4>Verificado</h4><ul><li>En Play: saludo, 4 opciones, voz, elegir opción</li><li>Los 40 clips revisados por tono; Whisper 0,90-1,00</li><li>PC y móvil con capturas</li><li>Tests </li></ul></div>
+ <div class="c-pend"><h4>Pendiente</h4><ul><li>Que escuches y confirmes las 4 voces nuevas (candidatas en )</li><li>Los nombres de Ilse y Corwin se solapan</li><li>La ventana de diálogo solo cabe 4 opciones</li></ul></div>
+ </div>
+</section>
+
+
+<section id="reinicio">
+ <div class="plate"><span class="rivet"></span><h2>Reiniciar lo deja todo como al empezar</h2><span class="num">03</span></div>
+ <p>«Reiniciar» (o F5 en PC) ahora reinicia el mundo, no solo el combate. El servidor termina el reinicio avisando a todos los clientes, y cada uno:</p>
+ <ul class="plain">
+ <li>corta la voz de los NPC, cierra la conversación, les devuelve su orientación original y olvida que se habló con ellos;</li>
+ <li>cierra el diálogo y la tienda; el mercader vuelve a tirar su mercancía;</li>
+ <li>rellena los cofres de pruebas, revive al monstruo sin botín pendiente y cierra la ventana de botín (los puntos de arena se conservan);</li>
+ <li>el autoobjetivo suelta lo que eligió solo más allá de 50 m (antes seguía fijado en el rival a 150 m) y la cámara se recoloca tras saltos de más de 30 m.</li>
+ </ul>
+ <div class="gal two">
+ <figure><button><img src="img/npc_reset.jpg" alt="Tras reiniciar, de vuelta en el claro" loading="lazy"></button><figcaption>Tras «Reiniciar»: de vuelta en el claro, sin diálogos abiertos.</figcaption></figure>
+ </div>
+ <div class="estado">
+ <div class="c-ok"><h4>Hecho</h4><ul><li>Evento <code>ArenaReset</code> en todos los clientes</li><li>NPC, ventanas, cofres, monstruo y autoobjetivo se reinician</li></ul></div>
+ <div class="c-ver"><h4>Verificado</h4><ul><li>En Play: reiniciar cierra el diálogo y Lirael vuelve a saludar desde el principio</li></ul></div>
+ <div class="c-pend"><h4>Pendiente</h4><ul><li>Probar el reinicio de cofres y monstruo en la validación final</li></ul></div>
+ </div>
+</section>
+
+
+<section id="conversacion">
+ <div class="plate"><span class="rivet"></span><h2>Animaciones de conversación</h2><span class="num">04</span></div>
+ <p>Como los emotes del gossip de WoW: al empezar a hablar el NPC saluda con la cabeza, mientras suena la línea hace gestos de explicar y al despedirse agradece con la cabeza (<code>NpcTalkAnimator</code>, gestos 12-15 de ). Los corrillos de vecinos charlan entre ellos con gestos mientras nadie les habla.</p>
+ <ul class="plain">
+ <li><b>Una conversación a la vez</b>: si hablas con otro NPC, el anterior se pausa (ventana cerrada, voz en pausa) y, al volver con él, retoma la misma línea donde se quedó.</li>
+ <li><b>Las voces no se pisan</b>: cuando un NPC empieza a hablar, los personajes se callan, y tu personaje no dice nada mientras habla un NPC.</li>
+ <li>El NPC gira despacio hacia ti y, 4 s después de acabar, vuelve a su orientación.</li>
+ </ul>
+ <div class="estado">
+ <div class="c-ok"><h4>Hecho</h4><ul><li>Saludo, gestos al hablar, agradecimiento</li><li>Pausa y reanudación de conversaciones</li><li>Prioridad de voz de NPC</li></ul></div>
+ <div class="c-ver"><h4>Verificado</h4><ul><li>Compila; reglas de diálogo con tests</li></ul></div>
+ <div class="c-pend"><h4>Pendiente</h4><ul><li>No hay captura en movimiento: verlo en Play</li></ul></div>
+ </div>
+</section>
+
+
+<section id="envainar">
+ <div class="plate"><span class="rivet"></span><h2>Arma envainada fuera de combate</h2><span class="num">05</span></div>
+ <p>Como en WoW 3.3.5a: fuera de combate el arma va a la espalda (espada y bastón con el extremo sobre el hombro derecho, arco sobre el izquierdo) y el personaje pasea sin guardia. Al pelear (castear, lanzar, ataque automático, cargar o saltar, dar o recibir un golpe) desenvaina con un gesto de mano al hombro de 0,3 s; 5 s después de la última acción, si el servidor ya no te tiene en combate, envaina (0,55 s).</p>
+ <ul class="plain">
+ <li><b>Tecla G</b> (solo PC): sacar o guardar a mano. Sacada a mano se queda fuera hasta guardarla. En móvil no hay botón.</li>
+ <li>Lógica pura con tests. En red solo viaja un byte cosmético del dueño; todo lo demás se calcula con lo que ya se replica.</li>
+ <li>Los clips de Synty para desenvainar sacan la espada de la cadera; no sirven para armas a la espalda, así que el gesto usa una pose de Kevin Iglesias (mano que agarra sobre el hombro).</li>
+ </ul>
+ <div class="gal">
+ <figure><button><img src="img/env_g_espalda.jpg" alt="Guerrero con espada envainada a la espalda" loading="lazy"></button><figcaption>Guerrero en Play, espada a la espalda.</figcaption></figure>
+ <figure><button><img src="img/env_m_espalda.jpg" alt="Mago con bastón a la espalda" loading="lazy"></button><figcaption>Mago, bastón a la espalda.</figcaption></figure>
+ <figure><button><img src="img/env_c_espalda.jpg" alt="Cazador con arco a la espalda" loading="lazy"></button><figcaption>Cazador, arco sobre el hombro izquierdo.</figcaption></figure>
+ <figure><button><img src="img/env_g_armado.jpg" alt="Guerrero armado" loading="lazy"></button><figcaption>Guerrero desenvainado.</figcaption></figure>
+ <figure><button><img src="img/env_m_armado.jpg" alt="Mago armado" loading="lazy"></button><figcaption>Mago con el bastón en la mano.</figcaption></figure>
+ <figure><button><img src="img/env_c_armado.jpg" alt="Cazador armado" loading="lazy"></button><figcaption>Cazador con el arco en la mano.</figcaption></figure>
+ <figure><button><img src="img/env_reposo.jpg" alt="Banco de poses: envainado en reposo" loading="lazy"></button><figcaption>Banco de poses: los tres envainados en reposo.</figcaption></figure>
+ <figure><button><img src="img/env_corre.jpg" alt="Banco de poses: corriendo envainado" loading="lazy"></button><figcaption>Corriendo con el arma guardada (sigue al torso).</figcaption></figure>
+ <figure><button><img src="img/env_gesto.jpg" alt="Banco de poses: mitad del gesto" loading="lazy"></button><figcaption>Mitad del gesto: la mano llega al hombro.</figcaption></figure>
+ </div>
+ <div class="estado">
+ <div class="c-ok"><h4>Hecho</h4><ul><li>Vaina en la espalda para espada, bastón y arco</li><li>Envainar y desenvainar automático + tecla G</li></ul></div>
+ <div class="c-ver"><h4>Verificado</h4><ul><li>Capturas en Play de las tres clases</li><li>Banco de poses (reposo, corriendo, gesto)</li><li>Tests </li></ul></div>
+ <div class="c-pend"><h4>Pendiente</h4><ul><li>Botón para el móvil (hoy no hay)</li><li>Tu opinión sobre la posición de cada arma</li></ul></div>
+ </div>
+</section>
+
+
+<section id="casteo">
+ <div class="plate"><span class="rivet"></span><h2>Animación de casteo nueva</h2><span class="num">06</span></div>
+ <p>Se quitó el <b>bastón-hélice</b> que no te gustaba. Ahora el Mago lanza con el bastón en la mano como cualquier caster de WoW 3.3.5a: un <i>precast</i> en bucle mientras dura el casteo y un gesto al completarlo. Synty no trae magia, así que todo sale de Kevin Iglesias Spellcasting.</p>
+ <div class="tbl"><table>
+ <thead><tr><th>Fase (WoW)</th><th>Qué se ve</th></tr></thead>
+ <tbody>
+ <tr><td>Precast dirigido (bucle)</td><td>Mano izquierda en alto delante del pecho, reuniendo energía</td></tr>
+ <tr><td>Precast de área, invocación o canalizado</td><td>Manos delante a la cintura, palmas arriba</td></tr>
+ <tr><td>Lanzamiento dirigido</td><td>La palma empuja hacia el objetivo</td></tr>
+ <tr><td>Lanzamiento alrededor</td><td>Brazos arriba que se abren</td></tr>
+ <tr><td>Invocación sobre el objetivo</td><td>Gesto de llamada con una mano</td></tr>
+ <tr><td>Casteo interrumpido</td><td>Salida del casteo</td></tr>
+ <tr><td>Arco (Cazador)</td><td>Apuntar con la cuerda tensa y soltar</td></tr>
+ </tbody>
+ </table></div>
+ <p>La mano derecha no suelta el bastón y el hechizo y la carga salen del cristal. Empezar un casteo desenvaina. Los dirigidos instantáneos del bastón añaden la onda de la palma 0,2 s después del lanzamiento. Se descartaron, tras probarlos en el banco de poses, el empuje a dos manos agachado y mezclar poses por músculos (abría los brazos hacia arriba).</p>
+ <div class="gal two">
+ <figure><button><img src="img/cast_hoja_lanza.jpg" alt="Hoja de capturas: Lanza de Magma" loading="lazy"></button><figcaption>Hoja del Mago: Lanza de Magma, casteo y suelta, de frente y de lado.</figcaption></figure>
+ <figure><button><img src="img/cast_hoja_areas.jpg" alt="Hoja de capturas: hechizos de área" loading="lazy"></button><figcaption>Hoja del Mago: hechizos de área (Nova, Onda de brasas, Aliento, Esfera).</figcaption></figure>
+ <figure><button><img src="img/cast_precast.jpg" alt="Precast dirigido" loading="lazy"></button><figcaption>Precast dirigido: la mano libre reúne energía.</figcaption></figure>
+ <figure><button><img src="img/cast_suelta.jpg" alt="Suelta dirigida" loading="lazy"></button><figcaption>Suelta: la palma empuja hacia el objetivo.</figcaption></figure>
+ <figure><button><img src="img/cast_nova.jpg" alt="Lanzamiento alrededor en la Nova" loading="lazy"></button><figcaption>Nova de escarcha: lanzamiento alrededor, brazos que se abren.</figcaption></figure>
+ <figure><button><img src="img/cast_esfera.jpg" alt="Esfera Ígnea" loading="lazy"></button><figcaption>Esfera Ígnea al soltarse.</figcaption></figure>
+ <figure><button><img src="img/cast_hoja_cazador.jpg" alt="Hoja del Cazador" loading="lazy"></button><figcaption>Hoja del Cazador: apuntar y soltar, casteados e instantáneos.</figcaption></figure>
+ <figure><button><img src="img/cast_arco.jpg" alt="Cazador apuntando" loading="lazy"></button><figcaption>Cazador apuntando con el arco tenso.</figcaption></figure>
+ </div>
+ <div class="estado">
+ <div class="c-ok"><h4>Hecho</h4><ul><li>Bastón-hélice eliminado</li><li>Fases de precast y suelta estilo WoW en la capa de acciones</li><li>Onda de la palma en instantáneos</li></ul></div>
+ <div class="c-ver"><h4>Verificado</h4><ul><li>Capturas de frente y lado de cada fase (hojas de arriba)</li><li>Alternativas descartadas en el banco de poses</li></ul></div>
+ <div class="c-pend"><h4>Pendiente</h4><ul><li>Tu visto bueno a las poses</li></ul></div>
+ </div>
+</section>
+
+
+<section id="conos">
+ <div class="plate"><span class="rivet"></span><h2>Conos frontales</h2><span class="num">07</span></div>
+ <p><b>Aliento del Wyrm</b> y <b>Cono de escarcha</b> eran áreas completas alrededor del Mago. Ahora son <b>conos frontales de 60°</b>, como en los MMO clásicos: campo nuevo <code>_coneAngle</code> en <code>AbilityDefinition</code> (0 = círculo completo). Solo golpean lo que está delante. En la animación se lanzan como dirigidos (la palma empuja hacia delante) aunque en los datos sean de área; la Nova de escarcha y la Onda de brasas siguen siendo alrededor.</p>
+ <div class="gal two">
+ <figure><button><img src="img/cono_aliento.jpg" alt="Aliento del Wyrm en cono" loading="lazy"></button><figcaption>Aliento del Wyrm: llamarada en cono hacia delante.</figcaption></figure>
+ <figure><button><img src="img/cono_escarcha.jpg" alt="Cono de escarcha" loading="lazy"></button><figcaption>Cono de escarcha: hielo hacia delante.</figcaption></figure>
+ <figure><button><img src="img/cono_aliento_juego.jpg" alt="Mago lanzando el Aliento del Wyrm" loading="lazy"></button><figcaption>El Mago lanzando el Aliento con la suelta dirigida.</figcaption></figure>
+ </div>
+ <div class="estado">
+ <div class="c-ok"><h4>Hecho</h4><ul><li>Ángulo de cono en los datos (60°)</li><li>Animación dirigida para los conos</li></ul></div>
+ <div class="c-ver"><h4>Verificado</h4><ul><li>Capturas de los dos conos</li></ul></div>
+ <div class="c-pend"><h4>Pendiente</h4><ul><li>Probar en duelo que fuera del cono no golpea</li></ul></div>
+ </div>
+</section>
+
+
+<section id="fuego">
+ <div class="plate"><span class="rivet"></span><h2>Efectos de fuego</h2><span class="num">08</span></div>
+ <p>Dos efectos propios nuevos en <code>OwnVfxBuilder</code> (piezas de Blender + partículas, ligeros para móvil):</p>
+ <ul class="plain">
+ <li><b>Onda de brasas</b>: anillo de fuego que se abre hasta 8 m a los pies del Mago, lenguas de llama hacia fuera, brasas y un fogonazo de luz. Antes usaba la Nova de escarcha de plantilla y <b>se veía hielo</b>.</li>
+ <li><b>Aliento del Wyrm</b>: llamarada en cono que sale hacia delante.</li>
+ </ul>
+ <div class="gal two">
+ <figure><button><img src="img/fuego_onda.jpg" alt="Onda de brasas" loading="lazy"></button><figcaption>Onda de brasas: el anillo de fuego abriéndose.</figcaption></figure>
+ <figure><button><img src="img/fuego_onda_juego.jpg" alt="Mago lanzando la Onda de brasas" loading="lazy"></button><figcaption>El Mago lanzando la Onda de brasas.</figcaption></figure>
+ </div>
+ <div class="estado">
+ <div class="c-ok"><h4>Hecho</h4><ul><li>Onda de brasas con fuego (ya no hielo)</li><li>Aliento del Wyrm con efecto propio</li></ul></div>
+ <div class="c-ver"><h4>Verificado</h4><ul><li>Capturas del efecto</li></ul></div>
+ <div class="c-pend"><h4>Pendiente</h4><ul><li>Rendimiento en el teléfono</li><li>Los arcanos siguen usando la Pica glacial como proyectil provisional</li></ul></div>
+ </div>
+</section>
+
+
+<section id="autoobjetivo">
+ <div class="plate"><span class="rivet"></span><h2>Autoobjetivo y menú por pestañas</h2><span class="num">09</span></div>
+ <p><b>Botón «Autotarget» en el HUD</b> (PC abajo a la izquierda; móvil sobre el tambor) que lo alterna y enseña ACTIVADO / APAGADO. Se sincroniza con la opción del menú. Reglas puras nuevas con tests:</p>
+ <ul class="plain">
+ <li>Prefiere <b>siempre</b> rival &gt; mascota &gt; maniquí, y salta del maniquí o de una mascota al rival cuando aparece.</li>
+ <li>Respeta lo elegido a mano; tras Esc espera 4 s; suelta lo elegido solo más allá de 50 m.</li>
+ <li>La cámara solo se gira hacia el objetivo hasta 50 m. Los NPC de la aldea nunca son candidatos.</li>
+ </ul>
+ <p><b>Opciones (tecla O) por pestañas</b>: Sonido, Interfaz, Combate y Controles, con «Restablecer» común. Sin pestaña de Gráficos: la calidad es fija en «Alto». Nuevas: «Botón Autotarget» Visible/Oculto (Interfaz) e «Intro al empezar» (Combate).</p>
+ <div class="gal two">
+ <figure><button><img src="img/at_pc_hud.jpg" alt="HUD de PC con botón Autotarget" loading="lazy"></button><figcaption>PC: el botón «Autotarget» abajo a la izquierda.</figcaption></figure>
+ <figure><button><img src="img/at_movil_hud.jpg" alt="HUD de móvil con botón Autotarget" loading="lazy"></button><figcaption>Móvil: el botón sobre el tambor de hechizos.</figcaption></figure>
+ <figure><button><img src="img/at_pc_combate.jpg" alt="Opciones pestaña Combate en PC" loading="lazy"></button><figcaption>Pestaña Combate (PC).</figcaption></figure>
+ <figure><button><img src="img/at_pc_interfaz.jpg" alt="Opciones pestaña Interfaz en PC" loading="lazy"></button><figcaption>Pestaña Interfaz (PC): tamaños, auras y botón Autotarget.</figcaption></figure>
+ <figure><button><img src="img/at_pc_sonido.jpg" alt="Opciones pestaña Sonido en PC" loading="lazy"></button><figcaption>Pestaña Sonido (PC).</figcaption></figure>
+ <figure><button><img src="img/at_pc_controles.jpg" alt="Opciones pestaña Controles en PC" loading="lazy"></button><figcaption>Pestaña Controles (PC): Automático / PC / Móvil.</figcaption></figure>
+ <figure><button><img src="img/at_movil_interfaz.jpg" alt="Opciones Interfaz en móvil" loading="lazy"></button><figcaption>Interfaz en móvil.</figcaption></figure>
+ <figure><button><img src="img/at_movil_combate.jpg" alt="Opciones Combate en móvil" loading="lazy"></button><figcaption>Combate en móvil.</figcaption></figure>
+ </div>
+ <div class="estado">
+ <div class="c-ok"><h4>Hecho</h4><ul><li>Botón Autotarget en PC y móvil</li><li>Reglas nuevas de prioridad y distancia</li><li>Opciones en 4 pestañas</li></ul></div>
+ <div class="c-ver"><h4>Verificado</h4><ul><li>Capturas de PC y móvil de cada pestaña</li><li>Tests EditMode: 477 pasados, 0 fallidos</li></ul></div>
+ <div class="c-pend"><h4>Pendiente</h4><ul><li>Probarlo en el teléfono con el dedo</li></ul></div>
+ </div>
+</section>
+
+
+<section id="placas">
+ <div class="plate"><span class="rivet"></span><h2>Placas y marco de objetivo</h2><span class="num">10</span></div>
+ <p>Las placas sobre las cabezas usan ahora las piezas de Synty Dark Fantasy HUD como el resto del combate:</p>
+ <ul class="plain">
+ <li>Barra de vida biselada con marco fino de metal; <b>color por bando</b> (rojo hostil, verde aliado, gris muerto; el nombre igual).</li>
+ <li><b>Rombo de nivel</b> a la izquierda, teñido del color de la clase.</li>
+ <li><b>Barra de casteo</b> bajo la vida (con el nombre del hechizo y el tiempo).</li>
+ <li>En el objetivo la placa crece, el marco pasa a dorado con brillo y encima sale una flecha roja.</li>
+ <li>Fila de <b>debuffs tuyos</b> encima (como los addons de WoW): icono, borde por escuela, barrido, segundos y cargas; hasta 6.</li>
+ <li>El marco del objetivo y el de la mascota usan la misma placa dorada del marco propio; el bando lo dicen el brillo rojo, el nombre rojo y la etiqueta ENEMIGO.</li>
+ </ul>
+ <div class="gal two">
+ <figure><button><img src="img/pl_antes_pc.jpg" alt="Placas antes en PC" loading="lazy"></button><figcaption>Antes (PC).</figcaption></figure>
+ <figure><button><img src="img/pl_despues_pc.jpg" alt="Placas después en PC" loading="lazy"></button><figcaption>Después (PC).</figcaption></figure>
+ <figure><button><img src="img/pl_zoom.jpg" alt="Detalle de placa con casteo" loading="lazy"></button><figcaption>Detalle: rombo de nivel 20, «Mago · IA de entrenamiento» y su casteo «Lanza de Magma 2.4 s».</figcaption></figure>
+ <figure><button><img src="img/pl_piezas.jpg" alt="Piezas de Synty usadas" loading="lazy"></button><figcaption>Piezas de Synty que se usan: aros, rombos y marcos finos.</figcaption></figure>
+ <figure><button><img src="img/pl_antes_movil.jpg" alt="Placas antes en móvil" loading="lazy"></button><figcaption>Antes (móvil).</figcaption></figure>
+ <figure><button><img src="img/pl_despues_movil.jpg" alt="Placas después en móvil" loading="lazy"></button><figcaption>Después (móvil).</figcaption></figure>
+ </div>
+ <div class="estado">
+ <div class="c-ok"><h4>Hecho</h4><ul><li>Placas con piezas de Synty, color por bando, nivel y casteo</li><li>Debuffs propios en la placa</li><li>Marcos de objetivo y mascota con la familia dorada</li></ul></div>
+ <div class="c-ver"><h4>Verificado</h4><ul><li>Antes y después en PC y móvil</li></ul></div>
+ <div class="c-pend"><h4>Pendiente</h4><ul><li>Tu visto bueno al tamaño en el teléfono</li></ul></div>
+ </div>
+</section>
+
+
+<section id="iconos">
+ <div class="plate"><span class="rivet"></span><h2>Iconos Krea 2</h2><span class="num">11</span></div>
+ <p>Te encantaron los iconos de talentos de <b>Krea 2 Turbo NVFP4</b> y pediste guardar ese estilo. Se generan en local y gratis en el generador local: pintados tipo WoW, cel-shading, contorno oscuro, fondo pintado oscuro, un color por camino, legibles a 64 px. Unos 28 s por icono (codificador de texto en CPU; en GPU el muestreo caía a ~17 s por paso). Qwen-Image Edit se descartó porque salía realista. Se sustituye solo el PNG: el GUID se conserva y nada en Unity se desengancha.</p>
+ <div class="tbl"><table>
+ <thead><tr><th>Grupo</th><th>Cuántos</th><th>Dónde</th></tr></thead>
+ <tbody>
+ <tr><td>Talentos de clase</td><td>90</td><td></td></tr>
+ <tr><td>Hechizos de clase (con ataques automáticos y trampas)</td><td>68</td><td></td></tr>
+ <tr><td>Mascotas: talentos + habilidades</td><td>27 + 12</td><td>, </td></tr>
+ <tr><td>Equipo: artefactos, armas, escudo, carcaj, bolsa, encantamientos, gemas, piedras</td><td>57</td><td>, (variantes azul/morada/naranja)</td></tr>
+ </tbody>
+ </table></div>
+ <div class="note"><b>Terminado.</b> 164 iconos nuevos copiados al proyecto, comprobados con MD5 y con su GUID conservado: <b>68 hechizos de clase</b> (todos los de Guerrero, Mago y Cazador, también los ataques automáticos y las trampas), <b>39 de mascotas</b> (27 y las habilidades) y <b>57 de equipo</b> (artefactos, armas, escudo, carcaj y bolsa por rareza, encantamientos, gemas y piedras). Se revisaron los pilotos y se rehicieron con un motivo mejor varios de mascotas y del Cazador. Los iconos anteriores están respaldados en el scratchpad, en.</div>
+ <div class="note"><b>«Imágenes guardadas como.txt»:</b> se revisaron las carpetas output, input, temp y user del generador local y el proyecto: 3390 PNG correctos, ningún.txt y ninguna extensión cambiada. Si los sigues viendo, dinos dónde.</div>
+ <h3>Hechizos por clase</h3>
+ <div class="gal wide">
+ <figure><button><img src="img/hoja_hech_Guerrero.jpg" alt="Hoja de hechizos del Guerrero" loading="lazy"></button><figcaption>Guerrero.</figcaption></figure>
+ <figure><button><img src="img/hoja_hech_Mago.jpg" alt="Hoja de hechizos del Mago" loading="lazy"></button><figcaption>Mago.</figcaption></figure>
+ <figure><button><img src="img/hoja_hech_Cazador.jpg" alt="Hoja de hechizos del Cazador" loading="lazy"></button><figcaption>Cazador (las flechas aún se parecen entre sí).</figcaption></figure>
+ </div>
+ <h3>Mascotas</h3>
+ <div class="gal wide">
+ <figure><button><img src="img/hoja_masc_Zorro.jpg" alt="Hoja del Zorro" loading="lazy"></button><figcaption>Zorro.</figcaption></figure>
+ <figure><button><img src="img/hoja_masc_Quimera.jpg" alt="Hoja de la Quimera" loading="lazy"></button><figcaption>Quimera.</figcaption></figure>
+ <figure><button><img src="img/hoja_masc_Aguila.jpg" alt="Hoja del Águila" loading="lazy"></button><figcaption>Águila.</figcaption></figure>
+ </div>
+ <h3>Equipo</h3>
+ <div class="gal wide">
+ <figure><button><img src="img/hoja_eq_Artefactos.jpg" alt="Hoja de artefactos" loading="lazy"></button><figcaption>Artefactos (R1/R2/R3 = aura azul, morada o naranja).</figcaption></figure>
+ <figure><button><img src="img/hoja_eq_Armas_y_ranura.jpg" alt="Hoja de armas y ranura de clase" loading="lazy"></button><figcaption>Armas, escudo, carcaj y bolsa por rareza.</figcaption></figure>
+ <figure><button><img src="img/hoja_eq_Gemas_encantamientos_piedras.jpg" alt="Hoja de gemas, encantamientos y piedras" loading="lazy"></button><figcaption>Gemas, encantamientos y piedras.</figcaption></figure>
+ </div>
+ <h3>Talentos (todos)</h3>
+ <div class="gal wide">
+ <figure><button><img src="img/grid_talentos.jpg" alt="Hoja de iconos de talentos" loading="lazy"></button><figcaption>Talentos (carpeta de salida de Krea 2).</figcaption></figure>
+ </div>
+ <h3>Talentos por clase y pruebas</h3>
+ <div class="gal two">
+ <figure><button><img src="img/ic_tal_guerrero.jpg" alt="Talentos del Guerrero" loading="lazy"></button><figcaption>Guerrero: Carnicero, Verdugo y Baluarte.</figcaption></figure>
+ <figure><button><img src="img/ic_tal_mago.jpg" alt="Talentos del Mago" loading="lazy"></button><figcaption>Mago: Piromante, Arcanista y Escarcha.</figcaption></figure>
+ <figure><button><img src="img/ic_tal_cazador.jpg" alt="Talentos del Cazador" loading="lazy"></button><figcaption>Cazador: Francotirador, Envenenador y Cazador.</figcaption></figure>
+ <figure><button><img src="img/ic_comparacion.jpg" alt="Comparación de iconos" loading="lazy"></button><figcaption>Comparación de pruebas de estilo.</figcaption></figure>
+ <figure><button><img src="img/ic_piloto.jpg" alt="Lote piloto de iconos" loading="lazy"></button><figcaption>Lote piloto (con la prueba aclarada).</figcaption></figure>
+ <figure><button><img src="img/ic_hech_piloto.jpg" alt="Piloto de hechizos" loading="lazy"></button><figcaption>Piloto de hechizos.</figcaption></figure>
+ <figure><button><img src="img/ic_masc_piloto.jpg" alt="Piloto de mascotas" loading="lazy"></button><figcaption>Piloto de mascotas.</figcaption></figure>
+ <figure><button><img src="img/ic_eq_piloto.jpg" alt="Piloto de equipo" loading="lazy"></button><figcaption>Piloto de equipo: gemas, escudo, piedras.</figcaption></figure>
+ <figure><button><img src="img/ic_rehechos.jpg" alt="Iconos rehechos" loading="lazy"></button><figcaption>Rehechos tras revisión.</figcaption></figure>
+ <figure><button><img src="img/ic_tres.jpg" alt="Tres iconos" loading="lazy"></button><figcaption>Otros tres rehechos.</figcaption></figure>
+ </div>
+ <div class="estado">
+ <div class="c-ok"><h4>Hecho</h4><ul><li>90 talentos + 164 iconos nuevos (hechizos, mascotas, equipo) en el juego</li><li>Estilo guardado como regla para todo icono nuevo</li><li>Respaldo de los anteriores</li></ul></div>
+ <div class="c-ver"><h4>Verificado</h4><ul><li>Copia comprobada con MD5; GUID conservados</li><li>Pilotos revisados; varios de mascotas y del Cazador rehechos</li><li>3390 PNG correctos, ningún.txt</li></ul></div>
+ <div class="c-pend"><h4>Pendiente (aún flojos)</h4><ul><li>Flechas del Cazador parecidas entre sí</li><li>Cebo envenenado parece una calavera</li><li>Mina ígnea poco legible</li><li>Cabezas de zorro parecidas; águilas de cuerpo entero</li><li>Convergencia y Corte de tendón</li><li>Escudos R1-R3 casi iguales</li><li>Las armaduras PvP ya tienen 72 iconos propios (ver Equipo y forja); el resto de piezas sigue con iconos de Synty</li><li>4 scripts viejos pisarían estos iconos: llevan un aviso al principio, no ejecutarlos</li></ul></div>
+ </div>
+</section>
+
+
+<section id="sonidos">
+ <div class="plate"><span class="rivet"></span><h2>Sonidos de hechizos</h2><span class="num">12</span></div>
+ <p>Escuchaste los 154 sonidos en la página «Forja de Hechizos» y pediste rehacer casi todo el Cazador, el Guerrero y las 4 trampas (los de Mirelo «suenan fatal»), y del Mago: Cono de escarcha, Cortahechizos, Descarga Arcana, Égida, Misiles Arcanos, Nova de escarcha, Polimorfia, Saeta de Escarcha, Semilla ígnea y el impacto de Tormenta de hielo.</p>
+ <p><b>Te gustaron</b>: Aliento del wyrm, Congelación profunda, Convergencia, Destello, Esfera Ígnea, Estrella cadente, Nova prismática, Onda de brasas, Pica glacial, Polimorfia arcana, Singularidad arcana y Trance reparador.</p>
+ <h3>Lo que se aprendió de tus referencias</h3>
+ <p>Stable Audio 3 (Small y Medium) y MMAudio sonaban «muy reales, nada dark fantasy». Dejaste dos ejemplos («descarga de hielo», precast y lanzamiento) que se usan <b>solo para analizar</b>, nunca se copian al juego:</p>
+ <ul class="plain">
+ <li><b>Precast</b>: rumor grave y apagado. 91 % de la energía por debajo de 250 Hz, nada por encima de 1,6 kHz, centroide ~730 Hz, nivel constante con aleteo. Es también el bucle.</li>
+ <li><b>Lanzamiento</b>: un «fuuump» grave de 0,8 s que sube en 0,2 s; 94 % ruido percusivo, sin «zing».</li>
+ </ul>
+ <p>Con ese perfil se diseña por capas en y se compara cada resultado con la referencia por centroide, % de graves y % armónico.</p>
+ <div class="gal two">
+ <figure><button><img src="img/son_ref_precast.jpg" alt="Espectrograma de la referencia precast" loading="lazy"></button><figcaption>Tu referencia, precast: energía pegada abajo y constante.</figcaption></figure>
+ <figure><button><img src="img/son_ref_lanz.jpg" alt="Espectrograma de la referencia lanzamiento" loading="lazy"></button><figcaption>Tu referencia, lanzamiento: golpe grave y corto.</figcaption></figure>
+ <figure><button><img src="img/son_espectros.jpg" alt="Espectrogramas de sonidos del juego" loading="lazy"></button><figcaption>Espectrogramas de los sonidos revisados.</figcaption></figure>
+ <figure><button><img src="img/son_espectros2.jpg" alt="Más espectrogramas" loading="lazy"></button><figcaption>Más espectrogramas de la revisión.</figcaption></figure>
+ </div>
+ <div class="note"><b>Saeta de Escarcha aprobada.</b> Ya está en el juego con el diseño <code>saeta_wow</code>: inicio «densa», bucle «grave», lanzamiento «densa» e impacto «grave». Copia de los anteriores en el scratchpad. Para los demás hechizos se seguirá este método, no los modelos de IA de audio.</div>
+ <div class="estado">
+ <div class="c-ok"><h4>Hecho</h4><ul><li>Perfil sonoro aprendido de tus referencias</li><li>Saeta de Escarcha rehecha con capas</li></ul></div>
+ <div class="c-ver"><h4>Verificado</h4><ul><li>Aprobada por ti</li></ul></div>
+ <div class="c-pend"><h4>Pendiente</h4><ul><li>Rehacer con el mismo método el resto de la lista</li><li>Estudio de los sonidos de WoW hecho: ver <a href="#estudio-sonidos">Estudio de sonidos de WoW</a></li></ul></div>
+ </div>
+</section>
+
+
+<section id="noche">
+ <div class="plate"><span class="rivet"></span><h2>Lo que se hizo esta noche</h2><span class="num">13</span></div>
+ <p>Lo que pediste antes de dormir (~5:30), repartido en frentes de trabajo en paralelo con un candado de Unity para que no se pisen al reconstruir o entrar en Play. Todos han terminado; la validación conjunta va ahora.</p>
+
+ <h3 id="forja">Equipo, forja y abalorios <span class="tag t-ver">terminado y comprobado</span></h3>
+ <p class="kicker"><span class="tag t-ok">0 errores</span> <span class="tag t-ok">538 / 538 tests</span> <span class="tag t-ok">validador: 0 errores</span> <span class="tag t-ver">forja probada en Play, PC y móvil</span> <span class="tag t-ver">2 abalorios con proc probados</span></p>
+
+ <h3>1 · Stats: raíz + 2 bonus, con rango por calidad</h3>
+ <ul class="plain">
+ <li><b>Raíz</b> (la llevan todas las piezas de esa plantilla): armadura (en armaduras y capas) + Aguante + el atributo del rol. Placas: Fuerza; mallas: Agilidad + poder de ataque; tela: Intelecto + poder con hechizos; armas: daño de arma; escudos: valor de bloqueo.</li>
+ <li><b>2 stats bonus</b> al azar de la bolsa de la clase. Guerrero: temple, crítico, golpe, pericia, penetración. Cazador: temple, crítico, golpe, penetración. Mago y joyería de caster: temple, crítico, celeridad, golpe, Espíritu. Joyería física: temple, crítico, golpe, penetración, pericia. Escudos: temple, bloqueo, golpe, pericia.</li>
+ <li><b>Valor</b> = objetivo × peso de la ranura. Pesos: cabeza, pecho y piernas 1; hombros, manos, cintura y pies 0,75; muñecas 0,55; capa, collar y anillos 0,6; armas a dos manos 1,4 y a una mano 0,8; escudo 0,8; carcaj y bolsa 0,5.</li>
+ </ul>
+ <div class="tbl"><table>
+ <thead><tr><th>Calidad</th><th>Rango sobre el objetivo</th><th>Temple (8)</th><th>Crítico (5)</th><th>Golpe (4)</th><th>Pericia (3)</th><th>Espíritu (6)</th><th>Fuerza del yelmo de Guerrero (16)</th></tr></thead>
+ <tbody>
+ <tr><td>Verde</td><td>45-55 %</td><td>4-4</td><td>2-3</td><td>2-2</td><td>1-2</td><td>3-3</td><td>7-9</td></tr>
+ <tr><td>Azul</td><td>62-75 %</td><td>5-6</td><td>3-4</td><td>2-3</td><td>2-2</td><td>4-4</td><td>10-12</td></tr>
+ <tr><td>Morado</td><td>85-<b>100 %</b></td><td>7-8</td><td>4-5</td><td>3-4</td><td>3-3</td><td>5-6</td><td>14-16</td></tr>
+ <tr><td>Naranja</td><td>102-112 %</td><td>8-9</td><td>5-6</td><td>4-4</td><td>3-3</td><td>6-7</td><td>17-18</td></tr>
+ </tbody>
+ </table></div>
+ <p>El <b>morado al máximo</b> coincide con los objetivos del «conjunto épico completo». Ejemplo real (yelmo morado del Guerrero): armadura 186-219, Aguante 12-14, Fuerza 14-16 y bolsa de temple 7-8, crítico 4-5, golpe 3-4, pericia 3-3, penetración 4-5. El inventario de pruebas pasó a la clave porque las piezas guardadas antes ya no son válidas (la clave vieja se conserva, sin usar).</p>
+
+ <h3>2 · Reglas de la forja (estilo PokeMMO)</h3>
+ <ol>
+ <li>La <b>pieza base</b> se conserva siempre. La <b>donante</b> lleva la <b>Piedra de forja</b> (61000) y <b>se destruye</b>.</li>
+ <li><b>Compatibilidad por tipo</b>, no por plantilla: misma ranura, mismo tipo de armadura (o subclase de arma), misma rareza, clase y rol. Cualquier yelmo de placas morado del Guerrero sirve para otro.</li>
+ <li>La donante da <b>una</b> stat suya que tenga <b>al máximo</b>:
+ <ul>
+ <li>si la base ya la tiene, esa línea sube a su máximo (basta la Piedra de forja);</li>
+ <li>si la base no la tiene pero su plantilla la admite, hace falta la <b>Piedra de forja doble</b> (61001) y <b>sustituye</b> una stat bonus que eliges tú (sustituir y no añadir mantiene «raíz + 2 bonus»);</li>
+ <li>si la plantilla no admite esa stat, no se puede.</li>
+ </ul></li>
+ <li>La base conserva encantamiento, gemas y número de serie.</li>
+ <li><b>Base perfecta → naranja</b>: con todas sus stats al máximo pasa a su versión legendaria, con las mismas stats y una tirada nueva al azar dentro del rango naranja (siempre por encima del morado perfecto). Las naranjas se siguen forjando entre sí hasta la naranja perfecta.</li>
+ <li>Las piedras son objetos de la bolsa. En modo dev, si no quedan, sale gratis y «+ Piedras» mete 3 de cada.</li>
+ <li><b>Hoy se calcula en el cliente</b>, porque el inventario aún es local. El servidor valida cada pieza al equiparla (tiradas en rango, raíz completa y exactamente 2 bonus). Pendiente: pasar la forja al servidor por RPC con.</li>
+ </ol>
+ <p><b>Ventana de Forja</b> (tecla F, PC y móvil): base, donante y una fila por stat con «base · donante» (lo que está al máximo sale en oro), botones «Quitar» y «Heredar», «Piedra (n)» y «Doble (n)», vista previa con los errores explicados, «Al azar», «Forjar», «Vaciar», «+ Piedras» y filtro «Piedras». Al elegir donante sugiere sola la stat y la piedra.</p>
+ <div class="gal two">
+ <figure><button><img src="img/eq_forja_pc.jpg" alt="Ventana de forja en PC" loading="lazy"></button><figcaption>PC: caso con Piedra doble, hereda Temple al máximo y quita Crítico.</figcaption></figure>
+ <figure><button><img src="img/eq_forja_pc_despues.jpg" alt="Ventana de forja tras forjar" loading="lazy"></button><figcaption>Tras «Forjar»: «Forjada: 3/5 stats al máximo. Gastado: Piedra de forja doble (gratis, modo dev)». Captura anterior a acortar los nombres de las filas.</figcaption></figure>
+ <figure><button><img src="img/eq_forja_movil.jpg" alt="Ventana de forja en móvil" loading="lazy"></button><figcaption>Móvil a 2400×1080.</figcaption></figure>
+ </div>
+
+ <h3 id="abalorios">3 · Abalorios con proc</h3>
+ <p>Disparadores nuevos: <b>al golpear</b> (o solo al criticar), <b>al recibir daño</b> (el aura «al objetivo» va al atacante, como unas espinas) y <b>al lanzar</b> cualquier habilidad que no sea el ataque automático. Los tira el servidor y cada uno deja una línea en la consola.</p>
+ <div class="tbl"><table>
+ <thead><tr><th>Abalorio</th><th>Calidad · rol</th><th>Efecto</th></tr></thead>
+ <tbody>
+ <tr><td>Escama de Guiverno</td><td>Azul · cualquiera</td><td>Al recibir daño, 20 %: escudo de 150 durante 6 s (cada 30 s)</td></tr>
+ <tr><td>Diente de Huargo</td><td>Azul · físico</td><td>Al golpear, 25 %: sangrado de 60 en 6 s (cada 20 s)</td></tr>
+ <tr><td>Vela del Penitente</td><td>Azul · caster</td><td>Al lanzar, 15 %: +20 de celeridad 10 s (cada 40 s)</td></tr>
+ <tr><td>Frasco de Humo Amargo</td><td>Azul · cualquiera</td><td>Uso: enemigos a 8 m hacen un 20 % menos de daño 6 s (1 min 30 s)</td></tr>
+ <tr><td>Corazón de Mantícora</td><td>Morado · físico</td><td>Al recibir daño, 15 %: +50 de poder de ataque 10 s (cada 40 s)</td></tr>
+ <tr><td>Ojo de la Tormenta Quieta</td><td>Morado · caster</td><td>Al lanzar, 20 %: +30 de poder con hechizos y +15 de crítico 10 s (cada 45 s)</td></tr>
+ <tr><td>Espina del Rosal Negro</td><td>Morado · cualquiera</td><td>Al recibir daño, 30 %: el atacante sufre 80 de Naturaleza en 8 s (cada 15 s)</td></tr>
+ <tr><td>Reloj de Arena Invertido</td><td>Morado · cualquiera</td><td>Uso: recupera el 20 % de la vida (2 min)</td></tr>
+ <tr><td>Cuerno del Berserker Rojo</td><td>Morado · físico</td><td>Uso: +80 de poder de ataque 15 s, pero +10 % de daño recibido (2 min)</td></tr>
+ <tr><td>Grimorio de Páginas Ardientes</td><td>Morado · caster</td><td>Uso: +40 de poder con hechizos y +20 de celeridad 12 s (2 min)</td></tr>
+ </tbody>
+ </table></div>
+ <p>Los morados tienen versión naranja de forja (ID + 10 000). <b>Verdes mejorados</b> (10 %, una vez cada 30 s): Ceniza de Tumba (al golpear, +20 de poder de ataque), Brasa Perpetua (al lanzar, +12 de poder con hechizos), Marca del Cazador (al recibir daño, +60 de armadura) y Cáliz Sediento (al recibir daño, +8 de Espíritu).</p>
+ <div class="note"><b>Probado en Play.</b> Al Guerrero se le equiparon Espina del Rosal Negro y Corazón de Mantícora y recibió 25 golpes del maniquí:<br>
+ <br>
+ <br>
+ El poder de ataque pasó de <b>406 a 456</b>. El daño de las espinas no se nota en la vida del maniquí (tiene 1E+09), pero el aura sí se aplica.</div>
+
+ <h3 id="sets">4 · Sets PvP</h3>
+ 
+ <div class="tbl"><table>
+ <thead><tr><th>Clase</th><th>Azul</th><th>Morado</th><th>Naranja (solo forja)</th></tr></thead>
+ <tbody>
+ <tr><td>Guerrero (placas)</td><td>Duelista de Ceniza (set 4)</td><td>Campeón de Obsidiana (set 7)</td><td>Señor de la Forja Eterna (set 10)</td></tr>
+ <tr><td>Mago (tela)</td><td>Augur de la Arena (set 5)</td><td>Hechicero del Eclipse (set 8)</td><td>Llama Inmortal (set 11)</td></tr>
+ <tr><td>Cazador (mallas)</td><td>Batidor de la Arena (set 6)</td><td>Acechador de Jade (set 9)</td><td>Halcón Solar (set 12)</td></tr>
+ </tbody>
+ </table></div>
+ <p>IDs: 20 000 azul / 30 000 morado / 40 000 naranja + 1000 / 2000 / 3000 por clase + ranura × 20 (yelmo morado del Guerrero = 31000).</p>
+
+ <h3>5 · 84 iconos nuevos con Krea 2</h3>
+ <p>72 piezas de armadura (3 clases × 3 calidades × 8 ranuras, ), los 10 abalorios y las 2 piedras. Copiados a y enlazados en el constructor. Así las armaduras dejan de usar los iconos de Synty.</p>
+ <div class="gal wide">
+ <figure><button><img src="img/eq_hoja_iconos_pvp.jpg" alt="Hoja con los 84 iconos de equipo PvP" loading="lazy"></button><figcaption>Los 84 iconos nuevos: armaduras PvP por clase y calidad, abalorios y piedras de forja.</figcaption></figure>
+ </div>
+ <div class="estado">
+ <div class="c-ok"><h4>Hecho</h4><ul><li>Raíz + 2 bonus con rangos por calidad</li><li>Forja nueva con piedra simple y doble, y paso a naranja</li><li>10 abalorios nuevos y 4 verdes mejorados, con 3 disparadores</li><li>Sets PvP con IDs estables</li><li>84 iconos</li></ul></div>
+ <div class="c-ver"><h4>Verificado</h4><ul><li>0 errores de compilación; 538/538 tests (10 nuevos de forja); validador 0 errores</li><li>Forja en Play, PC y móvil</li><li>Dos procs en Play (poder de ataque 406 → 456)</li><li>PlayerPrefs del usuario restaurados</li></ul></div>
+ <div class="c-pend"><h4>Pendiente</h4><ul><li>Forja en el servidor (necesita inventario en el servidor y RPC)</li><li>Repetir capturas tras la última reconstrucción (la intro tapa la interfaz al arrancar)</li><li>Ver en pantalla el ajuste del título de la donante en móvil</li><li>El equipo de pruebas sigue con los abalorios viejos (los nuevos se equipan desde la bolsa o la forja)</li><li>Algunas líneas pequeñas (golpe o pericia en muñecas) salen siempre al máximo</li></ul></div>
+ </div>
+
+ <h3 id="armaduras">Armaduras visibles <span class="tag t-ver">terminado y verificado en Play</span></h3>
+ 
+ <div class="tbl"><table>
+ <thead><tr><th>Clase</th><th>Azul</th><th>Morado</th><th>Naranja</th></tr></thead>
+ <tbody>
+ <tr><td>Guerrero</td><td>Knights_02, capa azul</td><td>Knights_03, tabardo morado y yelmo con corona</td><td>Knights_01, león blanco y oro, capa carmesí</td></tr>
+ <tr><td>Mago</td><td>Sorcerers_01 + capucha de Sorcerers_03</td><td>Sorcerers_05</td><td>Sorcerers_06</td></tr>
+ <tr><td>Cazador</td><td>Elven_01 + yelmo de Elven_05</td><td>Elven_02 + yelmo de Elven_06</td><td>Elven_03 dorado</td></tr>
+ </tbody>
+ </table></div>
+ <p>Triángulos con el equipo completo: <b>14-19 k</b> (antes, con el modelo de inicio, 13-16 k); sin equipo, unos 6 k. Ejemplo medido en Play con el Mago: azul 14 386, morado 18 103, naranja 17 602 (1 material); con calidades mezcladas, 14 002 y 3 materiales.</p>
+ <div class="gal two">
+ <figure><button><img src="img/arm_g.jpg" alt="Guerrero en Play con armaduras" loading="lazy"></button><figcaption>Guerrero en Play: sin equipo, azul, morado, naranja y mezcla.</figcaption></figure>
+ <figure><button><img src="img/arm_m.jpg" alt="Mago en Play con armaduras" loading="lazy"></button><figcaption>Mago en Play, de frente y de espalda.</figcaption></figure>
+ <figure><button><img src="img/arm_c.jpg" alt="Cazador en Play con armaduras" loading="lazy"></button><figcaption>Cazador en Play.</figcaption></figure>
+ <figure><button><img src="img/arm_g_leg.jpg" alt="Guerrero con el set naranja" loading="lazy"></button><figcaption>Guerrero con el naranja: Señor de la Forja Eterna.</figcaption></figure>
+ <figure><button><img src="img/arm_m_leg.jpg" alt="Mago con el set naranja" loading="lazy"></button><figcaption>Mago con el naranja: Llama Inmortal.</figcaption></figure>
+ <figure><button><img src="img/arm_c_leg.jpg" alt="Cazador con el set naranja" loading="lazy"></button><figcaption>Cazador con el naranja: Halcón Solar.</figcaption></figure>
+ <figure><button><img src="img/arm_g_mezcla.jpg" alt="Guerrero con piezas mezcladas" loading="lazy"></button><figcaption>Guerrero con piezas de distintas calidades.</figcaption></figure>
+ <figure><button><img src="img/arm_m_mezcla.jpg" alt="Mago con piezas mezcladas" loading="lazy"></button><figcaption>Mago con mezcla: sin hombreras ni capa.</figcaption></figure>
+ <figure><button><img src="img/arm_c_mezcla.jpg" alt="Cazador con piezas mezcladas" loading="lazy"></button><figcaption>Cazador con mezcla.</figcaption></figure>
+ <figure><button><img src="img/arm_todas.jpg" alt="Todas las armaduras en el banco" loading="lazy"></button><figcaption>Banco: las tres clases sin equipo, azul, morado y naranja.</figcaption></figure>
+ <figure><button><img src="img/arm_knights.jpg" alt="Presets de Fantasy Knights" loading="lazy"></button><figcaption>Presets de Fantasy Knights de los que se eligió.</figcaption></figure>
+ <figure><button><img src="img/arm_sorcerers.jpg" alt="Presets de Fantasy Sorcerers" loading="lazy"></button><figcaption>Presets de Fantasy Sorcerers.</figcaption></figure>
+ <figure><button><img src="img/arm_elven.jpg" alt="Presets de Elven Warriors" loading="lazy"></button><figcaption>Presets de Elven Warriors.</figcaption></figure>
+ </div>
+ <div class="estado">
+ <div class="c-ok"><h4>Hecho</h4><ul><li>Aspecto por pieza en las 3 clases y en la IA</li><li>Aspecto propio para cada set PvP</li><li>Una sola malla combinada</li><li>Paquetes importados sin el diálogo de firma</li></ul></div>
+ <div class="c-ver"><h4>Verificado</h4><ul><li>En Play: anfitrión con las tres clases y una IA de Mago</li><li>Sin equipo, azul, morado, naranja y mezcla, de frente y de espalda</li></ul></div>
+ <div class="c-pend"><h4>Pendiente</h4><ul><li>Cliente remoto real sin probar (el dato replicado debería bastar)</li><li>Pelo azul de los presets en Mago y Cazador sin casco</li><li>La capa y el arma envainada se solapan un poco</li><li>Sin aspecto verde propio</li><li>Algunos colores siguen la calidad y no la descripción del set</li></ul></div>
+ </div>
+
+ <h3 id="botin">Botín, cofres y cadáver <span class="tag t-ver">probado en Play</span></h3>
+ <ul class="plain">
+ <li><b>Cofres de pruebas</b>: uno en el claro de inicio y otro en la plaza; botín personal para tu clase (2 piezas + 1 abalorio, 30 % moradas); se rellena 15 s después de vaciarlo.</li>
+ <li><b>Quimera Abisal</b>: al morir deja cadáver con brillo dorado y botín de la clase de quien la mató (3 + 1, 60 % moradas, 20-40 puntos de arena); no revive hasta que se vacía, luego vuelve a los 12 s.</li>
+ <li>Ventana de botín estilo WoW: clic = coger, «Coger todo», «Cerrar». El servidor decide todo.</li>
+ </ul>
+ <div class="note"><b>Probado en la validación final</b> (como host; 15/15): el cofre del Guerrero da 3 piezas de su clase, al cogerlas el inventario pasa de 457 a 460 objetos y el cofre se rellena a los 15 s. La Quimera muere y deja cadáver con brillo, 4 piezas y 22 puntos; no revive hasta vaciarla y después vuelve con 9720 de vida. Ver <a href="#validacion">Validación final</a>.</div>
+ <div class="gal two">
+ <figure><button><img src="img/val_02_botin_cofre.jpg" alt="Cofre de pruebas con botín del Guerrero" loading="lazy"></button><figcaption>Cofre de pruebas con botín del Guerrero.</figcaption></figure>
+ <figure><button><img src="img/val_03_botin_cadaver_quimera.jpg" alt="Cadáver de la Quimera Abisal con su botín" loading="lazy"></button><figcaption>Cadáver de la Quimera Abisal con su botín.</figcaption></figure>
+ </div>
+
+ <h3 id="intendente">Intendente de la arena <span class="tag t-ver">probado en Play</span></h3>
+ <p><b>Ysolde</b> en la plaza vende el equipo de arena con pestañas Azul / Morado / Naranja. Puntos: +20 duelo, +10 rival IA, +25 monstruo; <b>F8</b> o «+500» dan puntos de pruebas. Precio: azul 100, morada 250, naranja 600, por ranura (arma ×1,5). Compra validada por el servidor.</p>
+ <p>Ysolde ya tiene voz propia («Intendente»); ver la sección <a href="#npc">NPC</a>.</p>
+ <div class="note"><b>Probado:</b> «+500» deja el saldo en 847 puntos; la tienda enseña 32 filas entre azul, morado y naranja; una compra de 375 puntos deja 472 y añade 1 objeto a la bolsa.</div>
+ <div class="gal two">
+ <figure><button><img src="img/val_04_vendedor_ysolde.jpg" alt="Ysolde, intendente de la arena, con la tienda abierta" loading="lazy"></button><figcaption>Ysolde, intendente de la arena, con la tienda abierta.</figcaption></figure>
+ </div>
+
+ <h3 id="voces">Voces por género <span class="tag t-ver">terminado y probado en Play</span></h3>
+ <p>Detalle, tonos medidos, frases y capturas en la sección <a href="#npc">NPC</a>: Lirael regenerada a 198 Hz, 40 clips revisados y 4 voces nuevas (Guardiana, Aldeana, Aldeano, Intendente). Falta que las escuches y las confirmes.</p>
+
+ <h3 id="intro">Intro con narrador <span class="tag t-ver">terminada y probada en Play (PC y móvil)</span></h3>
+ <p>Como la intro de cada raza en WoW. Al aparecer el jugador, un <b>narrador</b> con voz y subtítulos cuenta una de las 3 intros de su clase, elegida al azar (32-40 s). Mientras tanto, la cámara vuela desde la plaza de Ellandor (a 26 m de altura) por la calle, el arco, el vado y el sendero hasta colocarse detrás del personaje, y enlaza con la cámara de juego sin salto. Hay franjas de cine, título y fundido desde negro; la música de la arena baja al 35 % mientras habla.</p>
+ <ul class="plain">
+ <li><b>Saltar</b>: botón «Saltar intro», Esc, Espacio, WASD o un toque. Mientras dura no te mueves ni lanzas.</li>
+ <li>Sale una vez por partida. Se puede quitar en Opciones ▸ Combate ▸ «Intro al empezar».</li>
+ <li><b>Voz nueva «Narrador»</b> (Qwen3-TTS, semilla 11, ~90 Hz, grave y épica): 36 líneas, todas con Whisper ≥ 0,91. Las muestras del casting están en.</li>
+ <li>Ejemplos con humor: Guerrero, «Los dioses tallaron Forjas a golpe de martillo... y, por ahorrar, con muy pocos polígonos»; Cazador, «Llevas flechas para una semana... y un plan para diez minutos».</li>
+ <li>14 tests nuevos (ruta Catmull-Rom centrípeta y tiempos de las líneas).</li>
+ </ul>
+ <div class="gal two">
+ <figure><button><img src="img/int_titulo.jpg" alt="Título Forjas sobre la plaza" loading="lazy"></button><figcaption>1,8 s: título «Forjas · Bosque Encantado · Ellandor» sobre la plaza.</figcaption></figure>
+ <figure><button><img src="img/int_t15.jpg" alt="Cámara entre las torres" loading="lazy"></button><figcaption>15 s: la cámara baja por la calle entre las torres.</figcaption></figure>
+ <figure><button><img src="img/int_t21.jpg" alt="Cámara sobre el sendero" loading="lazy"></button><figcaption>21 s: hacia el sendero del bosque, con subtítulos.</figcaption></figure>
+ <figure><button><img src="img/int_t28.jpg" alt="Cámara en el bosque" loading="lazy"></button><figcaption>28 s: el bosque encantado.</figcaption></figure>
+ <figure><button><img src="img/int_t31.jpg" alt="Cámara llega al arco del claro" loading="lazy"></button><figcaption>31 s: llegada al arco del claro, última frase.</figcaption></figure>
+ <figure><button><img src="img/int_t38.jpg" alt="Cámara de juego detrás del personaje" loading="lazy"></button><figcaption>38 s: fin de la intro, la cámara de juego queda detrás del personaje sin salto.</figcaption></figure>
+ <figure><button><img src="img/int_movil.jpg" alt="Intro en móvil" loading="lazy"></button><figcaption>Móvil: la intro con subtítulos grandes y «Saltar intro».</figcaption></figure>
+ <figure><button><img src="img/int_movil_toque.jpg" alt="Móvil tras saltar con un toque" loading="lazy"></button><figcaption>Móvil: tras saltarla con un toque, el HUD táctil vuelve.</figcaption></figure>
+ </div>
+ <div class="estado">
+ <div class="c-ok"><h4>Hecho</h4><ul><li>3 intros por clase con voz y subtítulos</li><li>Vuelo de cámara que enlaza sin salto</li><li>Formas de saltarla y opción para quitarla</li><li>Voz «Narrador» con 36 líneas</li></ul></div>
+ <div class="c-ver"><h4>Verificado</h4><ul><li>En Play en PC y móvil</li><li>14 tests nuevos</li><li>Whisper ≥ 0,91 en las 36 líneas</li></ul></div>
+ <div class="c-pend"><h4>Pendiente</h4><ul><li>Que escuches la voz del narrador</li><li>Falta captura de la opción</li><li>Sin probar en el teléfono ni con un cliente por «Unirse»</li></ul></div>
+ </div>
+
+ <h3 id="animales">Animales de Synty (POLYGON Dog Pack) <span class="tag t-ver">terminado y probado en Play</span></h3>
+ <p>POLYGON Dog Pack, Fantasy Rivals y Dungeon se importaron sin el diálogo de firma con, que no pisa archivos existentes.</p>
+ <ul class="plain">
+ <li><b>Zorro de Synty</b> (, 2012 triángulos; el propio tenía 7700): sustituye al zorro mascota y a los zorros del bosque.</li>
+ <li><b>Mascota nueva: el Lobo</b> (, 1978 triángulos), cuarta familia del Cazador, «Manada: acoso y caza»:
+ <ul>
+ <li><b>Colmillada</b>.</li>
+ <li><b>Mordisco al Tendón</b>: −50 % de velocidad durante 6 s.</li>
+ <li><b>Aullido de Caza</b>: Presa Marcada, +10 % de daño recibido.</li>
+ <li>Especial <b>Asalto de la Manada</b>: salta, hace 450 de daño y enraíza 2 s.</li>
+ <li>Árbol de 10 nodos con 13 iconos de Krea 2.</li>
+ </ul></li>
+ <li><b>Quimera y Águila</b> siguen siendo modelos propios.</li>
+ <li><b>Animaciones de Synty</b>: locomoción según la velocidad, alerta, mordisco y zarpazo alternos, salto, aullido, golpe recibido, muerte y revivir, reposos (olfatear, sacudirse, bostezar, sentarse, dormir) y, en la fauna, escarbar, comer y beber.</li>
+ </ul>
+ <div class="gal two">
+ <figure><button><img src="img/ani_preview_perros.jpg" alt="Zorro y lobo de Synty en varias poses" loading="lazy"></button><figcaption>Lobo y zorro de Synty con sus animaciones (vista previa).</figcaption></figure>
+ <figure><button><img src="img/ani_iconos_lobo.jpg" alt="Iconos del Lobo" loading="lazy"></button><figcaption>Los 13 iconos del Lobo hechos con Krea 2.</figcaption></figure>
+ <figure><button><img src="img/ani_lobo_1_siguiendo.jpg" alt="Lobo siguiendo al Cazador" loading="lazy"></button><figcaption>El Lobo sigue al Cazador.</figcaption></figure>
+ <figure><button><img src="img/ani_lobo_2_ataque_4.jpg" alt="Lobo atacando" loading="lazy"></button><figcaption>El Lobo ataca al objetivo.</figcaption></figure>
+ <figure><button><img src="img/ani_lobo_4_rival_4.jpg" alt="Lobo contra el rival" loading="lazy"></button><figcaption>El Lobo contra el rival IA.</figcaption></figure>
+ <figure><button><img src="img/ani_lobo_3_muerto.jpg" alt="Lobo muerto" loading="lazy"></button><figcaption>Animación de muerte del Lobo.</figcaption></figure>
+ <figure><button><img src="img/ani_zorro_1_siguiendo.jpg" alt="Zorro mascota siguiendo" loading="lazy"></button><figcaption>El nuevo zorro mascota siguiendo al Cazador.</figcaption></figure>
+ <figure><button><img src="img/ani_zorro_2_ataque_2.jpg" alt="Zorro mascota atacando" loading="lazy"></button><figcaption>El zorro mascota atacando.</figcaption></figure>
+ <figure><button><img src="img/ani_fauna_zorro_1_a.jpg" alt="Zorro de la fauna junto a setas" loading="lazy"></button><figcaption>Zorro de la fauna del bosque.</figcaption></figure>
+ <figure><button><img src="img/ani_fauna_zorro_2_a.jpg" alt="Zorro de la fauna en el claro" loading="lazy"></button><figcaption>Otro zorro de la fauna paseando.</figcaption></figure>
+ </div>
+ <div class="estado">
+ <div class="c-ok"><h4>Hecho</h4><ul><li>Zorro de Synty como mascota y en la fauna</li><li>Lobo, cuarta familia de mascota, con 4 habilidades y árbol de 10 nodos</li><li>Animaciones de Synty en mascotas y fauna</li></ul></div>
+ <div class="c-ver"><h4>Verificado</h4><ul><li>En Play: seguir, atacar, morir, contra el rival</li><li>538 tests</li></ul></div>
+ <div class="c-pend"><h4>Pendiente</h4><ul><li>Falta captura de la ventana de mascota (P) con 4 pestañas</li><li>El Lobo usa sonidos prestados</li><li>Balance sin medir</li><li>Textura negra del lobo (hay variantes grises)</li><li>Sin probar en el teléfono</li><li>El sabueso infernal del pack queda disponible como monstruo</li><li>No hay lobos en la fauna del bosque</li></ul></div>
+ </div>
+
+ <h3 id="miedo">Miedo y mono de Polimorfia <span class="tag t-ver">terminado y probado en Play</span></h3>
+ <p><b>Miedo</b>: el asustado ahora corre de verdad (unos 4,5 m/s, con la animación de correr), cambia de rumbo cada 1-2 s y evita las paredes. Sirve igual para el jugador y para la IA. El «camina raro» venía de que la IA se encaraba al rival y a la huida en el mismo fotograma.</p>
+ <ul class="plain">
+ <li><b>Calavera propia</b> sobre la cabeza: mira a la cámara, crece con la distancia para seguir leyéndose y se coloca por encima de la placa.</li>
+ <li><b>Pose de pánico</b> hecha por código (torso adelantado, brazos en alto agitándose, mira hacia atrás), porque ni Synty ni Kevin Iglesias traen una carrera de miedo.</li>
+ </ul>
+ <p><b>Mono de Polimorfia</b>: da pasitos de 1-2 m al azar con pausas de 0,7-2 s y nunca se aleja más de 2,5 m de donde lo convirtieron. Se mueve el cuerpo de verdad, así que la posición, la placa y el objetivo coinciden en todos los clientes.</p>
+ <div class="gal two">
+ <figure><button><img src="img/mie_miedoE_1.jpg" alt="Rival asustado con calavera huyendo por la plaza" loading="lazy"></button><figcaption>Rival IA asustado: calavera sobre la cabeza, huyendo por la plaza.</figcaption></figure>
+ <figure><button><img src="img/mie_miedoE_3.jpg" alt="Rival asustado más tarde" loading="lazy"></button><figcaption>El mismo miedo un poco después, ya con otro rumbo.</figcaption></figure>
+ <figure><button><img src="img/mie_jugMiedoB_1.jpg" alt="Jugador asustado" loading="lazy"></button><figcaption>El jugador asustado: también corre solo.</figcaption></figure>
+ <figure><button><img src="img/mie_miedoB_2.jpg" alt="Asustado junto a las casas" loading="lazy"></button><figcaption>Huyendo entre las casas, sin atravesar paredes.</figcaption></figure>
+ <figure><button><img src="img/mie_poliB_2.jpg" alt="Mono de Polimorfia en la plaza" loading="lazy"></button><figcaption>Mono de Polimorfia dando pasitos, con su placa encima.</figcaption></figure>
+ <figure><button><img src="img/mie_jugPoli_2.jpg" alt="Jugador convertido en mono" loading="lazy"></button><figcaption>El jugador convertido en mono.</figcaption></figure>
+ </div>
+ <div class="estado">
+ <div class="c-ok"><h4>Hecho</h4><ul><li>Huida real con cambios de rumbo y sin chocar con paredes</li><li>Calavera sobre la cabeza</li><li>Pose de pánico por código</li><li>Mono que pasea cerca de su sitio</li></ul></div>
+ <div class="c-ver"><h4>Verificado</h4><ul><li>En Play, en el jugador y en la IA</li><li>36 de 36 tests</li></ul></div>
+ <div class="c-pend"><h4>Pendiente</h4><ul><li>Sin probar con 2 clientes ni en el teléfono</li><li>Sin sonido de pánico</li><li>El maniquí no corre (no tiene movimiento)</li><li>Revisar la altura de la calavera en móvil</li></ul></div>
+ </div>
+
+ <h3 id="mazmorra">Misión del gigante y mazmorra <span class="tag t-ver">terminado y probado en Play</span></h3>
+ <p>Ver la <a href="#mazmorra-destacada">sección destacada</a> al principio de la página, con todas las capturas.</p>
+</section>
+
+
+<section id="validacion">
+ <div class="plate"><span class="rivet"></span><h2>Validación final</h2><span class="num">14</span></div>
+ <p class="kicker"><span class="tag t-ver">hecho y verificado</span> <span class="tag t-ok">0 errores de compilación</span> <span class="tag t-ok">validador: 0 errores</span> <span class="tag t-ok">538 / 538 tests</span> <span class="tag t-ok">LootTests 15 / 15</span></p>
+ <p>Se reconstruyó la escena sin errores y se jugó en Play como host de punta a punta.</p>
+ <h3>Botín y tienda</h3>
+ <ul class="plain">
+ <li><b>Cofre</b>: el del Guerrero da 3 piezas de su clase; al cogerlas el inventario pasa de 457 a 460; se rellena a los 15 s.</li>
+ <li><b>Quimera</b>: muere y deja cadáver con brillo, 4 piezas y 22 puntos; no revive hasta vaciarla; después revive con 9720 de vida.</li>
+ <li><b>Ysolde</b>: «+500» → 847 puntos; 32 filas en azul, morado y naranja; compra de 375 → quedan 472 puntos y +1 objeto.</li>
+ </ul>
+ <div class="note"><b>Fallo encontrado y arreglado.</b> «Reiniciar» con cadáveres pendientes lanzaba «Collection was modified» en, porque recorría una lista compartida mientras se vaciaba. Ahora usa su propia lista. Re-probado con 13 muertos y 3 cadáveres: quedan 0 y la consola está limpia.</div>
+ <h3>Prueba de humo</h3>
+ <ul class="plain">
+ <li>Las 3 clases con armadura visible (1 malla, ~18 000 triángulos) lanzando hechizos al maniquí.</li>
+ <li>Forja y talentos abiertos y usados.</li>
+ <li>Diálogo con Lirael con su voz.</li>
+ <li>Misión de Grimbald → portal → mazmorra. «Reiniciar» dentro te deja en la antecámara, revive a los 12 monstruos y a Gorvak y quita el cofre de Morgrath.</li>
+ <li><b>Intro del Mago</b>: la frase del bastón-hélice ahora dice «Hoy despierta en el bosque un mago joven, con un sombrero que se le cae a cada conjuro... y una barba que aún no le crece.» (Whisper 1,00).</li>
+ <li><b>el generador local</b>: no hay ningún.txt en output ni en input. Solo hay 17 imágenes con la extensión cambiada (PNG guardados como.jpg) en input; no se borró nada.</li>
+ <li>Tus PlayerPrefs, restaurados.</li>
+ </ul>
+ <div class="gal two">
+ <figure><button><img src="img/val_01_intro.jpg" alt="Intro del Mago con la frase nueva" loading="lazy"></button><figcaption>Intro del Mago con la frase nueva.</figcaption></figure>
+ <figure><button><img src="img/val_05_guerrero_maniqui.jpg" alt="Guerrero con armadura visible pegando al maniquí" loading="lazy"></button><figcaption>Guerrero con armadura visible pegando al maniquí.</figcaption></figure>
+ <figure><button><img src="img/val_06_Mago_maniqui.jpg" alt="Mago lanzando hechizos al maniquí" loading="lazy"></button><figcaption>Mago lanzando hechizos al maniquí.</figcaption></figure>
+ <figure><button><img src="img/val_06_Cazador_maniqui.jpg" alt="Cazador contra el maniquí" loading="lazy"></button><figcaption>Cazador contra el maniquí.</figcaption></figure>
+ <figure><button><img src="img/val_07_Cazador_9m.jpg" alt="Cazador disparando a 9 m" loading="lazy"></button><figcaption>Cazador disparando a 9 m.</figcaption></figure>
+ <figure><button><img src="img/val_08_forja.jpg" alt="La ventana de Forja" loading="lazy"></button><figcaption>La ventana de Forja.</figcaption></figure>
+ <figure><button><img src="img/val_09_talentos.jpg" alt="Árbol de talentos del Cazador" loading="lazy"></button><figcaption>Árbol de talentos del Cazador.</figcaption></figure>
+ <figure><button><img src="img/val_10_gossip_lirael.jpg" alt="Diálogo con Lirael, con voz" loading="lazy"></button><figcaption>Diálogo con Lirael, con voz.</figcaption></figure>
+ <figure><button><img src="img/val_11_mazmorra_entrada.jpg" alt="Entrada de la mazmorra: se ven placas a través de las paredes (pendiente)" loading="lazy"></button><figcaption>Entrada de la mazmorra: se ven placas a través de las paredes (pendiente).</figcaption></figure>
+ <figure><button><img src="img/val_02_botin_cofre.jpg" alt="Botín del cofre" loading="lazy"></button><figcaption>Botín del cofre.</figcaption></figure>
+ <figure><button><img src="img/val_03_botin_cadaver_quimera.jpg" alt="Botín del cadáver de la Quimera" loading="lazy"></button><figcaption>Botín del cadáver de la Quimera.</figcaption></figure>
+ <figure><button><img src="img/val_04_vendedor_ysolde.jpg" alt="Tienda de Ysolde" loading="lazy"></button><figcaption>Tienda de Ysolde.</figcaption></figure>
+ </div>
+ <div class="estado">
+ <div class="c-ok"><h4>Hecho</h4><ul><li>Reconstrucción, tests y validador en verde</li><li>Botín, cadáver y tienda probados</li><li>Fallo de «Reiniciar» con cadáveres arreglado</li><li>Frase del Mago corregida</li><li>PlayerPrefs restaurados</li></ul></div>
+ <div class="c-ver"><h4>Verificado</h4><ul><li>Play como host: armaduras, hechizos, forja, talentos, diálogo, misión, portal, mazmorra y reinicio</li><li>Re-prueba del reinicio con 13 muertos y 3 cadáveres</li></ul></div>
+ <div class="c-pend"><h4>Pendiente</h4><ul>
+ <li>Cliente con Multiplayer Play Mode sin probar</li>
+ <li>El monstruo de «Rival IA» se queda junto al maniquí y mató al zorro del Cazador</li>
+ <li>El marco de la mascota tapa las stats del jugador</li>
+ <li>El rastreador de misiones queda tapado por el marco del jugador y por la ventana de botín</li>
+ <li>La forja queda encima de la ventana de talentos</li>
+ <li>En la entrada de la mazmorra se ven las placas de los 12 monstruos a través de las paredes y una línea negra vertical</li>
+ <li>Avisos inocuos: colliders con escala negativa en casas élficas, 15 carpetas de sonidos sin habilidad (las 4 de trampas quizá deberían enlazarse), falta </li>
+ </ul></div>
+ </div>
+</section>
+
+
+<section id="estudio-sonidos">
+ <div class="plate"><span class="rivet"></span><h2>Estudio de sonidos de WoW</h2><span class="num">15</span></div>
+ 
+ <div class="tbl"><table>
+ <thead><tr><th>Parte</th><th>Lo que se aprendió</th></tr></thead>
+ <tbody>
+ <tr><td>Paletas por escuela</td><td>Los precast son genéricos por escuela; cada hechizo se distingue por su lanzamiento y su impacto. Tu referencia de la Saeta coincide con el precast de escarcha, así que el perfil aprobado va bien encaminado.</td></tr>
+ <tr><td>Precast</td><td>3-5 s, nivel constante, nada por encima de 1,6 kHz.</td></tr>
+ <tr><td>Lanzamiento</td><td>Se hincha: ataque de 0,2-0,5 s y duración de 0,7-1,9 s.</td></tr>
+ <tr><td>Impacto</td><td>Golpe grave instantáneo + capa de color de la escuela (crujido de hielo, chispas arcanas por encima de 4 kHz, siseo de fuego, burbujas de veneno) + cola de 0,4-1,5 s; 3 variaciones.</td></tr>
+ <tr><td>Armas</td><td>Corte en carne brillante (por encima de 4 kHz); campana de ~2,45 kHz contra placas; los críticos, el doble.</td></tr>
+ <tr><td>Guerrero</td><td>Golpe de arma + un «buum» grave de 1-1,5 s.</td></tr>
+ <tr><td>Arco</td><td>Tensar: crujidos de 600-1600 Hz. Flecha: silbido de 1,5-3 kHz. Impacto: clic + golpe sordo.</td></tr>
+ <tr><td>Trampas</td><td>Mecánica metálica aguda + impacto de su escuela.</td></tr>
+ </tbody>
+ </table></div>
+</section>
+
+
+<section id="vigilantes">
+ <div class="plate"><span class="rivet"></span><h2>Vigilantes: uso y rendimiento</h2><span class="num">16</span></div>
+ <ul class="plain">
+ <li><b>Vigilante de uso</b> (cada 10 min): a las <b>5:48-5:50</b>, con el límite de 5 h al <b>85 %</b> y subiendo, pausó a los 8 frentes de trabajo y liberó el candado de Unity. Tras el reinicio del límite a las 7:30 los reanudó de forma escalonada (7:32, 7:36 y 7:46). El uso terminó en torno al <b>63 %</b>.</li>
+ <li><b>Vigilante de rendimiento</b>: miró VRAM, RAM libre y la cola del generador local, y liberó los modelos del generador local cuando estaban ociosos. Avisó de RAM baja a las 8:26 (2,3 GB libres).</li>
+ <li><b>Candado de Unity</b>: un solo frente de trabajo reconstruía o entraba en Play a la vez.</li>
+ </ul>
+ <h3>Algunas líneas del registro</h3>
+ <div class="tbl"><table>
+ <thead><tr><th>Hora</th><th>Lectura</th><th>Acción</th></tr></thead>
+ <tbody>
+ <tr><td>05:48</td><td>uso 85 %</td><td>Pausa de los 8 frentes de trabajo, candado de Unity liberado, reanudación programada a las 7:32</td></tr>
+ <tr><td>06:08</td><td>VRAM 9126 MB · RAM libre 6785 MB</td><td>el generador local ocioso: /free</td></tr>
+ <tr><td>07:36</td><td>uso 8 % (límite reiniciado)</td><td>Reanudados intro y animales</td></tr>
+ <tr><td>07:46</td><td>uso 15 % · VRAM 14 883 MB</td><td>Reanudados miedo e iconos: todos en marcha</td></tr>
+ <tr><td>08:26</td><td>uso 34 % · RAM libre 2287 MB</td><td>RAM baja, vigilar</td></tr>
+ <tr><td>08:46</td><td>VRAM 15 034 MB · RAM 1841 MB</td><td>/free</td></tr>
+ <tr><td>09:06</td><td>uso 50 %</td><td>Nada</td></tr>
+ <tr><td>09:56</td><td>uso 63 % · VRAM 10 322 MiB · RAM 4,2 GB</td><td>/free; activo: validación</td></tr>
+ </tbody>
+ </table></div>
+ <h3>Frentes de trabajo pausados y reanudados</h3>
+ <div class="tbl"><table>
+ <thead><tr><th>Frente de trabajo</th><th>Reanudado</th></tr></thead>
+ <tbody>
+ <tr><td>Iconos Krea 2 de hechizos, mascotas y equipo</td><td>7:46</td></tr>
+ <tr><td>Stats, forja, abalorios y sets PvP</td><td>7:32</td></tr>
+ <tr><td>Armaduras visibles</td><td>7:32</td></tr>
+ <tr><td>Voces por género y NPC</td><td>7:32</td></tr>
+ <tr><td>Intro con narrador</td><td>7:36</td></tr>
+ <tr><td>Animales de Synty</td><td>7:36</td></tr>
+ <tr><td>Miedo y mono</td><td>7:46</td></tr>
+ <tr><td>Misiones, gigante y mazmorra</td><td>7:32</td></tr>
+ </tbody>
+ </table></div>
+</section>
+
+
+<section id="siguiente">
+ <div class="plate"><span class="rivet"></span><h2>Siguiente paso sugerido</h2><span class="num">17</span></div>
+ <ol>
+ <li><b>Rehacer los sonidos de Cazador, Guerrero y trampas</b> con las recetas del estudio, <b>de uno en uno</b>, para que apruebes cada uno antes de seguir (como se hizo con la Saeta de Escarcha).</li>
+ <li><b>Probar con un amigo como cliente</b>: en un PC «Crear partida» y en el otro «Unirse» con la IP. Es lo único de la noche que no se ha probado con dos clientes reales.</li>
+ </ol>
+ 
+</section>
+
+
+</div>
+
+<a class="top" href="#">Índice ↑</a>
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Captura ampliada">
+ <div class="scroller"><img alt=""></div>
+ <p></p>
+ <div class="bar"><button type="button" id="lbzoom">Ampliar ×2</button><button type="button" id="lbclose">Cerrar</button></div>
+</div>
+<script>
+(function{
+ var lb=document.getElementById('lb'), im=lb.querySelector('img'), cap=lb.querySelector('p'), last=null;
+ function close{lb.hidden=true;lb.classList.remove('zoom');document.body.style.overflow='';if(last)last.focus;}
+ document.querySelectorAll('figure button').forEach(function(b){
+ b.addEventListener('click',function{
+ var i=b.querySelector('img'), fc=b.parentNode.querySelector('figcaption');
+ im.src=i.src; im.alt=i.alt; cap.textContent=fc?fc.textContent:''; last=b;
+ lb.hidden=false; document.body.style.overflow='hidden'; document.getElementById('lbclose').focus;
+ });
+ });
+ document.getElementById('lbclose').addEventListener('click',close);
+ document.getElementById('lbzoom').addEventListener('click',function(e){e.stopPropagation;lb.classList.toggle('zoom');this.textContent=lb.classList.contains('zoom')?'Ajustar':'Ampliar ×2';});
+ lb.addEventListener('click',function(e){if(e.target===lb)close;});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)close;});
+});
+</script>
+
+
+<div class="fh-foot"><div class="fh-in">
+  <b>FORJAZ HERO</b>
+  <p>Juego en desarrollo. Las capturas y textos son del propio proyecto.<br><a href="/avances/">← Todos los avances</a> · <a href="/">Inicio</a></p>
+</div></div>
+<script src="/assets/js/site.js" defer></script>
+</body></html>
