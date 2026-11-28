@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tarde del 28 de noviembre · Forjaz Hero</title>
+<meta name="description" content="El juego va a 30 FPS estables en el teléfono de pruebas, ventanas con un estilo nuevo, 45 sonidos que faltaban y una intro con la historia de cada raza.">
+<meta name="theme-color" content="#110e0b">
+<link rel="icon" href="/assets/img/icon-192.png" type="image/png">
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/site.css?v=2">
+<style>
+/* Diseño: libro de forja oscuro. Una columna de lectura, cabeceras de sección como placas de hierro con remache, estado por color de brasa. */
+:root{
+  color-scheme: dark;
+  --bg:#110f0d; --panel:#1b1814; --panel-2:#231f1a; --line:#3a3128; --fg:#e9e1d4; --muted:#a99c89;
+  --gold:#d6a64f; --ember:#e0662c; --ok:#6fbf73; --verif:#6aa7d8; --pend:#e3b341; --curso:#e0662c;
+  --display:"Cinzel", "Trajan Pro", Georgia, serif;
+  --body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", Consolas, monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 48px}
+.wrap{max-width:900px;margin:0 auto}
+a{color:var(--gold)}
+code,.mono{font-family:var(--mono);font-size:.82em;background:var(--panel-2);border:1px solid var(--line);border-radius:4px;padding:0 .3em;overflow-wrap:anywhere}
+header.hero{margin-top:calc(-1 * env(safe-area-inset-top, 0px));padding-top:calc(env(safe-area-inset-top, 0px) + 2.2rem);padding-bottom:1.6rem;
+  background:radial-gradient(120% 80% at 50% 0%, #3a1f10 0%, var(--bg) 70%);margin-left:calc(-1 * max(16px, env(safe-area-inset-left, 0px)));margin-right:calc(-1 * max(16px, env(safe-area-inset-right, 0px)))}
+header.hero .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ember)}
+h1{font-family:var(--display);font-size:clamp(1.8rem,6vw,2.8rem);line-height:1.15;margin:.3rem 0 .6rem;color:var(--gold);text-wrap:balance}
+h2{font-family:var(--display);font-size:1.35rem;line-height:1.25;margin:0;color:var(--gold);text-wrap:balance}
+h3{font-family:var(--display);font-size:1.05rem;color:var(--fg);margin:1.4rem 0 .4rem;letter-spacing:.02em}
+p{margin:.5rem 0}
+.lead{color:var(--muted);max-width:65ch}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:1.2rem}
+.summary div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.7rem .8rem}
+.summary b{display:block;font-family:var(--display);font-size:1.3rem;color:var(--fg)}
+.summary span{font-size:.85rem;color:var(--muted)}
+nav.toc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem;margin:1.4rem 0}
+nav.toc h2{font-size:1rem;margin-bottom:.5rem}
+nav.toc ol{margin:0;padding-left:1.4rem;columns:2 260px;column-gap:1.6rem}
+nav.toc li{break-inside:avoid;margin:.15rem 0}
+nav.toc a{text-decoration:none;color:var(--fg)}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--gold);text-decoration:underline}
+.tag{display:inline-block;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;padding:1px 6px;border-radius:3px;margin-left:.35rem;vertical-align:2px;border:1px solid currentColor}
+.t-ok{color:var(--ok)} .t-ver{color:var(--verif)} .t-pend{color:var(--pend)} .t-curso{color:var(--curso)}
+section{margin-top:2.6rem;scroll-margin-top:12px}
+.plate{display:flex;align-items:center;gap:.7rem;padding:.65rem .9rem;background:linear-gradient(180deg,#2a241d,#1d1915);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:4px}
+.plate .rivet{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f2d18c,#7a5a24);flex:none}
+.plate .num{font-family:var(--mono);color:var(--muted);font-size:.8rem;margin-left:auto}
+.estado{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:1rem 0}
+.estado>div{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:6px;padding:.6rem .85rem;min-width:0}
+.estado h4{margin:0 0 .3rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.estado ul{margin:0;padding-left:1.1rem;font-size:.95rem}
+.estado li{margin:.2rem 0}
+.c-ok{--c:var(--ok)} .c-ver{--c:var(--verif)} .c-pend{--c:var(--pend)} .c-curso{--c:var(--curso)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:.8rem 0}
+.gal.wide{grid-template-columns:1fr}
+.gal.two{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;min-width:0}
+figure button{all:unset;display:block;cursor:zoom-in;width:100%}
+figure button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+figure img{display:block;width:100%;height:auto;max-width:100%}
+figcaption{font-size:.84rem;color:var(--muted);padding:.45rem .6rem;line-height:1.4}
+.tbl{overflow-x:auto;margin:.8rem 0;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:520px}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--panel-2);font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hueco{border:1px dashed var(--ember);border-radius:6px;padding:.8rem 1rem;color:var(--muted);background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(224,102,44,.05) 10px 20px);margin:.8rem 0}
+.hueco b{color:var(--ember)}
+.note{border-left:3px solid var(--verif);background:var(--panel);padding:.6rem .9rem;border-radius:0 6px 6px 0;margin:.8rem 0;font-size:.95rem}
+ul.plain{padding-left:1.1rem}
+.top{position:fixed;right:calc(14px + env(safe-area-inset-right, 0px));bottom:calc(14px + env(safe-area-inset-bottom, 0px));background:var(--panel-2);color:var(--gold);border:1px solid var(--gold);border-radius:20px;padding:.4rem .8rem;font-family:var(--mono);font-size:.75rem;text-decoration:none;z-index:5}
+#lb{position:fixed;inset:0;background:rgba(6,5,4,.94);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:calc(12px + env(safe-area-inset-top, 0px)) calc(8px + env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) calc(8px + env(safe-area-inset-left, 0px))}
+#lb .scroller{overflow:auto;max-width:100%;max-height:calc(100% - 3.5rem);touch-action:pinch-zoom pan-x pan-y}
+#lb img{display:block;max-width:100%;height:auto}
+#lb.zoom img{max-width:none;width:200%}
+#lb p{color:var(--fg);font-size:.9rem;margin:.6rem 0 0;text-align:center;max-width:70ch}
+#lb .bar{display:flex;gap:8px;margin-top:.5rem}
+#lb button{background:var(--panel-2);color:var(--gold);border:1px solid var(--gold);border-radius:4px;padding:.35rem .8rem;font:inherit;font-size:.85rem;cursor:pointer}
+.star .plate{border-left-color:var(--ember);background:linear-gradient(180deg,#3a2112,#1d1915)}
+.star{border:1px solid #5a3420;border-radius:8px;padding:12px;background:#16120e}
+.kicker{margin:.6rem 0}
+nav.toc li.hot{column-span:all;margin-bottom:.4rem}
+nav.toc li.hot a{color:var(--ember);font-weight:700}
+.mono-note{color:var(--muted);font-size:.85rem}
+.banner{background:#2a1a0f;border:1px solid var(--ember);border-radius:6px;padding:.7rem .9rem;margin:.4rem 0 .8rem;max-width:70ch}
+footer{margin-top:3rem;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:1rem}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+.barra{height:10px;background:var(--panel-2);border:1px solid var(--line);border-radius:5px;overflow:hidden;margin:.8rem 0}
+.barra>div{height:100%;width:0;background:linear-gradient(90deg,var(--ember),var(--gold))}
+td.dur{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+</style>
+<style>
+.fh-nav{margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)))}
+.fh-nav .fh-in,.fh-foot .fh-in{max-width:1120px;margin:0 auto;padding:0 18px}
+.fh-nav .fh-in{display:flex;align-items:center;gap:14px;height:100%}
+.fh-foot{margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));margin-top:3rem}
+body{background-image:none}
+[hidden]:not([hidden=until-found i]){display:none!important}
+img{max-width:100%}
+</style>
+</head><body>
+<div class="fh-nav"><div class="fh-in">
+  <a class="fh-brand" href="/"><img src="/assets/img/icon-192.png" alt="" width="38" height="38"><span>Forjaz Hero</span></a>
+  <button class="fh-burger" aria-expanded="false" aria-controls="menu">MENÚ</button>
+  <nav class="fh-links" id="menu" aria-label="Principal">
+    <a href="/#juego">El juego</a><a href="/#clases">Clases</a><a href="/#duelo">Duelo</a><a href="/#mundo">Mundo</a><a href="/#sistemas">Sistemas</a><a href="/#plataformas">Plataformas</a><a href="/#galeria">Galería</a><a href="/avances/" aria-current="page">Avances</a>
+  </nav>
+</div></div>
+
+
+
+
+
+<header class="hero"><div class="wrap">
+<div class="eyebrow">Forjaz Hero · informe de la sesión · 28-nov-2026, tarde</div>
+<h1>El móvil a 30 FPS estables, ventanas nuevas y sonidos</h1>
+<div class="banner">Terminado a las 18:15. Informe anterior: <a href="https://forjaz.app/avances/madrugada-28/">Madrugada del 28</a>.</div>
+<p class="lead">Una tarde dedicada a que el juego vaya fluido en el teléfono, midiendo en un teléfono real en lugar de adivinar; además, un estilo nuevo para todas las ventanas, los sonidos que faltaban y una intro con la historia de cada raza.</p>
+<div class="summary"><div><b>18 → 30</b><span>FPS en la plaza (teléfono de pruebas, calidad Baja)</span></div><div><b>41 → 35 °C</b><span>temperatura tras el recorrido</span></div><div><b>45</b><span>sonidos nuevos</span></div><div><b>1374 / 1374</b><span>pruebas en verde</span></div></div></div></header>
+<div class="wrap"><section id="tiempos"><div class="plate"><span class="rivet"></span><h2>Tiempos de esta sesión</h2><span class="num">reloj</span></div>
+<div class="summary"><div><b id="t-lleva">—</b><span>de trabajo (desde las 16:40)</span></div><div><b id="t-falta">—</b><span>estado</span></div><div><b>18:15</b><span>hora de fin</span></div><div><b id="t-total">—</b><span>duración total</span></div></div>
+<div class="barra" aria-hidden="true"><div id="t-barra"></div></div>
+<div class="tbl"><table><thead><tr><th>Fase</th><th>Empieza</th><th>Termina</th><th>Duración</th><th>Estado</th></tr></thead><tbody>
+<tr><td><b>Medir en el teléfono y encontrar la causa</b></td><td>16:40</td><td>17:15</td><td class="dur" data-ini="2026-11-28T16:40:00+00:00" data-fin="2026-11-28T17:15:00+00:00"></td><td><span class="tag t-ok">terminada</span></td></tr>
+<tr><td><b>Ventanas nuevas</b><br><span class="mono-note">en paralelo con las mediciones</span></td><td>16:50</td><td>17:30</td><td class="dur" data-ini="2026-11-28T16:50:00+00:00" data-fin="2026-11-28T17:30:00+00:00"></td><td><span class="tag t-ok">terminada</span></td></tr>
+<tr><td><b>Sonidos</b></td><td>17:00</td><td>17:20</td><td class="dur" data-ini="2026-11-28T17:00:00+00:00" data-fin="2026-11-28T17:20:00+00:00"></td><td><span class="tag t-ok">terminada</span></td></tr>
+<tr><td><b>Aplicar, volver a medir e intros</b></td><td>17:15</td><td>18:00</td><td class="dur" data-ini="2026-11-28T17:15:00+00:00" data-fin="2026-11-28T18:00:00+00:00"></td><td><span class="tag t-ok">terminada</span></td></tr>
+<tr><td><b>Pruebas, guardado e informe</b></td><td>17:50</td><td>18:15</td><td class="dur" data-ini="2026-11-28T17:50:00+00:00" data-fin="2026-11-28T18:15:00+00:00"></td><td><span class="tag t-ok">terminada</span></td></tr>
+</tbody></table></div>
+<p class="mono-note">Horas de reloj (hora local). Las fases se solapan porque varios temas avanzaron a la vez.</p></section>
+<script>window.TIEMPO={"inicio":"2026-11-28T16:40:00+00:00","fin_est":"2026-11-28T18:15:00+00:00","terminado":"2026-11-28T18:15:00+00:00","margen":"0"};</script>
+<nav class="toc" aria-label="Índice"><h2>Índice</h2><ol><li class="hot"><a href="#t0">Rendimiento en el móvil</a> <span class="tag t-ver">verificado</span></li><li><a href="#t1">Ventanas nuevas</a> <span class="tag t-ver">verificado en PC</span></li><li><a href="#t2">Sonidos que faltaban</a> <span class="tag t-ok">hecho</span></li><li><a href="#t3">Una intro por raza</a> <span class="tag t-ok">hecho</span></li><li><a href="#pendientes">Pendientes generales</a></li></ol></nav>
+<section id="t0"><div class="plate"><span class="rivet"></span><h2>Rendimiento en el móvil</h2><span class="num">prioridad</span></div><p>El juego iba lento en el teléfono incluso en calidad Baja. En vez de bajar ajustes a ciegas, se midió en un teléfono real qué parte del dibujado costaba más, apagando una cosa cada vez.</p><div class="gal two"><figure><button type="button"><img src="img/movil_plaza_base.jpg" alt="La plaza en el teléfono con el recorte nuevo: 30 FPS estables." loading="lazy"></button><figcaption>La plaza en el teléfono con el recorte nuevo: 30 FPS estables.</figcaption></figure><figure><button type="button"><img src="img/movil_plaza_detail0.jpg" alt="La misma vista sin recorte de detalle: a la vista no cambia nada." loading="lazy"></button><figcaption>La misma vista sin recorte de detalle: a la vista no cambia nada.</figcaption></figure></div><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Medición automática en el teléfono: un recorrido fijo que prueba cada ajuste y apunta los fotogramas por segundo.</li><li>Causa encontrada: en la plaza se dibujaban unos 3 millones de triángulos por fotograma, porque cada losa, maceta y farol se dibujaba hasta el horizonte, y además casi todas las piezas se dibujaban otra vez para las sombras.</li><li>Recorte por tamaño y distancia: lo pequeño deja de dibujarse antes que lo mediano, y lo enorme (montañas, murallas, árboles gigantes) no se recorta nunca.</li><li>En calidad Baja el decorado pequeño ya no proyecta sombra; personajes, árboles y edificios grandes la conservan.</li><li>Los materiales de suelos y muros estaban marcados como «con recorte», lo que impide al teléfono saltarse lo que queda tapado: ahora se tratan como opacos.</li><li>Descartado con datos: bajar la resolución de las texturas, quitar luces o partículas y reducir la resolución 3D no mejoraban nada.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>En el teléfono de pruebas, calidad Baja: de 18-27 FPS a 30 FPS estables en el sendero, la plaza, la calle y el patio del castillo.</li><li>El teléfono ya no se calienta: de 41 °C a 35 °C tras el mismo recorrido.</li><li>Capturas con y sin recorte en el mismo sitio: no se aprecia la diferencia.</li><li>1374 de 1374 pruebas automáticas en verde.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Medir en un teléfono más potente para ver si llega a 60 FPS.</li><li>El siguiente límite es el procesador (lógica, animación e interfaz): toca perfilarlo para pasar de 30 en teléfonos modestos.</li></ul></div></div></section><section id="t1"><div class="plate"><span class="rivet"></span><h2>Ventanas nuevas</h2><span class="num">interfaz</span></div><p>Las ventanas se veían planas. Ahora comparten un marco con profundidad, cabecera, cimera y paneles hundidos, dibujados por código para que todas mantengan el mismo estilo.</p><div class="gal"><figure><button type="button"><img src="img/ui_comercio_antes.jpg" alt="Antes: la ventana de comercio, plana y sin cabecera." loading="lazy"></button><figcaption>Antes: la ventana de comercio, plana y sin cabecera.</figcaption></figure><figure><button type="button"><img src="img/ui_maqueta.jpg" alt="Maqueta del kit nuevo: marco, cabecera, cimera, paneles hundidos, filas y pestañas." loading="lazy"></button><figcaption>Maqueta del kit nuevo: marco, cabecera, cimera, paneles hundidos, filas y pestañas.</figcaption></figure><figure><button type="button"><img src="img/ui_bolsa.jpg" alt="La bolsa con el marco nuevo." loading="lazy"></button><figcaption>La bolsa con el marco nuevo.</figcaption></figure><figure><button type="button"><img src="img/ui_mercado.jpg" alt="El mercado de jugadores." loading="lazy"></button><figcaption>El mercado de jugadores.</figcaption></figure><figure><button type="button"><img src="img/ui_personaje.jpg" alt="El panel de personaje." loading="lazy"></button><figcaption>El panel de personaje.</figcaption></figure><figure><button type="button"><img src="img/ui_misiones.jpg" alt="El registro de misiones." loading="lazy"></button><figcaption>El registro de misiones.</figcaption></figure></div><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Marco de hierro con doble filete de oro y esquinas con gema.</li><li>Banda de cabecera con el título en dorado y una cimera sobre el borde superior.</li><li>Paneles hundidos para listas y rejillas, filas con relieve, pestañas con luz y botones con borde dorado.</li><li>Se aplica solo a todas las ventanas con título (unas treinta): una ventana nueva lo recibe sin trabajo extra.</li><li>La ventana de comercio separa las dos ofertas en paneles propios.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Capturadas en PC: bolsa, comercio, mercado, personaje, misiones, opciones, forja, libro de hechizos y oficios.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Revisar ventana a ventana en el teléfono.</li><li>La cabecera de la bolsa queda algo apretada.</li></ul></div></div></section><section id="t2"><div class="plate"><span class="rivet"></span><h2>Sonidos que faltaban</h2><span class="num">audio</span></div><p>Muchas acciones no sonaban. Se generaron 45 efectos cortos y se conectaron a sus acciones.</p><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Invocar la montura y desmontar.</li><li>Parar con el arma, bloquear con el escudo y esquivar.</li><li>El escudo mágico cuando absorbe un golpe.</li><li>Los 16 gestos: saludar, reverencia, risa, burla, aplauso, vítores, bailes y poses.</li><li>Subir de nivel, abrir y cerrar la bolsa, aprender un hechizo y fabricar.</li><li>Los sonidos de personaje se oyen en 3D: más flojos cuanto más lejos está quien los hace.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Los archivos están medidos (duración, silencios y volumen) y enlazados.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Escucharlos en partida y afinar volúmenes.</li><li>Faltan por conectar: escudo que se rompe, monedas, recoger botín, misión completada, recolectar, comer y beber.</li></ul></div></div></section><section id="t3"><div class="plate"><span class="rivet"></span><h2>Una intro por raza</h2><span class="num">historia</span></div><p>Cada raza tiene ahora su propio comienzo con su historia, y se arregló un fallo: el segundo personaje nuevo no veía la intro.</p><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Seis intros de lore: humanos, elfos, nórdicos, no muertos, goblins y umbríos, con el tono del narrador de siempre.</li><li>Cada personaje nuevo ve su intro una sola vez, aunque antes hayas entrado con otro personaje.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Los textos están en el juego y las pruebas automáticas pasan.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Grabar la voz del narrador para las intros de raza (de momento salen con subtítulos).</li><li>Probar con dos personajes nuevos seguidos en el servidor.</li></ul></div></div></section><section id="pendientes"><div class="plate"><span class="rivet"></span><h2>Pendientes generales</h2><span class="num">cierre</span></div><div class="estado"><div class="c-pend"><h4>Pendiente</h4><ul><li>Medir el rendimiento en un teléfono más potente.</li><li>Perfilar el procesador para pasar de 30 FPS en teléfonos modestos.</li><li>Revisar las ventanas nuevas en el teléfono.</li><li>Escuchar los sonidos en partida y conectar los que faltan.</li><li>Voz del narrador para las intros de raza.</li></ul></div></div></section>
+</div>
+<a class="top" href="#">↑ arriba</a>
+<div id="lb" hidden><div class="scroller"><img alt=""></div><p></p><div class="bar"><button id="lbz">Zoom</button><button id="lbc">Cerrar</button></div></div>
+<script>
+const lb=document.getElementById('lb'),li=lb.querySelector('img'),lp=lb.querySelector('p');
+document.querySelectorAll('figure button').forEach(b=>b.addEventListener('click',=>{const i=b.querySelector('img');li.src=i.src;lp.textContent=i.alt;lb.classList.remove('zoom');lb.hidden=false;}));
+document.getElementById('lbc').onclick==>lb.hidden=true;
+document.getElementById('lbz').onclick==>lb.classList.toggle('zoom');
+document.addEventListener('keydown',k=>{if(k.key==='Escape')lb.hidden=true;});
+const fmt=m=>{m=Math.max(0,Math.round(m));const h=Math.floor(m/60);return (h?h+' h ':'')+(m%60)+' min';};
+document.querySelectorAll('td.dur').forEach(td=>{const a=Date.parse(td.dataset.ini),b=Date.parse(td.dataset.fin);td.textContent=isNaN(a)||isNaN(b)?'—':fmt((b-a)/60000);});
+function reloj{const T=window.TIEMPO,ini=Date.parse(T.inicio),fin=Date.parse(T.fin_est),now=Date.now;
+ const end=T.terminado?Date.parse(T.terminado):now;
+ document.getElementById('t-lleva').textContent=fmt((end-ini)/60000);
+ document.getElementById('t-falta').textContent=T.terminado?'terminado':(now>fin?'pasada la estimación':fmt((fin-now)/60000));
+ document.getElementById('t-total').textContent=fmt((fin-ini)/60000);
+ document.getElementById('t-barra').style.width=Math.min(100,100*(end-ini)/(fin-ini)).toFixed(1)+'%';}
+reloj;setInterval(reloj,30000);
+</script>
+
+<div class="fh-foot"><div class="fh-in">
+  <b>FORJAZ HERO</b>
+  <p>Juego en desarrollo. Las capturas y textos son del propio proyecto.<br><a href="/avances/">← Todos los avances</a> · <a href="/">Inicio</a></p>
+</div></div>
+<script src="/assets/js/site.js" defer></script>
+</body></html>

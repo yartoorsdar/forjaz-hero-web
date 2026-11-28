@@ -53,5 +53,16 @@
     "summary": "Seis razas en dos facciones, comercio y mercado, gestos, profesiones con 349 iconos, mazmorras pulidas, escudo para el tanque y la versión 6 probada en un teléfono.",
     "cover": "img/r_razas.jpg",
     "chips": []
+  },
+  {
+    "slug": "tarde-28",
+    "short": "Tarde del 28",
+    "title": "Tarde del 28 de noviembre",
+    "date": "28 nov 2026 · tarde",
+    "order": "2026-11-28T17",
+    "status": "cerrado",
+    "summary": "El juego va a 30 FPS estables en el teléfono de pruebas, ventanas con un estilo nuevo, 45 sonidos que faltaban y una intro con la historia de cada raza.",
+    "cover": "img/movil_plaza_base.jpg",
+    "chips": []
   }
 ]
