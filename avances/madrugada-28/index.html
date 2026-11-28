@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Madrugada del 28 de noviembre · Forjaz Hero</title>
-<meta name="description" content="Castillo recorrible con escaleras y calabozo, personajes que se atraviesan y el juego a más del doble de fluidez.">
+<title>Madrugada y día del 28 de noviembre · Forjaz Hero</title>
+<meta name="description" content="Seis razas en dos facciones, comercio y mercado, gestos, profesiones con 349 iconos, mazmorras pulidas, escudo para el tanque y la versión 6 probada en un teléfono.">
 <meta name="theme-color" content="#110e0b">
 <link rel="icon" href="/assets/img/icon-192.png" type="image/png">
 <link rel="stylesheet" href="/assets/css/fonts.css">
@@ -104,24 +104,67 @@ img{max-width:100%}
 
 
 <header class="hero"><div class="wrap">
-<div class="eyebrow">Forjaz Hero · avances · 28-nov-2026, madrugada</div>
-<h1>Un castillo por el que se puede caminar, personajes que se atraviesan y el juego a más del doble de fluidez</h1>
-<p class="lead">Lo que hicimos de madrugada, con capturas reales del juego. Cada tema separa lo hecho, lo verificado y lo que queda. Informe anterior: <a href="/avances/noche2-27/">Noche 2 del 27</a>.</p>
+<div class="eyebrow">Forjaz Hero · avances · 28-nov-2026, noche y mañana</div>
+<h1>Una noche de trabajo: castillo recorrible, razas y facciones, comercio, gestos y la versión 6 probada de verdad</h1>
+<p class="lead">Lo que hicimos durante la noche y la mañana del sábado: un castillo recorrible, el juego más fluido en el editor, escudo y tanque, mazmorras auditadas, profesiones con cientos de recetas e iconos, seis razas en dos facciones, comercio entre jugadores, 16 gestos y una versión 6 probada contra el servidor real y en un teléfono plegable, con capturas reales del juego. Cada tema separa lo hecho, lo verificado y lo que queda. Informe anterior: <a href="/avances/noche2-27/">Noche 2 del 27</a>.</p>
 <div class="summary">
 <div><b>7 de 7</b><span>trayectos del castillo recorridos sin bloqueo</span></div>
 <div><b>9 → 22</b><span>fotogramas por segundo en el editor</span></div>
 <div><b>~95</b><span>colisiones de plantas quitadas</span></div>
-<div><b>1232 / 1232</b><span>tests en verde al cierre</span></div>
+<div><b>1374 / 1374</b><span>tests en verde al cierre</span></div><div><b>6 razas</b><span>en dos facciones, con comercio y gestos</span></div><div><b>21-36 FPS</b><span>en el teléfono plegable: aún por debajo del objetivo</span></div>
 </div></div></header>
 
 <div class="wrap">
 <nav class="toc" aria-label="Índice"><h2>Índice</h2><ol>
+<li><a href="#plan">Plan de la noche y tiempos estimados</a> <span class="tag t-curso">en curso</span></li>
 <li><a href="#castillo">Castillo de Ellandor rehecho</a> <span class="tag t-ver">verificado</span></li>
 <li><a href="#atravesar">Personajes que se atraviesan</a> <span class="tag t-ver">verificado</span></li>
 <li><a href="#rendimiento">De 9 a 22 FPS en el editor</a> <span class="tag t-ver">verificado</span></li>
 <li><a href="#runa">Runa del portal centrada</a> <span class="tag t-ok">hecho</span></li>
+<li><a href="#ellandor">Ellandor depurado y misiones</a> <span class="tag t-ver">verificado</span></li>
+<li><a href="#escudo">Escudo y tanque</a> <span class="tag t-ver">verificado</span></li>
+<li><a href="#avisos">Avisos de control, placas ocultas y menú sin conexión</a> <span class="tag t-ver">verificado</span></li>
+<li><a href="#mazmorras">Mazmorras: auditoría, efectos y modos</a> <span class="tag t-ver">verificado</span></li>
+<li><a href="#oficios">Profesiones e iconos</a> <span class="tag t-ver">verificado</span></li>
+<li><a href="#razas">Crear personaje, razas y facciones</a> <span class="tag t-ver">verificado</span></li>
+<li><a href="#comercio">Comercio y mercado</a> <span class="tag t-ver">verificado</span></li>
+<li><a href="#gestos">Gestos y animaciones de oficio</a> <span class="tag t-ver">verificado</span></li>
+<li><a href="#version6">Versión 6 probada en servidor y teléfono</a> <span class="tag t-ver">verificado</span></li>
+<li><a href="#nube">Preparación para la nube</a> <span class="tag t-ok">hecho</span></li>
 
 </ol></nav>
+
+<section id="plan"><div class="plate"><span class="rivet"></span><h2>Plan de la noche y tiempos estimados</h2><span class="num">actualizado 15:10</span></div>
+<p>Cada tarea aparece una sola vez, en el grupo que le toca: lo que se está haciendo ahora, lo que espera en cola por orden, lo terminado y lo aplazado. Las horas son estimaciones; el editor del juego solo hace una cosa a la vez, así que la cola va en fila.</p>
+<div class="summary"><div><b>1</b><span>tarea en curso</span></div><div><b>0</b><span>en cola</span></div><div><b>20</b><span>terminadas</span></div><div><b>sáb 18:00</b><span>fin estimado de todo</span></div></div>
+<div class="tbl"><table><thead><tr><th>Tarea</th><th>Estado</th><th>Duración</th><th>Empieza</th><th>Termina</th></tr></thead><tbody>
+<tr><th colspan="5" style="text-align:left;color:var(--ember);letter-spacing:.1em">EN CURSO AHORA</th></tr>
+<tr><td>Diez voces muy distintas y simulaciones de duelos</td><td><span class="tag t-curso" style="margin-left:0">en curso</span></td><td class="n">2-3 h</td><td class="n">sáb 15:00</td><td class="n">sáb 17:00-18:00</td></tr>
+<tr><th colspan="5" style="text-align:left;color:var(--ok);letter-spacing:.1em">TERMINADO</th></tr>
+<tr><td>Versión 6 del servidor y del teléfono, probada contra el servidor real y en un teléfono plegable: se encontró y arregló un fallo que duplicaba el equipo inicial en cada entrada; rendimiento medido en el plegable de 21 a 36 FPS en la plaza con calidad Baja, por debajo del objetivo. Preparación para la nube hecha</td><td><span class="tag t-ok" style="margin-left:0">hecho</span></td><td class="n">1,5 h</td><td class="n">sáb 13:25</td><td class="n">sáb 14:55</td></tr>
+<tr><td>Gestos: 16 entre saludos, risas, burlas, dos bailes y tres poses de presumir (una meditando en el aire), con su ventana en PC y móvil; al fabricar, cada oficio tiene su gesto (martillear, coser, machacar, raspar, engastar, encantar) y las mujeres caminan con su propia animación. Sin probar: dos jugadores reales viéndose los gestos</td><td><span class="tag t-ok" style="margin-left:0">hecho</span></td><td class="n">50 min</td><td class="n">sáb 12:35</td><td class="n">sáb 13:25</td></tr>
+<tr><td>Iconos de profesiones puestos en el juego: 318 enlazados a su objeto; 31 esperan a objetos que aún no existen</td><td><span class="tag t-ok" style="margin-left:0">hecho</span></td><td class="n">15 min</td><td class="n">sáb 12:20</td><td class="n">sáb 12:35</td></tr>
+<tr><td>Comercio: intercambio directo desde el menú de otro jugador y mercado de Ellandor con Corvina (compra directa, comisión del 5 %, ventas de 48 h, buzón de cobros), solo dentro de la misma facción. Sin probar: el intercambio con dos jugadores reales</td><td><span class="tag t-ok" style="margin-left:0">hecho</span></td><td class="n">50 min</td><td class="n">sáb 11:35</td><td class="n">sáb 12:20</td></tr>
+<tr><td>349 iconos de profesiones generados en local (materiales, pociones, elixires, piezas de equipo y armas); 59 se rehicieron por parecerse entre sí. Falta ponerlos en el juego</td><td><span class="tag t-ok" style="margin-left:0">hecho</span></td><td class="n">5,5 h</td><td class="n">sáb 06:20</td><td class="n">sáb 11:45</td></tr>
+<tr><td>Crear personaje: seis razas en dos facciones (Shields y Hammers), hombre y mujer, piel, ojos, pelo, barba, pestañas, peso y musculatura, raciales de cada raza y pantalla de creación en PC y móvil. Sin probar: crear contra el servidor (necesita la versión 6) y el rechazo de grupo entre facciones con dos jugadores</td><td><span class="tag t-ok" style="margin-left:0">hecho</span></td><td class="n">1 h</td><td class="n">sáb 10:25</td><td class="n">sáb 11:30</td></tr>
+<tr><td>Profesiones: 62 materiales por rareza, 403 recetas, 60 consumibles, 205 piezas fabricadas y cuatro conjuntos de prueba (quedan sin hacer arrojadizos, invisibilidad y vendedores de reactivos)</td><td><span class="tag t-ok" style="margin-left:0">hecho</span></td><td class="n">—</td><td class="n">sáb 09:10</td><td class="n">sáb 10:20</td></tr>
+<tr><td>Mazmorras: las cinco salen limpias en la auditoría (caídas al vacío de Sombravelo y del Cráter cerradas), bruja con menos llamas, cada aviso de suelo acaba en su efecto, modo fácil en solitario y normal en grupo, dificultad ajustable desde el panel del servidor. Sin probar: fácil en dos mazmorras y normal con 2 jugadores</td><td><span class="tag t-ok" style="margin-left:0">hecho</span></td><td class="n">1,5 h</td><td class="n">sáb 07:35</td><td class="n">sáb 09:05</td></tr>
+<tr><td>Avisos de control al centro de la pantalla, hechizos oscurecidos o brillando si te liberan, placas ocultas tras los muros y menú principal sin conexión</td><td><span class="tag t-ok" style="margin-left:0">hecho</span></td><td class="n">1 h</td><td class="n">sáb 06:35</td><td class="n">sáb 07:35</td></tr>
+<tr><td>Escudo y espada de una mano para el tanque, habilidades que exigen escudo y talentos revisados</td><td><span class="tag t-ok" style="margin-left:0">hecho</span></td><td class="n">1 h</td><td class="n">sáb 05:35</td><td class="n">sáb 06:35</td></tr>
+<tr><td>Ellandor depurado: 0 agujeros y 0 uniones de terreno mal hechas en la auditoría automática; escudos de los guardias, minas, cocina del castillo, casas y rondas corregidos; 55 de 56 misiones probadas de principio a fin</td><td><span class="tag t-ok" style="margin-left:0">hecho</span></td><td class="n">—</td><td class="n">—</td><td class="n">sáb 06:28</td></tr>
+<tr><td>153 iconos únicos generados en local e integrados: 214 hechizos, auras y talentos con icono propio</td><td><span class="tag t-ok" style="margin-left:0">hecho</span></td><td class="n">—</td><td class="n">—</td><td class="n">sáb 06:28</td></tr>
+<tr><td>Diseño en papel de profesiones (más de 150 recetas útiles) y de las raciales de las seis razas</td><td><span class="tag t-ok" style="margin-left:0">hecho</span></td><td class="n">—</td><td class="n">—</td><td class="n">sáb 06:28</td></tr>
+<tr><td>Proyecto reordenado y 17 guías de «cómo crear cada cosa»: datos de NPC en tablas, registro de identificadores, menú de regeneración parcial, carpetas ordenadas</td><td><span class="tag t-ok" style="margin-left:0">hecho</span></td><td class="n">—</td><td class="n">—</td><td class="n">sáb 05:35</td></tr>
+<tr><td>Rendimiento en PC: más de 60 fotogramas por segundo en los 10 tramos medidos</td><td><span class="tag t-ok" style="margin-left:0">hecho</span></td><td class="n">—</td><td class="n">—</td><td class="n">sáb 03:30</td></tr>
+<tr><td>Plan de la noche confirmado, razas y facciones decididas</td><td><span class="tag t-ok" style="margin-left:0">hecho</span></td><td class="n">—</td><td class="n">—</td><td class="n">sáb 04:30</td></tr>
+<tr><td>Copia de seguridad local de todo el trabajo</td><td><span class="tag t-ok" style="margin-left:0">hecho</span></td><td class="n">—</td><td class="n">—</td><td class="n">sáb 04:10</td></tr>
+<tr><td>Censo del proyecto y diseño del reordenado</td><td><span class="tag t-ok" style="margin-left:0">hecho</span></td><td class="n">—</td><td class="n">—</td><td class="n">sáb 04:25</td></tr>
+<tr><td>Auditoría de animaciones (qué falta y qué revisar)</td><td><span class="tag t-ok" style="margin-left:0">hecho</span></td><td class="n">—</td><td class="n">—</td><td class="n">sáb 04:15</td></tr>
+<tr><td>Vigilancia automática del editor y del uso de la máquina</td><td><span class="tag t-ok" style="margin-left:0">hecho</span></td><td class="n">—</td><td class="n">—</td><td class="n">sáb 04:35</td></tr>
+<tr><th colspan="5" style="text-align:left;color:var(--verif);letter-spacing:.1em">APLAZADO PARA OTRO DÍA</th></tr>
+<tr><td>Optimización larga: picos, rendimiento en combate y activar solo el mundo cercano</td><td><span class="tag t-ver" style="margin-left:0">aplazado</span></td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+</tbody></table></div>
+<p class="note">Razas: Shields (humanos, elfos, nórdicos) y Hammers (no muertos, goblins, umbríos). Esta tabla se actualiza cada vez que una tarea cambia de grupo.</p></section>
 
 <section id="castillo"><div class="plate"><span class="rivet"></span><h2>Castillo de Ellandor rehecho</h2><span class="num">nivel 20</span></div>
 <p>El castillo se veía bien pero no se podía recorrer: las escaleras eran peldaños sueltos, una acababa contra el techo, otra atravesaba un muro y el calabozo ni siquiera se podía pisar. Ahora las escaleras son macizas y continuas: unen el patio con el adarve y la planta baja con los pisos y la azotea del torreón. La entrada al calabozo se ensanchó (escalera de 3,8 m entre muros, puertas y corredores de 4 m) y tiene su túnel de huida. El patio ya no es césped plano: tiene losas, una avenida y tierra. El salón del trono gana tarimas de ladrillo, tapices y pilares. Y la montura queda prohibida en interiores: al entrar, el servidor te baja.</p>
@@ -186,6 +229,128 @@ img{max-width:100%}
 <figure><img src="img/r_despues.jpg" alt="Runa verde centrada en el hueco del portal." loading="lazy"><figcaption>Después: centrada en el marco.</figcaption></figure>
 </div>
 <div class="estado"><div class="c-ok"><h3>Hecho</h3><ul><li>Runa centrada en los 11 portales</li></ul></div><div class="c-ver"><h3>Verificado</h3><ul><li>Capturas antes y después</li></ul></div></div></section>
+
+<section id="ellandor"><div class="plate"><span class="rivet"></span><h2>Ellandor depurado y misiones</h2><span class="num">mundo</span></div>
+<p>Pasamos una auditoría automática por todo el mundo de Ellandor buscando huecos en el terreno, uniones mal hechas y piezas que no llegaban al suelo. El resultado final es de 0 agujeros y 0 costuras mal hechas. De paso se arregló el escudo de los guardias, que no se veía bien, las galerías de las minas, la cocina del castillo, varias casas y las rondas de los vigilantes.</p>
+<p>También probamos las misiones de principio a fin con un jugador automático: de las 56 misiones, 55 se completan sin problema. La que queda sin probar es la del vínculo con una criatura salvaje.</p>
+<div class="gal">
+<figure><img src="img/e_guardia.jpg" alt="Guardia de Ellandor visto de frente, de lado y de espaldas con su escudo, antes y después." loading="lazy"><figcaption>Guardias: el escudo ahora se ve y se sujeta bien (antes y después).</figcaption></figure>
+<figure><img src="img/e_barrio.jpg" alt="Barrio junto al camino real, antes y después." loading="lazy"><figcaption>Barrio del camino real, antes y después.</figcaption></figure>
+<figure><img src="img/e_vado.jpg" alt="Puerta oeste junto al vado del río, antes y después." loading="lazy"><figcaption>Puerta oeste y vado, antes y después.</figcaption></figure>
+<figure><img src="img/e_cocina.jpg" alt="Cocina del castillo, antes y después." loading="lazy"><figcaption>Cocina del castillo, antes y después.</figcaption></figure>
+</div>
+<p class="note">Capturas del editor con la cámara en el mismo encuadre antes y después.</p>
+<div class="estado"><div class="c-ok"><h3>Hecho</h3><ul><li>Auditoría con 0 agujeros y 0 costuras de terreno</li><li>Escudos de los guardias, minas, cocina y rondas corregidos</li><li>Herramienta que recorre las misiones sola</li></ul></div>
+<div class="c-ver"><h3>Verificado</h3><ul><li>55 de 56 misiones completadas de principio a fin</li><li>Capturas antes y después</li></ul></div>
+<div class="c-pend"><h3>Pendiente</h3><ul><li>Misión del vínculo salvaje sin probar</li><li>Falta rematar la cáscara exterior de una mina</li></ul></div></div></section>
+
+<section id="escudo"><div class="plate"><span class="rivet"></span><h2>Escudo y tanque</h2><span class="num">Guerrero</span></div>
+<p>El Guerrero puede ahora llevar espada de una mano y escudo, como un tanque clásico. El escudo solo lo usa el Guerrero, no se combina con armas de dos manos y, fuera de combate, se guarda a la espalda junto a la espada. Las habilidades de escudo exigen llevarlo puesto, el bloqueo solo funciona con escudo, y los talentos del camino defensivo se revisaron (Escudo templado y Bastión alzado). Golpear y bloquear con el escudo se ve reflejado en pantalla.</p>
+<div class="gal">
+<figure><img src="img/s_tres.jpg" alt="Guerrero con espada y un gran escudo con cráneo de carnero, en tres cuartos." loading="lazy"><figcaption>Con la espada en la mano y el escudo al brazo.</figcaption></figure>
+<figure><img src="img/s_lado.jpg" alt="Guerrero visto de lado con el escudo en el brazo izquierdo." loading="lazy"><figcaption>Visto de lado.</figcaption></figure>
+<figure><img src="img/s_espalda.jpg" alt="Guerrero de espaldas con el escudo cruzado y la espada en la mano." loading="lazy"><figcaption>Por detrás, ya desenvainado.</figcaption></figure>
+</div>
+<div class="estado"><div class="c-ok"><h3>Hecho</h3><ul><li>Escudo y espada de una mano para el Guerrero</li><li>Habilidades de escudo que exigen llevarlo; bloqueo solo con escudo</li><li>Escudo a la espalda al envainar</li><li>Talentos del camino defensivo revisados</li></ul></div>
+<div class="c-ver"><h3>Verificado</h3><ul><li>Probado en partida: cambio entre escudo y arma de dos manos, bloqueo, golpe de escudo y escudo envainado desde varios ángulos</li></ul></div>
+<div class="c-pend"><h3>Pendiente</h3><ul><li>Los iconos de dos habilidades de escudo siguen provisionales</li><li>Falta una pose de guardia propia para espada y escudo</li></ul></div></div></section>
+
+<section id="avisos"><div class="plate"><span class="rivet"></span><h2>Avisos de control, placas ocultas y menú sin conexión</h2><span class="num">interfaz</span></div>
+<p>Cuando te aturden, ralentizan o enraízan, ahora aparece un aviso grande en el centro de la pantalla con los segundos que quedan. Las habilidades que no puedes usar se oscurecen y las que te liberan brillan. Los nombres sobre las cabezas ya no se ven a través de los muros. Y el menú principal se puede usar aunque no haya conexión con el servidor: se ve el aviso y puedes jugar sin servidor. Hay 153 iconos nuevos, todos distintos, para hechizos, auras y talentos.</p>
+<div class="gal">
+<figure><img src="img/a_aturdido.jpg" alt="Aviso central Aturdido con tres segundos, hechizos oscurecidos en la barra." loading="lazy"><figcaption>Aturdido: aviso central y barra oscurecida.</figcaption></figure>
+<figure><img src="img/a_enraizado.jpg" alt="Aviso Ralentizado con un segundo y hechizos liberadores brillando en la barra." loading="lazy"><figcaption>Hechizos que liberan, brillando.</figcaption></figure>
+<figure><img src="img/a_movil.jpg" alt="Versión de móvil con el aviso Aturdido y el joystick." loading="lazy"><figcaption>Lo mismo en la versión de móvil.</figcaption></figure>
+</div>
+<div class="estado"><div class="c-ok"><h3>Hecho</h3><ul><li>Aviso central de pérdida de control con segundos</li><li>Hechizos inutilizables oscuros y liberadores brillando</li><li>Nombres ocultos tras los muros</li><li>Menú principal usable sin conexión</li><li>153 iconos únicos</li></ul></div>
+<div class="c-ver"><h3>Verificado</h3><ul><li>Probado en partida en PC y en móvil táctil</li></ul></div>
+<div class="c-pend"><h3>Pendiente</h3><ul><li>Dos iconos de escudo por generar</li><li>El menú aún busca servidor en la red local al abrirse</li></ul></div></div></section>
+
+<section id="mazmorras"><div class="plate"><span class="rivet"></span><h2>Mazmorras: auditoría, efectos de impacto y modo fácil o normal</h2><span class="num">mazmorras</span></div>
+<p>Una auditoría automática recorrió las cinco mazmorras buscando caídas al vacío, rendijas, piezas flotantes y sitios inalcanzables. Tras cerrar las caídas de dos de ellas (el puente de Sombravelo y los bordes del Cráter), todas salen limpias. La bruja lanza menos llamas y cada aviso rojo en el suelo ahora acaba en un efecto real (temblor, fuego, hielo, veneno, sombra, arcano o invocación). Las mazmorras son para 5: en solitario se juegan en modo fácil (monstruos más flojos y más experiencia) y de 2 a 5 en modo normal. La dificultad se puede ajustar desde el panel del servidor.</p>
+<div class="gal">
+<figure><img src="img/m_antes.jpg" alt="Puente de Sombravelo con hueco al vacío, antes." loading="lazy"><figcaption>Puente de Sombravelo, antes: se podía caer al vacío.</figcaption></figure>
+<figure><img src="img/m_despues.jpg" alt="Puente de Sombravelo cerrado con barandilla y farolas, después." loading="lazy"><figcaption>Después: puente cerrado.</figcaption></figure>
+<figure><img src="img/m_fuego.jpg" alt="Aviso circular de fuego explotando en un pasillo." loading="lazy"><figcaption>Aviso de fuego que acaba en su explosión.</figcaption></figure>
+<figure><img src="img/m_sombra.jpg" alt="Aviso circular de sombra que se disuelve en un pasillo." loading="lazy"><figcaption>Aviso de sombra y su marca.</figcaption></figure>
+<figure><img src="img/m_panel.jpg" alt="Panel de ajustes de mazmorras con deslizadores de vida, daño, experiencia y botín." loading="lazy"><figcaption>Panel del servidor: dificultad ajustable.</figcaption></figure>
+</div>
+<div class="estado"><div class="c-ok"><h3>Hecho</h3><ul><li>Las 5 mazmorras limpias en la auditoría</li><li>Bruja con menos llamas</li><li>7 estilos de efecto al final de cada aviso de suelo</li><li>Modo fácil (1 jugador) y normal (2-5)</li><li>Ajuste de dificultad desde el panel</li></ul></div>
+<div class="c-ver"><h3>Verificado</h3><ul><li>Auditoría automática de las 5 mazmorras</li><li>Capturas de los 7 efectos y de las caídas cerradas</li><li>Tests en verde</li></ul></div>
+<div class="c-pend"><h3>Pendiente</h3><ul><li>Modo fácil en solitario de dos mazmorras sin comprobar</li><li>Modo normal con 2 jugadores sin probar</li><li>Órdenes del panel sin probar contra un servidor recompilado</li></ul></div></div></section>
+
+<section id="oficios"><div class="plate"><span class="rivet"></span><h2>Profesiones e iconos</h2><span class="num">oficios</span></div>
+<p>Las profesiones tienen ahora 62 materiales por rareza, 403 recetas, 60 consumibles con efectos y 205 piezas fabricables (incluidas espadas y escudos de herrería), todo útil y comerciable. Recolectar una veta, fundir, forjar, desollar y fabricar pociones y vendas ya funcionan de principio a fin, y los consumibles de combate no se pueden usar en las arenas. Se generaron 349 iconos en local, 59 rehechos por parecerse entre sí, y 318 ya están enlazados a su objeto.</p>
+<div class="gal">
+<figure><img src="img/o_herreria.jpg" alt="Ventana de herrería con recetas y materiales." loading="lazy"><figcaption>Herrería: recetas de espada y escudo.</figcaption></figure>
+<figure><img src="img/o_alquimia.jpg" alt="Ventana de alquimia con la poción de vida y sus iconos nuevos." loading="lazy"><figcaption>Alquimia, ya con iconos propios.</figcaption></figure>
+<figure><img src="img/o_yunque.jpg" alt="Guerrero con armadura Yunque Vivo, espada y escudo en mano." loading="lazy"><figcaption>Conjunto fabricado «Yunque Vivo», con espada y escudo.</figcaption></figure>
+<figure><img src="img/o_movil.jpg" alt="Ventana de oficios en la versión de móvil." loading="lazy"><figcaption>La ventana de oficios en móvil.</figcaption></figure>
+</div>
+<div class="estado"><div class="c-ok"><h3>Hecho</h3><ul><li>62 materiales, 403 recetas, 60 consumibles y 205 piezas</li><li>4 conjuntos de prueba con aspecto propio</li><li>349 iconos generados; 318 enlazados</li></ul></div>
+<div class="c-ver"><h3>Verificado</h3><ul><li>Probado en partida: recoger, fundir, forjar, desollar, elixir, venda y rechazo en la arena</li><li>Ventana en PC y móvil</li></ul></div>
+<div class="c-pend"><h3>Pendiente</h3><ul><li>31 iconos esperan a objetos que aún no existen (reactivos, arrojadizos, parches, sillas…)</li><li>Faltan arrojadizos, invisibilidad y vendedores de reactivos</li></ul></div></div></section>
+
+<section id="razas"><div class="plate"><span class="rivet"></span><h2>Crear personaje, razas y facciones</h2><span class="num">personajes</span></div>
+<p>Ahora se crea el personaje a gusto: seis razas, hombre o mujer, color de piel, ojos, pelo, barba, pestañas, peso y musculatura. Las razas se reparten en dos facciones. <b>Shields:</b> humanos, elfos y nórdicos. <b>Hammers:</b> no muertos, goblins y umbríos (elfos oscuros de piel gris). Cada raza tiene su habilidad racial activa y dos pasivas. Solo se puede formar grupo y comerciar con jugadores de la misma facción; el PvP sigue siendo solo en las arenas, y Ellandor es una ciudad neutral.</p>
+<div class="gal">
+<figure><img src="img/r_crear_pc.jpg" alt="Pantalla de creación de personaje en PC eligiendo un goblin." loading="lazy"><figcaption>Crear personaje en PC.</figcaption></figure>
+<figure><img src="img/r_crear_movil.jpg" alt="Pantalla de creación de personaje en móvil." loading="lazy"><figcaption>Crear personaje en móvil.</figcaption></figure>
+<figure><img src="img/r_razas.jpg" alt="Fila de personajes de las seis razas, hombre y mujer, con la misma armadura." loading="lazy"><figcaption>Las seis razas, hombre y mujer, con la misma armadura.</figcaption></figure>
+<figure><img src="img/r_no_muerta.jpg" alt="Personaje no muerta: cráneo con ojos verdes." loading="lazy"><figcaption>No muerta.</figcaption></figure>
+<figure><img src="img/r_goblin.jpg" alt="Personaje goblin con cuernos naranjas." loading="lazy"><figcaption>Goblin.</figcaption></figure>
+<figure><img src="img/r_umbria.jpg" alt="Personaje umbría de piel gris y pelo blanco." loading="lazy"><figcaption>Umbría.</figcaption></figure>
+</div>
+<div class="estado"><div class="c-ok"><h3>Hecho</h3><ul><li>6 razas en 2 facciones, con raciales y aspecto propio</li><li>Pantalla de creación en PC y móvil</li><li>Grupo y comercio solo en la misma facción</li></ul></div>
+<div class="c-ver"><h3>Verificado</h3><ul><li>Creación y las 6 razas con los dos géneros, en partida</li><li>Habilidad racial lanzada y bonificación de vida de los nórdicos</li><li>Contra el servidor real: crear personajes de cuatro razas y comprobar que el aspecto se guarda</li></ul></div>
+<div class="c-pend"><h3>Pendiente</h3><ul><li>Gestos y animación de caminar con un personaje mujer: sin probar</li><li>Iconos de las raciales siguen provisionales</li><li>Invitar a grupo a otra facción con dos jugadores reales</li></ul></div></div></section>
+
+<section id="comercio"><div class="plate"><span class="rivet"></span><h2>Comercio y mercado</h2><span class="num">economía</span></div>
+<p>Dos formas de comerciar: el intercambio directo (desde el menú de otro jugador, ambos ponen objetos y oro y aceptan; cualquier cambio quita las aceptaciones) y el mercado de Ellandor con Corvina, donde se pone a la venta con compra directa, comisión del 5 %, ventas de 48 horas y un buzón de cobros. Solo entre jugadores de la misma facción, a menos de 10 metros y fuera de combate.</p>
+<div class="gal">
+<figure><img src="img/c_mercado.jpg" alt="Ventana del mercado de Ellandor con lotes a la venta." loading="lazy"><figcaption>Mercado de Ellandor.</figcaption></figure>
+<figure><img src="img/c_vender.jpg" alt="Pestaña de vender con el precio y la comisión." loading="lazy"><figcaption>Poner a la venta: precio y comisión.</figcaption></figure>
+<figure><img src="img/c_intercambio.jpg" alt="Ventana de intercambio entre dos jugadores." loading="lazy"><figcaption>Intercambio directo.</figcaption></figure>
+<figure><img src="img/c_movil.jpg" alt="Ventana de intercambio en móvil." loading="lazy"><figcaption>Intercambio en móvil.</figcaption></figure>
+</div>
+<div class="estado"><div class="c-ok"><h3>Hecho</h3><ul><li>Intercambio directo atómico</li><li>Mercado con comisión, caducidad y buzón</li><li>Ventanas en PC y móvil</li></ul></div>
+<div class="c-ver"><h3>Verificado</h3><ul><li>Poner a la venta, comprar y cobrar desde otra cuenta, y bolsa llena rechazada (en partida)</li><li>Contra el servidor real con dos clientes: intercambio de una pieza y 5 monedas de plata, y cobro en el buzón</li></ul></div>
+<div class="c-pend"><h3>Pendiente</h3><ul><li>Intercambio con dos jugadores humanos a la vez</li><li>Iconos opcionales del mercado</li></ul></div></div></section>
+
+<section id="gestos"><div class="plate"><span class="rivet"></span><h2>Gestos y animaciones de oficio</h2><span class="num">animación</span></div>
+<p>Hay 16 gestos: saludar, reverencia, aplaudir, vitorear, señalar, llorar, reír, burlarse, presumir, sentarse, dos bailes y tres poses de presumir (una meditando en el aire). Se abren con una ventana propia (en PC y móvil); se cortan solos al moverte o entrar en combate, y todos los jugadores los ven. Al fabricar, cada oficio tiene su gesto: martillear, coser, machacar, raspar, engastar o encantar. Las mujeres caminan con su propia animación.</p>
+<div class="gal">
+<figure><img src="img/g_reverencia.jpg" alt="Personaje haciendo una reverencia." loading="lazy"><figcaption>Reverencia.</figcaption></figure>
+<figure><img src="img/g_vitorear.jpg" alt="Personaje vitoreando con los brazos en alto." loading="lazy"><figcaption>Vitorear.</figcaption></figure>
+<figure><img src="img/g_meditar.jpg" alt="Personaje meditando en el aire." loading="lazy"><figcaption>Meditación flotante.</figcaption></figure>
+<figure><img src="img/g_ventana.jpg" alt="Ventana de gestos en PC." loading="lazy"><figcaption>Ventana de gestos.</figcaption></figure>
+<figure><img src="img/g_martillo.jpg" alt="Personaje martilleando al fabricar." loading="lazy"><figcaption>Gesto de martillear al fabricar.</figcaption></figure>
+<figure><img src="img/g_mujer.jpg" alt="Personaje femenino haciendo una reverencia." loading="lazy"><figcaption>Reverencia de personaje mujer.</figcaption></figure>
+</div>
+<div class="estado"><div class="c-ok"><h3>Hecho</h3><ul><li>16 gestos con ventana en PC y móvil</li><li>7 gestos de fabricar, uno por oficio</li><li>Locomoción femenina propia</li></ul></div>
+<div class="c-ver"><h3>Verificado</h3><ul><li>Los 16 gestos, el texto del gesto y los 7 de fabricar en partida</li></ul></div>
+<div class="c-pend"><h3>Pendiente</h3><ul><li>Gestos entre dos jugadores reales y gesto dirigido a otro jugador</li><li>Herramientas en la mano, sonidos de risa y llanto y guardia femenina</li></ul></div></div></section>
+
+<section id="version6"><div class="plate"><span class="rivet"></span><h2>Versión 6, probada contra el servidor y en un teléfono plegable</h2><span class="num">servidor</span></div>
+<p>Compilamos la versión 6 del servidor y del teléfono, con razas, comercio y gestos dentro, y la probamos de verdad: el servidor encendido, el editor como un cliente y un teléfono plegable como segundo. Se crearon personajes de cuatro razas, se comprobó que su aspecto se guarda, se usó el mercado entre cuentas y el intercambio entre los dos clientes, y se confirmó que no se puede comerciar ni agrupar entre facciones.</p>
+<p>La prueba encontró un fallo serio: con cuenta, cada vez que entrabas te aparecían tres piezas de equipo inicial nuevas en la bolsa (se podían vender en el mercado). Ya está arreglado y comprobado: la bolsa se queda en las mismas piezas al entrar. Además, los 9 personajes guardados migraron sin perder nada.</p>
+<p>El rendimiento en el teléfono plegable queda <b>por debajo del objetivo</b>: entre 21 y 36 fotogramas por segundo en la plaza con la calidad en Baja (unos 42 en el menú). Es la tarea que toca atacar.</p>
+<div class="gal">
+<figure><img src="img/v_dos_clientes.jpg" alt="Dos clientes en la plaza, el editor y el teléfono plegable, con dos personajes de facciones distintas." loading="lazy"><figcaption>Dos clientes a la vez en la misma plaza.</figcaption></figure>
+<figure><img src="img/v_rechazo.jpg" alt="Mensaje de que el jugador es de otra facción y no se puede comerciar." loading="lazy"><figcaption>Rechazo de comercio entre facciones.</figcaption></figure>
+<figure><img src="img/v_invitacion.jpg" alt="Invitación de comercio en el teléfono." loading="lazy"><figcaption>Invitación de comercio en el teléfono.</figcaption></figure>
+<figure><img src="img/v_mercado_hammers.jpg" alt="Mercado de los Hammers vacío." loading="lazy"><figcaption>El mercado de los Hammers, vacío.</figcaption></figure>
+<figure><img src="img/v_umbria.jpg" alt="Umbría haciendo una reverencia." loading="lazy"><figcaption>Gesto de reverencia de una umbría.</figcaption></figure>
+</div>
+<div class="estado"><div class="c-ok"><h3>Hecho</h3><ul><li>Versión 6 del servidor y del teléfono</li><li>Fallo de duplicación del equipo inicial arreglado</li><li>Personajes antiguos migrados sin pérdida</li></ul></div>
+<div class="c-ver"><h3>Verificado</h3><ul><li>Probado con servidor real y dos clientes: crear personajes, aspecto guardado, gestos, mercado, buzón, intercambio y rechazo entre facciones</li><li>Fallo comprobado antes y después (la bolsa pasa de ganar 3 piezas por entrada a quedarse igual)</li><li>Rendimiento medido en el teléfono plegable</li></ul></div>
+<div class="c-pend"><h3>Pendiente</h3><ul><li>Subir los fotogramas por segundo del teléfono a 60</li><li>Dirección del servidor para jugar por internet y cifrado</li><li>Instalar el módulo para compilar el servidor en Linux</li></ul></div></div></section>
+
+<section id="nube"><div class="plate"><span class="rivet"></span><h2>Preparación para la nube</h2><span class="num">servidor</span></div>
+<p>Dejamos el servidor listo para ponerlo en un servidor de internet cuando se elija proveedor: se configura con variables de entorno (carpeta de datos, puerto, invitados, regenerar reglas) y hay una guía genérica para ejecutarlo en un contenedor Linux. No se ha creado ninguna cuenta ni se ha gastado nada.</p>
+<div class="estado"><div class="c-ok"><h3>Hecho</h3><ul><li>Servidor configurable por variables de entorno</li><li>Guía de despliegue genérica</li><li>Tests de la configuración</li></ul></div>
+<div class="c-ver"><h3>Verificado</h3><ul><li>Los tests de la configuración están en verde</li></ul></div>
+<div class="c-pend"><h3>Pendiente</h3><ul><li>No se ha compilado la versión Linux: falta instalar el módulo</li><li>Elegir proveedor y probar un despliegue real</li></ul></div></div></section>
 
 
 
