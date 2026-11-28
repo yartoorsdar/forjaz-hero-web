@@ -42,5 +42,16 @@
     "summary": "Quince temas en cuatro horas: profesiones, nado, mapa, mascotas con establo y águila, bolsas, fauna nueva, un mundo más grande y el castillo de Ellandor con su calabozo.",
     "cover": "img/aguila_domada.jpg",
     "chips": []
+  },
+  {
+    "slug": "madrugada-28",
+    "short": "Madrugada del 28",
+    "title": "Madrugada del 28 de noviembre",
+    "date": "28 nov 2026 · madrugada",
+    "order": "2026-11-28T02",
+    "status": "cerrado",
+    "summary": "Castillo recorrible con escaleras y calabozo, personajes que se atraviesan y el juego a más del doble de fluidez.",
+    "cover": "img/c_patio_antes.jpg",
+    "chips": []
   }
 ]

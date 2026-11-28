@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Madrugada del 28 de noviembre · Forjaz Hero</title>
+<meta name="description" content="Castillo recorrible con escaleras y calabozo, personajes que se atraviesan y el juego a más del doble de fluidez.">
+<meta name="theme-color" content="#110e0b">
+<link rel="icon" href="/assets/img/icon-192.png" type="image/png">
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+
+/* Diseño: el mismo libro de forja oscuro de los informes anteriores (una columna, placas de hierro con remache, estado por color de brasa). Tema único oscuro, elegido a propósito. */
+:root{
+  color-scheme: dark;
+  --bg:#110f0d; --panel:#1b1814; --panel-2:#231f1a; --line:#3a3128; --fg:#e9e1d4; --muted:#a99c89;
+  --gold:#d6a64f; --ember:#e0662c; --ok:#6fbf73; --verif:#6aa7d8; --pend:#e3b341;
+  --display:"Cinzel","Trajan Pro",Georgia,serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 48px}
+.wrap{max-width:900px;margin:0 auto}
+a{color:var(--gold)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+header.hero{margin-top:calc(-1 * env(safe-area-inset-top, 0px));padding-top:calc(env(safe-area-inset-top, 0px) + 2.2rem);padding-bottom:1.6rem;
+  background:radial-gradient(120% 80% at 50% 0%, #3a1f10 0%, var(--bg) 70%);margin-left:calc(-1 * max(16px, env(safe-area-inset-left, 0px)));margin-right:calc(-1 * max(16px, env(safe-area-inset-right, 0px)))}
+header.hero .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ember)}
+h1{font-family:var(--display);font-size:clamp(1.8rem,6vw,2.7rem);line-height:1.15;margin:.3rem 0 .6rem;color:var(--gold);text-wrap:balance}
+h2{font-family:var(--display);font-size:1.3rem;line-height:1.25;margin:0;color:var(--gold);text-wrap:balance}
+p{margin:.5rem 0}
+.lead{color:var(--muted);max-width:65ch}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:1.2rem}
+.summary div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.7rem .8rem}
+.summary b{display:block;font-family:var(--display);font-size:1.3rem;color:var(--fg);font-variant-numeric:tabular-nums}
+.summary span{font-size:.85rem;color:var(--muted)}
+nav.toc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem;margin:1.4rem 0}
+nav.toc h2{font-size:1rem;margin-bottom:.5rem}
+nav.toc ol{margin:0;padding-left:1.4rem;columns:2 260px;column-gap:1.6rem}
+nav.toc li{break-inside:avoid;margin:.15rem 0}
+nav.toc a{text-decoration:none;color:var(--fg)}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--gold);text-decoration:underline}
+.tag{display:inline-block;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;padding:1px 6px;border-radius:3px;margin-left:.35rem;vertical-align:2px;border:1px solid currentColor}
+.t-ok{color:var(--ok)} .t-ver{color:var(--verif)} .t-pend{color:var(--pend)} .t-curso{color:var(--ember)}
+section{margin-top:2.6rem;scroll-margin-top:12px}
+.plate{display:flex;align-items:center;gap:.7rem;padding:.65rem .9rem;background:linear-gradient(180deg,#2a241d,#1d1915);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:4px}
+.plate .rivet{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f2d18c,#7a5a24);flex:none}
+.plate .num{font-family:var(--mono);color:var(--muted);font-size:.8rem;margin-left:auto}
+.estado{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:1rem 0}
+.estado>div{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:6px;padding:.6rem .85rem;min-width:0}
+.estado h3{margin:0 0 .3rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.estado ul{margin:0;padding-left:1.1rem;font-size:.95rem}
+.estado li{margin:.2rem 0}
+.c-ok{--c:var(--ok)} .c-ver{--c:var(--verif)} .c-pend{--c:var(--pend)} .c-curso{--c:var(--ember)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;margin:.8rem 0}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;min-width:0}
+figure img{display:block;width:100%;height:auto;max-width:100%}
+figcaption{font-size:.84rem;color:var(--muted);padding:.45rem .6rem;line-height:1.4}
+.tbl{overflow-x:auto;margin:.8rem 0;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:520px}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--panel-2);font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.n{font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--verif);background:var(--panel);padding:.6rem .9rem;border-radius:0 6px 6px 0;margin:.8rem 0;font-size:.95rem}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.9rem 1rem;margin:.8rem 0}
+.chart h3{margin:0 0 .6rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.row{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr);gap:.6rem;align-items:center;margin:.55rem 0}
+.row>span{font-size:.88rem}
+.bars{display:grid;gap:4px;min-width:0}
+.bar{display:flex;align-items:center;height:22px;border-radius:3px;min-width:2.6rem;width:calc(var(--v) / 25 * 100%)}
+.bar.a{background:#6b5a48}
+.bar.d{background:var(--ember)}
+.bar i{font-style:normal;font-family:var(--mono);font-size:.75rem;padding-left:.45rem;white-space:nowrap;color:#fff}
+.legend{font-size:.8rem;color:var(--muted);display:flex;gap:1rem;flex-wrap:wrap;margin-top:.4rem}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:.3rem;vertical-align:-1px}
+footer{margin-top:3rem;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:1rem}
+.top{position:fixed;right:calc(14px + env(safe-area-inset-right, 0px));bottom:calc(14px + env(safe-area-inset-bottom, 0px));background:var(--panel-2);color:var(--gold);border:1px solid var(--gold);border-radius:20px;padding:.4rem .8rem;font-family:var(--mono);font-size:.75rem;text-decoration:none;z-index:5}
+@media (max-width:480px){figcaption{font-size:.78rem}.row{grid-template-columns:1fr;gap:.2rem}}
+
+</style>
+<style>
+.fh-nav{margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)))}
+.fh-nav .fh-in,.fh-foot .fh-in{max-width:1120px;margin:0 auto;padding:0 18px}
+.fh-nav .fh-in{display:flex;align-items:center;gap:14px;height:100%}
+.fh-foot{margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));margin-top:3rem}
+body{background-image:none}
+[hidden]:not([hidden=until-found i]){display:none!important}
+img{max-width:100%}
+</style>
+</head><body>
+<div class="fh-nav"><div class="fh-in">
+  <a class="fh-brand" href="/"><img src="/assets/img/icon-192.png" alt="" width="38" height="38"><span>Forjaz Hero</span></a>
+  <button class="fh-burger" aria-expanded="false" aria-controls="menu">MENÚ</button>
+  <nav class="fh-links" id="menu" aria-label="Principal">
+    <a href="/#juego">El juego</a><a href="/#clases">Clases</a><a href="/#duelo">Duelo</a><a href="/#mundo">Mundo</a><a href="/#sistemas">Sistemas</a><a href="/#plataformas">Plataformas</a><a href="/#galeria">Galería</a><a href="/avances/" aria-current="page">Avances</a>
+  </nav>
+</div></div>
+
+
+
+
+
+
+<header class="hero"><div class="wrap">
+<div class="eyebrow">Forjaz Hero · avances · 28-nov-2026, madrugada</div>
+<h1>Un castillo por el que se puede caminar, personajes que se atraviesan y el juego a más del doble de fluidez</h1>
+<p class="lead">Lo que hicimos de madrugada, con capturas reales del juego. Cada tema separa lo hecho, lo verificado y lo que queda. Informe anterior: <a href="/avances/noche2-27/">Noche 2 del 27</a>.</p>
+<div class="summary">
+<div><b>7 de 7</b><span>trayectos del castillo recorridos sin bloqueo</span></div>
+<div><b>9 → 22</b><span>fotogramas por segundo en el editor</span></div>
+<div><b>~95</b><span>colisiones de plantas quitadas</span></div>
+<div><b>1232 / 1232</b><span>tests en verde al cierre</span></div>
+</div></div></header>
+
+<div class="wrap">
+<nav class="toc" aria-label="Índice"><h2>Índice</h2><ol>
+<li><a href="#castillo">Castillo de Ellandor rehecho</a> <span class="tag t-ver">verificado</span></li>
+<li><a href="#atravesar">Personajes que se atraviesan</a> <span class="tag t-ver">verificado</span></li>
+<li><a href="#rendimiento">De 9 a 22 FPS en el editor</a> <span class="tag t-ver">verificado</span></li>
+<li><a href="#runa">Runa del portal centrada</a> <span class="tag t-ok">hecho</span></li>
+
+</ol></nav>
+
+<section id="castillo"><div class="plate"><span class="rivet"></span><h2>Castillo de Ellandor rehecho</h2><span class="num">nivel 20</span></div>
+<p>El castillo se veía bien pero no se podía recorrer: las escaleras eran peldaños sueltos, una acababa contra el techo, otra atravesaba un muro y el calabozo ni siquiera se podía pisar. Ahora las escaleras son macizas y continuas: unen el patio con el adarve y la planta baja con los pisos y la azotea del torreón. La entrada al calabozo se ensanchó (escalera de 3,8 m entre muros, puertas y corredores de 4 m) y tiene su túnel de huida. El patio ya no es césped plano: tiene losas, una avenida y tierra. El salón del trono gana tarimas de ladrillo, tapices y pilares. Y la montura queda prohibida en interiores: al entrar, el servidor te baja.</p>
+<div class="gal">
+<figure><img src="img/c_patio_antes.jpg" alt="Patio del castillo antes: césped liso y plano con una escalera estrecha." loading="lazy"><figcaption>Patio, antes: césped plano.</figcaption></figure>
+<figure><img src="img/c_patio_despues.jpg" alt="Patio del castillo después: suelo de losas, tierra y avenida, con la escalera maciza al adarve." loading="lazy"><figcaption>Patio, después: losas, avenida y escalera continua al adarve.</figcaption></figure>
+<figure><img src="img/c_trinchera_arriba_antes.jpg" alt="Entrada al calabozo antes: zanja estrecha sobre césped." loading="lazy"><figcaption>Entrada del calabozo, antes: zanja estrecha en el césped.</figcaption></figure>
+<figure><img src="img/c_trinchera_arriba_despues.jpg" alt="Entrada al calabozo después: escalera ancha entre muros en un patio de losas." loading="lazy"><figcaption>Después: escalera ancha entre muros.</figcaption></figure>
+<figure><img src="img/c_salon_antes.jpg" alt="Salón del trono antes: alfombra roja lisa." loading="lazy"><figcaption>Salón del trono, antes: alfombra lisa.</figcaption></figure>
+<figure><img src="img/c_salon_despues.jpg" alt="Salón del trono después: alfombra con motivos, pilares y tarimas." loading="lazy"><figcaption>Después: alfombra con motivos, pilares y tarimas.</figcaption></figure>
+<figure><img src="img/c_tunel_salida_antes.jpg" alt="Zona de rocas en el bosque sin salida visible del túnel." loading="lazy"><figcaption>Salida del túnel de huida, antes: solo rocas.</figcaption></figure>
+<figure><img src="img/c_tunel_salida_despues.jpg" alt="Salida del túnel de huida entre rocas, con escalera hacia abajo." loading="lazy"><figcaption>Después: la salida existe y se puede bajar.</figcaption></figure>
+</div>
+<p class="note">Capturas del editor, con la cámara en los mismos encuadres antes y después. El color del cielo de alguna toma es el fondo de la cámara de captura.</p>
+<div class="estado"><div class="c-ok"><h3>Hecho</h3><ul><li>Escaleras macizas con colisión continua (patio, adarve, torreón, azotea)</li><li>Entrada del calabozo ensanchada y túnel de huida</li><li>Patio con losas, avenida y tierra</li><li>Salón del trono con tarimas, tapices y pilares</li><li>Montura prohibida en interiores</li></ul></div>
+<div class="c-ver"><h3>Verificado</h3><ul><li>Comprobación automática: 7 trayectos recorridos con una cápsula del tamaño del jugador, todos libres</li><li>1232 tests en verde</li></ul></div>
+<div class="c-pend"><h3>Pendiente</h3><ul><li>Caminar las escaleras y probar la montura en partida</li><li>Parapeto incompleto en los peldaños altos</li><li>Aspecto del patio: losas grandes repetidas y solape de tapices</li></ul></div></div></section>
+
+<section id="atravesar"><div class="plate"><span class="rivet"></span><h2>Personajes que se atraviesan</h2><span class="num">movimiento</span></div>
+<p>Como en los MMO clásicos, los personajes ya no se bloquean entre sí: jugadores, NPC, guardias, monstruos, mascotas y maniquí se atraviesan. La Embestida y los saltos dejan de cortarse con alguien en medio. Además se quitaron unas 95 colisiones de vegetación baja (macetas, plantas colgantes, parterres, ramas), que atrancaban sin motivo. Troncos, rocas, muros y hongos o raíces gigantes siguen siendo sólidos.</p>
+<div class="tbl"><table><thead><tr><th>Prueba en partida</th><th>Antes</th><th>Después</th></tr></thead><tbody>
+<tr><td>Carga de 8 m con un NPC y un monstruo en medio</td><td class="n">se paraba a 6,16 m</td><td class="n">8 m completos</td></tr>
+<tr><td>Caminar a través de un NPC y un monstruo (9 m)</td><td class="n">2,16 m</td><td class="n">9 m de 9 m</td></tr>
+<tr><td>Tronco, roca y muro</td><td class="n">bloquean</td><td class="n">siguen bloqueando</td></tr>
+</tbody></table></div>
+<div class="estado"><div class="c-ok"><h3>Hecho</h3><ul><li>Combatientes sin bloqueo mutuo</li><li>Saltos y Embestida sin cortes por personajes</li><li>~95 colisiones de vegetación baja fuera</li></ul></div>
+<div class="c-ver"><h3>Verificado en el juego</h3><ul><li>Medidas de la tabla</li><li>Selección por clic, trampas y cofres siguen funcionando</li></ul></div>
+<div class="c-pend"><h3>Pendiente</h3><ul><li>Probar con dos jugadores reales y con un monstruo persiguiendo</li></ul></div></div></section>
+
+<section id="rendimiento"><div class="plate"><span class="rivet"></span><h2>De 9 a 22 FPS en el editor</h2><span class="num">rendimiento</span></div>
+<p>El juego iba a unos 9 fotogramas por segundo en el editor. Medimos y encontramos los culpables:</p>
+<ul>
+<li><b>Monstruos pensando de más:</b> los 220 monstruos buscaban rival en cada fotograma (el 68 % del tiempo medido). Ahora buscan 5 veces por segundo y duermen si nadie los molesta.</li>
+<li><b>Una cámara olvidada</b> dibujaba el mundo entero por segunda vez. Quitada: unas 6000 llamadas de dibujo menos (de ~18 300 a ~12 300 en el bosque) y la GPU en la plaza pasó de 15,2 a 11,7 ms.</li>
+<li><b>Lejos, menos trabajo:</b> los personajes lejanos ya no animan ni calculan pasos; partículas, luces y animaciones ambientales se apagan a distancia.</li>
+<li><b>Sombras:</b> la decoración de menos de 1,2 m ya no proyecta sombra (sin cambio visible).</li>
+</ul>
+<div class="chart"><h3>Fotogramas por segundo (más es mejor)</h3>
+<div class="row"><span>Bosque de inicio</span><div class="bars"><div class="bar a" style="--v:8.9"><i>8,9</i></div><div class="bar d" style="--v:20.9"><i>20,9</i></div></div></div>
+<div class="row"><span>Plaza</span><div class="bars"><div class="bar a" style="--v:9"><i>9,0</i></div><div class="bar d" style="--v:22.3"><i>22,3</i></div></div></div>
+<div class="row"><span>Castillo</span><div class="bars"><div class="bar a" style="--v:8.8"><i>8,8</i></div><div class="bar d" style="--v:22.5"><i>22,5</i></div></div></div>
+<div class="legend"><span><b style="background:#6b5a48"></b>antes</span><span><b style="background:var(--ember)"></b>después</span></div></div>
+<div class="tbl"><table><thead><tr><th>Lugar</th><th>Antes (FPS / ms de CPU)</th><th>Después (FPS / ms de CPU)</th></tr></thead><tbody>
+<tr><td>Bosque de inicio</td><td class="n">8,9 / 112</td><td class="n">20,9 / 48</td></tr>
+<tr><td>Plaza</td><td class="n">9,0 / 111</td><td class="n">22,3 / 45</td></tr>
+<tr><td>Castillo</td><td class="n">8,8 / 110</td><td class="n">22,5 / 44,7</td></tr>
+</tbody></table></div>
+<p>Medido en el editor a 1080p, con una sonda automática en cuatro sitios. Del tiempo que queda (~48 ms), unos 13 ms son del propio editor y unos 12,7 del medidor de rendimiento: el juego real ronda 15-17 ms de lógica y 5-6 de dibujo, lo que apunta a 31-35 FPS o más fuera del editor. Es una estimación, aún sin medir en una versión instalada.</p>
+<div class="gal">
+<figure><img src="img/p_plaza_antes.jpg" alt="La plaza de la ciudad élfica antes de las mejoras." loading="lazy"><figcaption>La plaza, antes.</figcaption></figure>
+<figure><img src="img/p_plaza_despues.jpg" alt="La plaza de la ciudad élfica después de las mejoras: idéntica a la vista." loading="lazy"><figcaption>La plaza, después: se ve igual, pero va a más del doble de fluidez.</figcaption></figure>
+</div>
+<p class="note">Probado y descartado por no ganar nada medible: oclusión de dibujo, recorte de distancia, ocultar decoración por capas, combinar más objetos estáticos, suavizado de bordes y cascadas de sombras.</p>
+<div class="estado"><div class="c-ok"><h3>Hecho</h3><ul><li>Búsqueda de rival de los monstruos a 5 Hz y con sueño</li><li>Cámara duplicada quitada</li><li>Personajes, partículas, luces y animaciones lejanas apagadas</li><li>Sin sombra en decoración pequeña</li></ul></div>
+<div class="c-ver"><h3>Verificado</h3><ul><li>Mediciones antes y después en 4 sitios</li><li>Desglose con el medidor de rendimiento</li><li>El aspecto no cambia (capturas iguales)</li></ul></div>
+<div class="c-pend"><h3>Pendiente</h3><ul><li>Medir en una versión instalada</li><li>Niveles de detalle para árboles gigantes (39 000 triángulos) y aldeanos y guardias (17 000)</li><li>Sombras de la cámara del minimapa</li></ul></div></div></section>
+
+<section id="runa"><div class="plate"><span class="rivet"></span><h2>Runa del portal centrada</h2><span class="num">detalle</span></div>
+<p>La runa que se ve en los portales apagados salía medio enterrada en la base. Ahora flota en el centro del marco, en los 11 portales.</p>
+<div class="gal">
+<figure><img src="img/r_antes.jpg" alt="Runa verde medio enterrada en la base del portal." loading="lazy"><figcaption>Antes: la runa asomaba a medias del suelo.</figcaption></figure>
+<figure><img src="img/r_despues.jpg" alt="Runa verde centrada en el hueco del portal." loading="lazy"><figcaption>Después: centrada en el marco.</figcaption></figure>
+</div>
+<div class="estado"><div class="c-ok"><h3>Hecho</h3><ul><li>Runa centrada en los 11 portales</li></ul></div><div class="c-ver"><h3>Verificado</h3><ul><li>Capturas antes y después</li></ul></div></div></section>
+
+
+
+
+</div>
+<a class="top" href="#">↑ arriba</a>
+
+<div class="fh-foot"><div class="fh-in">
+  <b>FORJAZ HERO</b>
+  <p>Juego en desarrollo. Las capturas y textos son del propio proyecto.<br><a href="/avances/">← Todos los avances</a> · <a href="/">Inicio</a></p>
+</div></div>
+<script src="/assets/js/site.js" defer></script>
+</body></html>
