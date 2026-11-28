@@ -34,7 +34,8 @@ p{margin:.6rem 0}
 .fh-nav{position:sticky;top:0;z-index:50;height:var(--nav-h);background:linear-gradient(180deg,#2b241c,#16120e 70%);
   border-bottom:2px solid var(--gold-lo);box-shadow:0 2px 0 #000,0 8px 24px rgba(0,0,0,.6)}
 .fh-nav::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.55}
-.fh-nav .wrap{display:flex;align-items:center;gap:14px;height:100%}
+.fh-in{max-width:1120px;margin:0 auto;padding:0 18px}
+.fh-nav .wrap,.fh-nav .fh-in{display:flex;align-items:center;gap:14px;height:100%}
 .fh-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold-hi);font-family:var(--display);font-weight:900;letter-spacing:.14em;font-size:1.05rem;white-space:nowrap}
 .fh-brand img{width:38px;height:38px;border-radius:6px;border:1px solid var(--gold-lo);box-shadow:0 0 12px rgba(224,102,44,.45)}
 .fh-links{display:flex;gap:2px;margin-left:auto;align-items:center}
