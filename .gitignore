@@ -1,0 +1,10 @@
+# reglas privadas de saneado (nombran lo que no debe publicarse)
+tools/privado.py
+tools/__pycache__/
+__pycache__/
+*.pyc
+# herramientas locales
+.vercel/
+.env*
+Thumbs.db
+.DS_Store
