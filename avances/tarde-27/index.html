@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tarde del 27 de noviembre · Forjaz Hero</title>
+<meta name="description" content="Monturas, establo y mascotas: el lobo se deja montar, galopa y salta; primeras pruebas de las nuevas fichas.">
+<meta name="theme-color" content="#110e0b">
+<link rel="icon" href="/assets/img/icon-192.png" type="image/png">
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+
+/* Diseño: el mismo libro de forja oscuro de los informes anteriores (una columna, placas de hierro con remache, estado por color de brasa). Tema único oscuro, elegido a propósito. */
+:root{
+  color-scheme: dark;
+  --bg:#110f0d; --panel:#1b1814; --panel-2:#231f1a; --line:#3a3128; --fg:#e9e1d4; --muted:#a99c89;
+  --gold:#d6a64f; --ember:#e0662c; --ok:#6fbf73; --verif:#6aa7d8; --pend:#e3b341;
+  --display:"Cinzel","Trajan Pro",Georgia,serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 48px}
+.wrap{max-width:900px;margin:0 auto}
+a{color:var(--gold)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+header.hero{margin-top:calc(-1 * env(safe-area-inset-top, 0px));padding-top:calc(env(safe-area-inset-top, 0px) + 2.2rem);padding-bottom:1.6rem;
+  background:radial-gradient(120% 80% at 50% 0%, #3a1f10 0%, var(--bg) 70%);margin-left:calc(-1 * max(16px, env(safe-area-inset-left, 0px)));margin-right:calc(-1 * max(16px, env(safe-area-inset-right, 0px)))}
+header.hero .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ember)}
+h1{font-family:var(--display);font-size:clamp(1.8rem,6vw,2.7rem);line-height:1.15;margin:.3rem 0 .6rem;color:var(--gold);text-wrap:balance}
+h2{font-family:var(--display);font-size:1.3rem;line-height:1.25;margin:0;color:var(--gold);text-wrap:balance}
+p{margin:.5rem 0}
+.lead{color:var(--muted);max-width:65ch}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:1.2rem}
+.summary div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.7rem .8rem}
+.summary b{display:block;font-family:var(--display);font-size:1.3rem;color:var(--fg);font-variant-numeric:tabular-nums}
+.summary span{font-size:.85rem;color:var(--muted)}
+nav.toc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem;margin:1.4rem 0}
+nav.toc h2{font-size:1rem;margin-bottom:.5rem}
+nav.toc ol{margin:0;padding-left:1.4rem;columns:2 260px;column-gap:1.6rem}
+nav.toc li{break-inside:avoid;margin:.15rem 0}
+nav.toc a{text-decoration:none;color:var(--fg)}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--gold);text-decoration:underline}
+.tag{display:inline-block;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;padding:1px 6px;border-radius:3px;margin-left:.35rem;vertical-align:2px;border:1px solid currentColor}
+.t-ok{color:var(--ok)} .t-ver{color:var(--verif)} .t-pend{color:var(--pend)} .t-curso{color:var(--ember)}
+section{margin-top:2.6rem;scroll-margin-top:12px}
+.plate{display:flex;align-items:center;gap:.7rem;padding:.65rem .9rem;background:linear-gradient(180deg,#2a241d,#1d1915);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:4px}
+.plate .rivet{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f2d18c,#7a5a24);flex:none}
+.plate .num{font-family:var(--mono);color:var(--muted);font-size:.8rem;margin-left:auto}
+.estado{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:1rem 0}
+.estado>div{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:6px;padding:.6rem .85rem;min-width:0}
+.estado h3{margin:0 0 .3rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.estado ul{margin:0;padding-left:1.1rem;font-size:.95rem}
+.estado li{margin:.2rem 0}
+.c-ok{--c:var(--ok)} .c-ver{--c:var(--verif)} .c-pend{--c:var(--pend)} .c-curso{--c:var(--ember)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;margin:.8rem 0}
+.gal.icons{grid-template-columns:repeat(3,minmax(0,1fr))}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;min-width:0}
+figure img{display:block;width:100%;height:auto;max-width:100%}
+figcaption{font-size:.84rem;color:var(--muted);padding:.45rem .6rem;line-height:1.4}
+.tbl{overflow-x:auto;margin:.8rem 0;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:520px}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--panel-2);font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.n{font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--verif);background:var(--panel);padding:.6rem .9rem;border-radius:0 6px 6px 0;margin:.8rem 0;font-size:.95rem}
+footer{margin-top:3rem;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:1rem}
+.top{position:fixed;right:calc(14px + env(safe-area-inset-right, 0px));bottom:calc(14px + env(safe-area-inset-bottom, 0px));background:var(--panel-2);color:var(--gold);border:1px solid var(--gold);border-radius:20px;padding:.4rem .8rem;font-family:var(--mono);font-size:.75rem;text-decoration:none;z-index:5}
+@media (max-width:480px){.gal.icons{grid-template-columns:repeat(3,minmax(0,1fr))} figcaption{font-size:.78rem}}
+
+</style>
+<style>
+.fh-nav{margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)))}
+.fh-nav .fh-in,.fh-foot .fh-in{max-width:1120px;margin:0 auto;padding:0 18px}
+.fh-nav .fh-in{display:flex;align-items:center;gap:14px;height:100%}
+.fh-foot{margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));margin-top:3rem}
+body{background-image:none}
+[hidden]:not([hidden=until-found i]){display:none!important}
+img{max-width:100%}
+</style>
+</head><body>
+<div class="fh-nav"><div class="fh-in">
+  <a class="fh-brand" href="/"><img src="/assets/img/icon-192.png" alt="" width="38" height="38"><span>Forjaz Hero</span></a>
+  <button class="fh-burger" aria-expanded="false" aria-controls="menu">MENÚ</button>
+  <nav class="fh-links" id="menu" aria-label="Principal">
+    <a href="/#juego">El juego</a><a href="/#clases">Clases</a><a href="/#duelo">Duelo</a><a href="/#mundo">Mundo</a><a href="/#sistemas">Sistemas</a><a href="/#plataformas">Plataformas</a><a href="/#galeria">Galería</a><a href="/avances/" aria-current="page">Avances</a>
+  </nav>
+</div></div>
+
+
+
+
+
+
+
+<header class="hero"><div class="wrap">
+<div class="eyebrow">Forjaz Hero · avances · 27-nov-2026, tarde</div>
+<h1>Monturas de verdad: establo, Q/E como en WoW y un jinete que cabalga</h1>
+<p class="lead">Lo que hicimos esta tarde, con capturas reales del juego. Cada tema separa lo hecho, lo verificado en el juego y lo que queda. Informe anterior: <a href="/avances/noche-27/">Noche del 27</a>.</p>
+<div class="summary">
+
+<div><b>3</b><span>monturas nuevas para elegir</span></div>
+<div><b>20 %→100 %</b><span>vida y maná del nivel 1 al 20</span></div>
+<div><b>1074 / 1074</b><span>tests al cierre, con nivel de objeto y GearScore</span></div>
+</div></div></header>
+
+<div class="wrap">
+<nav class="toc" aria-label="Índice"><h2>Índice</h2><ol>
+<li><a href="#establo">El establo y las tres monturas</a> <span class="tag t-ver">verificado</span></li>
+<li><a href="#qe">Q / E como en WoW 3.3.5a</a> <span class="tag t-ver">verificado</span></li>
+<li><a href="#jinete">El jinete ya no va rígido</a> <span class="tag t-ver">verificado</span></li>
+<li><a href="#reglas">Montar con las reglas de los MMO clásicos</a> <span class="tag t-ok">hecho</span></li>
+<li><a href="#avisos">Aviso de hechizo nuevo y pérdida de control</a> <span class="tag t-ver">verificado</span></li>
+<li><a href="#misiones">Misiones, grupo y primer golpe</a> <span class="tag t-ok">hecho</span></li>
+<li><a href="#progresion">Vida y maná por nivel</a> <span class="tag t-ver">verificado</span></li>
+<li><a href="#varios">Mazmorras, retratos y privacidad</a> <span class="tag t-ok">hecho</span></li>
+<li><a href="#angel">Revivir con el ángel</a> <span class="tag t-ver">verificado</span></li>
+<li><a href="#reparar">Más sitios para reparar</a> <span class="tag t-ok">hecho</span></li>
+<li><a href="#objetos">Nivel de objeto, tiradas y GearScore</a> <span class="tag t-ver">verificado</span></li>
+<li><a href="#build">Build 5: APK y servidor</a> <span class="tag t-ok">hecho</span></li>
+
+</ol></nav>
+
+<section id="establo"><div class="plate"><span class="rivet"></span><h2>El establo y las tres monturas</h2><span class="num">nivel 5</span></div>
+<p>La montura ya no viene de serie. Junto al inicio, en el bosque, hay un establo élfico con tres cuadras. Al llegar a nivel 5, Hadrik Riendasueltas, el maestro de establos, te deja elegir <b>una sola</b>: el lobo de guerra gris, el sabueso infernal con brasas bajo la piel o la huargo de las nieves. Cada una es una misión: aceptas, vas a su cuadra, le hablas al animal y lo aprendes para siempre. Las otras dos se cierran.</p>
+<div class="gal"><figure><img src="img/establo_frente.jpg" alt="Establo élfico de madera con tejado verde, tres cuadras con comederos y una huargo, un lobo y un sabueso." loading="lazy"><figcaption>El establo: muros, postes, tejado a dos aguas, comederos, faroles y pajar.</figcaption></figure>
+<figure><img src="img/establo_juego.jpg" alt="El establo visto desde un lado, con los animales en sus cuadras." loading="lazy"><figcaption>Desde el sendero. (Capturas del editor: los personajes salen sin animar.)</figcaption></figure></div>
+<div class="gal icons"><figure><img src="img/ic_lobo.jpg" alt="Icono del lobo de guerra gris con silla." loading="lazy"><figcaption>Lobo de guerra</figcaption></figure><figure><img src="img/ic_sabueso.jpg" alt="Icono del sabueso infernal negro con grietas de lava." loading="lazy"><figcaption>Sabueso infernal</figcaption></figure><figure><img src="img/ic_huargo.jpg" alt="Icono de la huargo de las nieves blanca de ojos azules." loading="lazy"><figcaption>Huargo de las nieves</figcaption></figure></div>
+<div class="estado"><div class="c-ok"><h3>Hecho</h3><ul><li>Establo, maestro y 3 misiones que se excluyen entre sí</li><li>3 monturas de Synty escaladas a la misma altura de silla</li><li>Iconos nuevos pintados en local con Krea 2</li><li>Se guarda en el personaje (servidor) o en el PC sin servidor</li></ul></div>
+<div class="c-ver"><h3>Verificado en el juego</h3><ul><li>Nivel 5 → aceptar «Brasas en la sangre» → hablar con el sabueso → aprendida y en la barra</li><li>Las otras dos misiones quedan cerradas</li></ul></div>
+<div class="c-pend"><h3>Pendiente</h3><ul><li>Hablar con los animales a pie en el juego (probado por código)</li></ul></div></div>
+<div class="gal"><figure><img src="img/establo_cuadra.jpg" alt="Interior de una cuadra del establo con comedero y heno." loading="lazy"><figcaption>Una cuadra por dentro.</figcaption></figure></div></section>
+
+<section id="qe"><div class="plate"><span class="rivet"></span><h2>Q / E como en WoW 3.3.5a</h2><span class="num">movimiento</span></div>
+<p>En WoW no hay paso lateral: al desplazarte de lado el personaje (o la montura) <b>gira el cuerpo</b> hacia donde va y corre normal. Ahora es igual: 90° si vas solo de lado, 45° en diagonal y, si retrocedes en diagonal, se gira al otro lado y anda hacia atrás. La cámara y los hechizos siguen mirando al frente. Lo ven igual todos los jugadores, sin tráfico de red nuevo.</p>
+<div class="gal"><figure><img src="img/lateral.jpg" alt="Montado en el sabueso desplazándose a la derecha: la montura gira 90 grados y galopa de lado." loading="lazy"><figcaption>Solo E: la montura gira 90° y galopa hacia la derecha.</figcaption></figure>
+<figure><img src="img/diagonal.jpg" alt="Montado en diagonal: la montura gira 45 grados." loading="lazy"><figcaption>Adelante + E: diagonal a 45°.</figcaption></figure></div>
+<div class="estado"><div class="c-ok"><h3>Hecho</h3><ul><li>Regla pura con 10 tests (90°, 45°, hacia atrás, joystick)</li><li>A pie, montado y en el móvil con el joystick</li></ul></div><div class="c-ver"><h3>Verificado en el juego</h3><ul><li>Capturas desde detrás moviéndose de lado y en diagonal</li></ul></div></div></section>
+
+<section id="jinete"><div class="plate"><span class="rivet"></span><h2>El jinete ya no va rígido</h2><span class="num">animación</span></div>
+<p>Pies en los estribos con las rodillas dobladas, vaivén de cadera al paso, inclinado al galope y un leve balanceo que sigue el lomo del animal. El aura de la montura ya no tiene cuenta atrás (como en WoW) y con clic derecho sobre ella te bajas. En la ficha del personaje (C) se te ve de pie, no sentado en el aire.</p>
+<div class="gal"><figure><img src="img/galope.jpg" alt="Jinete galopando en el sabueso infernal visto de lado." loading="lazy"><figcaption>Al galope en el sabueso infernal.</figcaption></figure>
+<figure><img src="img/quieto.jpg" alt="Jinete quieto sobre el sabueso con las rodillas dobladas." loading="lazy"><figcaption>Quieto: rodillas dobladas, manos en las riendas.</figcaption></figure>
+<figure><img src="img/montado.jpg" alt="Vista de juego montado junto al establo, con el aura de montura bajo el marco." loading="lazy"><figcaption>Vista de juego: el aura de la montura, sin temporizador.</figcaption></figure>
+<figure><img src="img/panelC.jpg" alt="Ventana de personaje mostrando al guerrero de pie aunque va montado." loading="lazy"><figcaption>Panel C: de pie aunque vaya montado.</figcaption></figure></div>
+<div class="estado"><div class="c-ok"><h3>Hecho</h3><ul><li>Clips nuevos del jinete y balanceo con el lomo</li><li>Capas y faldones rodean la grupa en vez de atravesarla</li></ul></div><div class="c-ver"><h3>Verificado en el juego</h3><ul><li>Se corrigió en directo un balanceo que lo echaba hacia atrás</li></ul></div><div class="c-pend"><h3>Pendiente</h3><ul><li>Revisar de cerca las capas sobre la grupa</li></ul></div></div></section>
+
+<section id="reglas"><div class="plate"><span class="rivet"></span><h2>Montar con las reglas de los MMO clásicos</h2><span class="num">servidor</span></div>
+<p>En los MMO clásicos, cualquier hechizo que no lleve el atributo «se puede lanzar montado» te baja. Abrir un cofre y recolectar son hechizos, igual que comer, beber y las pociones: ahora te desmontan. Saquear un cadáver o hablar con un NPC no. Sigues sin poder montar en combate, y sales de combate a los 5 s sin pegar ni recibir golpes.</p>
+<div class="estado"><div class="c-ok"><h3>Hecho</h3><ul><li>Cofres, recolección, comida, bebida y pociones desmontan</li><li>Sin frotarse las manos a lomos</li></ul></div><div class="c-ver"><h3>Verificado en el juego</h3><ul><li>Unos zorros salvajes atacaron: no deja montar hasta salir de combate, y un golpe te baja</li></ul></div></div></section>
+
+<section id="avisos"><div class="plate"><span class="rivet"></span><h2>Aviso de hechizo nuevo y pérdida de control</h2><span class="num">interfaz</span></div>
+<p>El aviso de hechizo nuevo no se podía cerrar: la X quedaba con 0 píxeles de alto por un error de sobrecarga en el código que arma la interfaz. Ahora es un botón grande, y el icono vuelve a salir y volar hasta su hueco de la barra, como antes. También hay una alerta en el centro de la pantalla para aturdimiento, silencio, miedo y demás, con los segundos que quedan.</p>
+<div class="gal"><figure><img src="img/aviso.jpg" alt="Aviso de nuevo hechizo con botón X cuadrado arriba a la derecha." loading="lazy"><figcaption>La X ya es un botón de verdad.</figcaption></figure>
+<figure><img src="img/vuelo.jpg" alt="El icono del hechizo volando desde el aviso hacia la barra." loading="lazy"><figcaption>El icono vuela hacia la barra.</figcaption></figure></div>
+<div class="estado"><div class="c-ok"><h3>Hecho</h3><ul><li>Cola de avisos sin bloquear y cierre automático</li><li>Alerta de pérdida de control (PC y móvil)</li></ul></div><div class="c-ver"><h3>Verificado en el juego</h3><ul><li>Capturas del aviso y del vuelo</li></ul></div></div></section>
+
+<section id="misiones"><div class="plate"><span class="rivet"></span><h2>Misiones, grupo y primer golpe</h2><span class="num">combate</span></div>
+<p>Al terminar una misión sale un aviso grande unos segundos, y la lista de misiones del costado se compacta con un clic y brilla cuando una está lista. En grupo, como en los MMO clásicos, el monstruo queda «marcado» por quien le pega primero: la muerte cuenta para él y su grupo cercano aunque otro dé el último golpe. Y se arregló un fallo: el primer golpe a un monstruo enseñaba el número pero no le quitaba vida, porque al entrar en combate se curaba entero.</p>
+<div class="estado"><div class="c-ok"><h3>Hecho</h3><ul><li>Aviso de misión completada y seguimiento compactable</li><li>Crédito de muertes al grupo de quien marca</li><li>El primer golpe cuenta</li></ul></div><div class="c-pend"><h3>Pendiente</h3><ul><li>Probar en grupo con dos jugadores reales</li></ul></div></div></section>
+
+<section id="progresion"><div class="plate"><span class="rivet"></span><h2>Vida y maná por nivel</h2><span class="num">progresión</span></div>
+<p>Antes un personaje de nivel 1 tenía la misma vida que uno de nivel 20 con el mismo equipo. Ahora crece en línea recta: 20 % en nivel 1 y 100 % en nivel 20. Al subir de nivel conservas la proporción (no te cura gratis).</p>
+<div class="tbl"><table><thead><tr><th>Equipo inicial</th><th>Nv 1</th><th>Nv 5</th><th>Nv 10</th><th>Nv 15</th><th>Nv 20</th></tr></thead><tbody>
+<tr><td>Guerrero · vida</td><td class="n">160</td><td class="n">295</td><td class="n">464</td><td class="n">633</td><td class="n">802</td></tr>
+<tr><td>Mago · vida / maná</td><td class="n">228 / 244</td><td class="n">420 / 449</td><td class="n">659 / 706</td><td class="n">899 / 963</td><td class="n">1139 / 1220</td></tr>
+<tr><td>Cazador · vida</td><td class="n">156</td><td class="n">287</td><td class="n">452</td><td class="n">616</td><td class="n">780</td></tr></tbody></table></div>
+<p class="note">En el juego: Guerrero de nivel 1 con 162 de vida, y tras subir a nivel 5, 298.</p></section>
+
+<section id="varios"><div class="plate"><span class="rivet"></span><h2>Mazmorras, retratos y privacidad</h2><span class="num">varios</span></div>
+<div class="estado"><div class="c-ok"><h3>Hecho</h3><ul><li>Portal de salida junto a la entrada de cada mazmorra, por si entras por error</li><li>El retrato de los animales ya no sale con la cabeza cortada</li><li>Las defensas (física, mágica y temple) de los demás ya no se ven: solo las tuyas</li><li>«Desconectar» con autoconexión vuelve a tu lista de personajes</li><li>«MAX» en morado junto a la stat perfecta, separado del rango gris</li></ul></div><div class="c-pend"><h3>Pendiente</h3><ul><li>Capturas de estos cambios en la próxima pasada</li></ul></div></div></section>
+
+<section id="angel"><div class="plate"><span class="rivet"></span><h2>Revivir con el ángel</h2><span class="num">muerte</span></div>
+<p>Al morir ya no hace falta volver corriendo al cadáver: al liberar el espíritu apareces junto al ángel y puedes revivir allí mismo, gratis, con media vida. Si prefieres, sigues pudiendo correr hasta tu cadáver. Por ahora sin castigo extra al revivir con el ángel.</p>
+<div class="gal"><figure><img src="img/angel.jpg" alt="Alma junto al ángel con el botón Revivir con el ángel y la distancia al cadáver." loading="lazy"><figcaption>Muerto a 49 m: «Revivir con el ángel» o correr al cadáver.</figcaption></figure></div>
+<div class="estado"><div class="c-ok"><h3>Hecho</h3><ul><li>Botón nuevo en el aviso de muerte, validado por el servidor</li><li>4 tests nuevos</li></ul></div><div class="c-ver"><h3>Verificado en el juego</h3><ul><li>Muerte lejos del ángel → revive junto a él con 371/730 de vida</li><li>Muerte junto al cadáver → revive en el cadáver como antes</li></ul></div></div></section>
+
+<section id="reparar"><div class="plate"><span class="rivet"></span><h2>Más sitios para reparar</h2><span class="num">economía</span></div>
+<p>Casi no había dónde reparar el equipo. Ahora reparan cinco NPC: Marta y Bertram (como antes), Brann el herrero, Gorrin, un armero ambulante junto al establo del bosque, e Ilsa, la armera de la plaza junto a los portales de mazmorra. Morir sigue costando un 10 % de durabilidad.</p>
+<div class="gal"><figure><img src="img/gorrin.jpg" alt="Gorrin, armero pelirrojo con delantal de cuero, junto a unas cajas al lado del establo." loading="lazy"><figcaption>Gorrin, junto al establo. (Captura del editor: pose sin animar.)</figcaption></figure>
+<figure><img src="img/ilsa.jpg" alt="Ilsa, armera con delantal naranja, en la plaza de la ciudad élfica." loading="lazy"><figcaption>Ilsa, en la plaza.</figcaption></figure></div>
+<div class="estado"><div class="c-ok"><h3>Hecho</h3><ul><li>Dos armeros nuevos y reparar en Brann</li><li>Incluido en el build 5 (APK y servidor)</li></ul></div><div class="c-pend"><h3>Pendiente</h3><ul><li>Reparar con ellos en el juego</li></ul></div></div></section>
+
+<section id="objetos"><div class="plate"><span class="rivet"></span><h2>Nivel de objeto, tiradas y GearScore</h2><span class="num">objetos</span></div>
+<p>Cada pieza tiene ahora su nivel de objeto y cada stat una tirada de 0 a 31, como en PokeMMO. La ficha lo enseña todo: nivel de objeto en amarillo, el ligado, el rango posible en gris y la tirada de cada línea. Tu GearScore sale en tu marco y en el de tus aliados, con los colores de WoW.</p>
+<div class="gal"><figure><img src="img/ficha.jpg" alt="Ficha de una coraza: Nivel de objeto 10 en amarillo y cada stat con su rango gris e IV." loading="lazy"><figcaption>Ficha de objeto: nivel de objeto, rango y tirada (IV) de cada línea.</figcaption></figure>
+<figure><img src="img/gs.jpg" alt="Marco del jugador con GS 293 junto a la línea de la clase." loading="lazy"><figcaption>«GS 293» en tu marco (equipo verde del inicio).</figcaption></figure></div>
+<div class="estado"><div class="c-ok"><h3>Hecho</h3><ul><li>Nivel de objeto, tiradas 0-31 y forja que las hereda</li><li>Las piezas que ya tenías se convierten solas</li><li>Arena: compra con stats fijas al 60 % y cofres de temporada (120 / 300 puntos)</li><li>Monstruos que antes no soltaban nada: 25 % de verde en el mundo, 35 % en mazmorras (a veces azul)</li><li>GearScore con 7 pesos de ranura y tramos de color de WoW</li></ul></div>
+<div class="c-ver"><h3>Verificado</h3><ul><li>1074 / 1074 tests</li><li>Ficha y GS en el juego</li></ul></div>
+<div class="c-pend"><h3>Pendiente</h3><ul><li>Probar la compra de cofres con Ysolde y el botín de monstruos en el juego</li><li>Icono propio del cofre de arena</li></ul></div></div>
+<p>Las reglas aprobadas:</p>
+<div class="tbl"><table><thead><tr><th>Calidad</th><th>Nivel de objeto</th><th>Techo de stats</th></tr></thead><tbody>
+<tr><td>Verde</td><td class="n">1–10</td><td class="n">5–50 %</td></tr>
+<tr><td>Azul</td><td class="n">11–15</td><td class="n">55–75 %</td></tr>
+<tr><td>Morado</td><td class="n">16–20</td><td class="n">80–100 %</td></tr>
+<tr><td>Legendario (solo forjado)</td><td class="n">21</td><td class="n">120 %</td></tr></tbody></table></div>
+<ul>
+<li><b>Tiradas como PokeMMO:</b> cada stat tiene un valor de 0 a 31 que la lleva del 40 % al 100 % del techo de su pieza. Habrá morados flojos y verdes muy buenos, y la forja sirve para perfeccionarlos.</li>
+<li><b>Arena:</b> lo que compras con puntos tiene stats fijas (60 %), no se forja y queda ligado. Los cofres de temporada de arena dan piezas con tirada, forjables y que se ligan al equiparlas.</li>
+<li><b>Ligado:</b> las recompensas de misión se ligan al recogerlas; el botín de los monstruos se liga al equiparlo, para juntar piezas y forjar. Los monstruos que no soltaban nada ahora sueltan verdes, y en mazmorras hasta azules.</li>
+<li><b>GearScore:</b> el de tus aliados y el tuyo, con los colores de WoW.</li>
+</ul></section>
+
+<section id="build"><div class="plate"><span class="rivet"></span><h2>Build 5: APK y servidor</h2><span class="num">entrega</span></div>
+<p>Todo lo de esta tarde empaquetado en la versión 0.1.0 (build 5): la APK para el teléfono y el servidor dedicado sin gráficos, ya encendido con las reglas regeneradas y los personajes guardados intactos. En la ficha de objeto, la tirada de cada stat se llama ahora <b>PF (Pureza de forja)</b>, por ejemplo «PF 23/31».</p>
+<div class="estado"><div class="c-ok"><h3>Hecho</h3><ul><li>APK del build 5 (618 MB)</li><li>Servidor del build 5 compilado, encendido y escuchando</li><li>Copia del servidor anterior por si hay que volver</li></ul></div>
+<div class="c-ver"><h3>Verificado</h3><ul><li>El registro del servidor arranca sin errores: build 5, reglas nuevas, 10 personajes cargados</li></ul></div>
+<div class="c-pend"><h3>Pendiente</h3><ul><li>Instalar la APK en el teléfono y entrar con una cuenta</li></ul></div></div></section>
+
+
+
+
+</div>
+<a class="top" href="#">↑ arriba</a>
+
+
+<div class="fh-foot"><div class="fh-in">
+  <b>FORJAZ HERO</b>
+  <p>Juego en desarrollo. Las capturas y textos son del propio proyecto.<br><a href="/avances/">← Todos los avances</a> · <a href="/">Inicio</a></p>
+</div></div>
+<script src="/assets/js/site.js" defer></script>
+</body></html>
