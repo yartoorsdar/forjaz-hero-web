@@ -1,0 +1,46 @@
+[
+  {
+    "slug": "noche-26",
+    "short": "Noche del 26",
+    "title": "Noche del 26 de noviembre",
+    "date": "26 nov 2026 · noche",
+    "order": "2026-11-26T22",
+    "status": "cerrado",
+    "summary": "Noche terminada, todo validado: mazmorra con jefe, misiones, mascotas, talentos con arte propio, forja y una ciudad élfica más viva.",
+    "cover": "img/esc_plaza.jpg",
+    "chips": []
+  },
+  {
+    "slug": "tarde-27",
+    "short": "Tarde del 27",
+    "title": "Tarde del 27 de noviembre",
+    "date": "27 nov 2026 · tarde",
+    "order": "2026-11-27T15",
+    "status": "cerrado",
+    "summary": "Monturas, establo y mascotas: el lobo se deja montar, galopa y salta; primeras pruebas de las nuevas fichas.",
+    "cover": "img/angel.jpg",
+    "chips": []
+  },
+  {
+    "slug": "noche-27",
+    "short": "Noche del 27",
+    "title": "Noche del 27 de noviembre",
+    "date": "27 nov 2026 · noche",
+    "order": "2026-11-27T20",
+    "status": "cerrado",
+    "summary": "Escudos de mago, trampas, jefes de mazmorra con telegrafías, consumibles y pulido de interfaz.",
+    "cover": "img/magos_escudos_cam_egida.jpg",
+    "chips": []
+  },
+  {
+    "slug": "noche2-27",
+    "short": "Noche 2 del 27",
+    "title": "Noche 2 del 27: profesiones, nado y mundo más grande",
+    "date": "27 nov 2026 · noche 2",
+    "order": "2026-11-27T23",
+    "status": "curso",
+    "summary": "En curso: profesiones, nado, mascotas, fauna nueva y un mundo más grande. Se actualiza al terminar cada fase.",
+    "cover": "/assets/img/gal/montura-galope.webp",
+    "chips": []
+  }
+]
