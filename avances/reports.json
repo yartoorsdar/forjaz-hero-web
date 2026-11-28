@@ -35,12 +35,12 @@
   {
     "slug": "noche2-27",
     "short": "Noche 2 del 27",
-    "title": "Noche 2 del 27: profesiones, nado y mundo más grande",
-    "date": "27 nov 2026 · noche 2",
-    "order": "2026-11-27T23",
-    "status": "curso",
-    "summary": "En curso: profesiones, nado, mascotas, fauna nueva y un mundo más grande. Se actualiza al terminar cada fase.",
-    "cover": "/assets/img/gal/montura-galope.webp",
+    "title": "Noche 2 del 27 de noviembre",
+    "date": "27 nov 2026 · noche",
+    "order": "2026-11-27T22",
+    "status": "cerrado",
+    "summary": "Quince temas en cuatro horas: profesiones, nado, mapa, mascotas con establo y águila, bolsas, fauna nueva, un mundo más grande y el castillo de Ellandor con su calabozo.",
+    "cover": "img/aguila_domada.jpg",
     "chips": []
   }
 ]
