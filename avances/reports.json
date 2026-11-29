@@ -68,11 +68,11 @@
   {
     "slug": "madrugada-29",
     "short": "Madrugada del 29",
-    "title": "Beta testers que no duermen: jugadores simulados a la caza de errores",
+    "title": "Beta testers que no duermen: jugadores simulados y un servidor blindado",
     "date": "29 nov 2026 · madrugada",
     "order": "2026-11-29T00",
     "status": "cerrado",
-    "summary": "Cinco jugadores simulados entran al servidor, juegan cada uno a su manera y dejan un parte de lo raro que ven. En su primera noche encontraron cuatro agujeros de seguridad, y los cuatro quedaron cerrados.",
+    "summary": "Cinco jugadores simulados entran al servidor, juegan cada uno a su manera y dejan un parte de lo raro que ven. Lo que encontraron llevó a revisar todo lo que un jugador puede pedirle al servidor y a blindarlo contra trampas y duplicados.",
     "cover": "/assets/img/gal/duelo-pc.webp",
     "chips": []
   }
