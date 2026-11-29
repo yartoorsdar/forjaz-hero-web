@@ -39,7 +39,7 @@ NAV = """<div class="fh-nav"><div class="fh-in">
   <a class="fh-brand" href="/"><img src="/assets/img/icon-192.png" alt="" width="38" height="38"><span>Forjaz</span></a>
   <button class="fh-burger" aria-expanded="false" aria-controls="menu">MENÚ</button>
   <nav class="fh-links" id="menu" aria-label="Principal">
-    <a href="/#juego">El juego</a><a href="/clases/">Clases</a><a href="/#mundo">Mundo</a><a href="/#arena">Arena</a><a href="/#oficios">Oficios y comercio</a><a href="/#galeria">Galería</a><a href="/avances/"{cur}>Avances</a>
+    <a href="/#juego">El juego</a><a href="/clases/">Clases</a><a href="/#mundo">Mundo</a><a href="/#arena">Arena</a><a href="/#oficios">Oficios y comercio</a><a href="/#descargar">Descargar</a><a href="/#galeria">Galería</a><a href="/avances/"{cur}>Avances</a>
   </nav>
 </div></div>"""
 
@@ -50,7 +50,7 @@ FOOT = """<div class="fh-foot"><div class="fh-in">
 
 HEAD_EXTRA = """<link rel="icon" href="/assets/img/icon-192.png" type="image/png">
 <link rel="stylesheet" href="/assets/css/fonts.css">
-<link rel="stylesheet" href="/assets/css/site.css?v=2">"""
+<link rel="stylesheet" href="/assets/css/site.css?v=5">"""
 
 # Ajuste para que la barra del sitio ocupe todo el ancho aunque el informe use padding lateral en <body>.
 NAV_FIX = """<style>
