@@ -59,6 +59,16 @@
       "permanent": false
     },
     {
+      "source": "/descargar/windows",
+      "destination": "https://github.com/yartoorsdar/forjaz-hero-web/releases/download/pc-build10/Forjaz_build10_Windows.zip",
+      "permanent": false
+    },
+    {
+      "source": "/descargar/windows/",
+      "destination": "https://github.com/yartoorsdar/forjaz-hero-web/releases/download/pc-build10/Forjaz_build10_Windows.zip",
+      "permanent": false
+    },
+    {
       "source": "/descargar/android/",
       "destination": "https://github.com/yartoorsdar/forjaz-hero-web/releases/download/apk-build10/Forjaz_build10.apk",
       "permanent": false
