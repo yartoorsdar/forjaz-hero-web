@@ -84,3 +84,6 @@ Antes de cada push: `python tools/audit.py`. Revisa texto, nombres de archivo, c
 las imágenes y etiquetas ID3 del audio. No deben aparecer correos, nombres reales, cuentas, IPs o hosts locales,
 rutas de disco, puertos, claves, enlaces privados ni costes. El repositorio del juego es privado y **nunca** se
 sube: este repositorio solo contiene la web.
+
+## Guías de clase
+Las páginas de `/clases/` se generan con `python tools/guias.py` (el contenido vive en ese archivo). No se editan a mano.

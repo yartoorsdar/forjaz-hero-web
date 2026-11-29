@@ -64,7 +64,7 @@ p{margin:.6rem 0}
 
 /* ---------- héroe ---------- */
 .fh-hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;overflow:hidden;border-bottom:3px solid #000}
-.fh-hero-bg{position:absolute;inset:0;background:#000 url(/assets/img/hero.webp) center 38%/cover no-repeat;transform:scale(1.04);animation:drift 40s ease-in-out infinite alternate}
+.fh-hero-bg{position:absolute;inset:0;background:#000 url(/assets/img/hero.webp?v=2) 30% 45%/cover no-repeat;transform:scale(1.04);animation:drift 40s ease-in-out infinite alternate}
 @keyframes drift{from{transform:scale(1.04) translateX(-.8%)}to{transform:scale(1.1) translateX(.8%)}}
 .fh-hero::before{content:"";position:absolute;inset:0;z-index:1;
   background:radial-gradient(120% 90% at 50% 40%,transparent 35%,rgba(0,0,0,.75) 100%),linear-gradient(180deg,rgba(0,0,0,.35) 0%,transparent 25%,rgba(10,8,7,.55) 62%,var(--stone-0) 100%)}
@@ -226,3 +226,62 @@ ul.rune li::before{content:"";position:absolute;left:.15rem;top:.55em;width:8px;
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fh-hero-bg,.embers i{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+
+/* ---------- inicio: qué se hace, para quién, razas ---------- */
+.fh-pillars{display:grid;gap:16px;grid-template-columns:repeat(5,1fr);margin-top:26px}
+@media(max-width:1040px){.fh-pillars{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:680px){.fh-pillars{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.fh-pillars{grid-template-columns:1fr}}
+.fh-pillar{display:flex;flex-direction:column;text-decoration:none;color:var(--fg);background:linear-gradient(180deg,#2a241c,#16120e);border:2px solid #000;outline:1px solid var(--gold-lo);box-shadow:0 8px 20px rgba(0,0,0,.6);overflow:hidden;transition:transform .2s,outline-color .2s}
+a.fh-pillar:hover{transform:translateY(-3px);outline-color:var(--gold-hi);color:var(--fg)}
+.fh-pillar img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-bottom:2px solid var(--gold-lo)}
+.fh-pillar div{padding:12px 14px 14px}
+.fh-pillar b{display:block;font-family:var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--gold-hi);font-size:1rem}
+.fh-pillar span{display:block;font-size:.9rem;color:var(--muted);margin-top:.25rem}
+.fh-who h3{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.fh-races{display:grid;gap:12px;grid-template-columns:repeat(2,1fr);margin-top:14px}
+@media(max-width:560px){.fh-races{grid-template-columns:1fr}}
+.fh-faction{background:rgba(0,0,0,.35);border:1px solid var(--iron);border-top:3px solid var(--ice);padding:.7rem .9rem;border-radius:2px}
+.fh-faction.b{border-top-color:var(--ember)}
+.fh-faction b{font-family:var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-hi);display:block}
+.fh-faction span{font-size:.92rem;color:var(--muted)}
+.fh-more{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+
+/* ---------- guías de clase ---------- */
+.fh-ghero{position:relative;overflow:hidden;border-bottom:3px solid #000;background:#000 center 30%/cover no-repeat}
+.fh-ghero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(10,8,7,.72) 55%,var(--stone-0))}
+.fh-ghero-in{position:relative;text-align:center;padding:64px 18px 40px;max-width:900px;margin:0 auto}
+.fh-ghero h1{font-weight:900;font-size:clamp(2.2rem,8vw,4.2rem);letter-spacing:.12em;text-transform:uppercase;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #2a1704) drop-shadow(0 0 18px rgba(224,102,44,.5))}
+.fh-ghero p{color:var(--parch-hi);font-size:1.12rem;text-shadow:0 2px 6px #000;max-width:60ch;margin:.7rem auto 0}
+.fh-ghero .stats{justify-content:center;margin-top:1rem}
+.fh-gnav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:22px 0 0}
+.fh-spells{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:12px}
+.fh-spell{background:rgba(0,0,0,.35);border:1px solid var(--iron);border-left:3px solid var(--gold);padding:.6rem .8rem;border-radius:2px}
+.fh-spell b{font-family:var(--display);color:var(--gold-hi);display:block;font-size:.98rem;letter-spacing:.04em}
+.fh-spell small{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ember-hi)}
+.fh-spell span{display:block;font-size:.9rem;color:var(--muted)}
+.fh-way{margin-top:26px;padding:0;overflow:hidden}
+.fh-way-top{position:relative;min-height:190px;display:flex;align-items:flex-end;gap:16px;padding:18px 22px;background:#0a0807 center 30%/cover no-repeat}
+.fh-way-top::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.86) 78%)}
+.fh-way-top>*{position:relative}
+.fh-way-top img{width:92px;height:92px;border-radius:50%;border:2px solid var(--gold);background:#000;box-shadow:0 0 20px rgba(0,0,0,.8),0 0 18px rgba(224,102,44,.4);flex:none}
+.fh-way-top h3{font-size:1.6rem;margin:0;color:var(--gold-hi);text-shadow:0 2px 4px #000}
+.fh-way-top small{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ember-hi)}
+.fh-way-body{padding:18px 22px 22px}
+.fh-way-body h4{margin-top:1rem}
+.fh-cols{display:grid;gap:22px;grid-template-columns:1fr 1fr}
+@media(max-width:760px){.fh-cols{grid-template-columns:1fr}.fh-way-top{padding:14px}.fh-way-body{padding:14px}.fh-way-top img{width:72px;height:72px}}
+.fh-note{font-size:.9rem;color:var(--muted);text-align:center;max-width:70ch;margin:26px auto 0}
+.fh-classcards{display:grid;gap:22px;grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.fh-classcards{grid-template-columns:1fr}}
+.fh-classcard{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.fh-classcard .portrait{border:0;outline:0;border-bottom:2px solid var(--gold-lo)}
+.fh-classcard .portrait img{aspect-ratio:4/3;object-position:center 12%}
+.fh-classcard .tx{padding:16px 18px 18px;display:flex;flex-direction:column;gap:.4rem;flex:1}
+.fh-classcard h3{font-size:1.5rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:0}
+.fh-classcard .ways{display:flex;gap:10px;margin:.5rem 0}
+.fh-classcard .ways figure{flex:1;text-align:center;font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.fh-classcard .ways img{width:58px;height:58px;border-radius:50%;border:2px solid var(--gold-lo);background:#000;display:block;margin:0 auto 4px}
+.fh-classcard .btn{margin-top:auto;align-self:flex-start}
+.fh-way-top>div{min-width:0}
+.fh-way-top h3{font-size:clamp(1.15rem,5.6vw,1.6rem);overflow-wrap:anywhere}
