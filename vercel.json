@@ -55,12 +55,12 @@
   "redirects": [
     {
       "source": "/descargar/android",
-      "destination": "https://github.com/yartoorsdar/forjaz-hero-web/releases/download/apk-build8/Forjaz_build8.apk",
+      "destination": "https://github.com/yartoorsdar/forjaz-hero-web/releases/download/apk-build9/Forjaz_build9.apk",
       "permanent": false
     },
     {
       "source": "/descargar/android/",
-      "destination": "https://github.com/yartoorsdar/forjaz-hero-web/releases/download/apk-build8/Forjaz_build8.apk",
+      "destination": "https://github.com/yartoorsdar/forjaz-hero-web/releases/download/apk-build9/Forjaz_build9.apk",
       "permanent": false
     }
   ]
