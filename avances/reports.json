@@ -86,5 +86,16 @@
     "summary": "Forjaz ya tiene servidor en internet. Puerta nueva hacia el castillo, casas abiertas con vecinos, calabozo más amplio, menú con iconos, gestos a un toque y mapa con las zonas de cada misión.",
     "cover": "img/calabozo.jpg",
     "chips": []
+  },
+  {
+    "slug": "noche-29",
+    "short": "Noche del 29",
+    "title": "Once peticiones dictadas tras jugar: guardia de combate, telescopio, chat con amigos y Joyería",
+    "date": "29 nov 2026 · noche",
+    "order": "2026-11-29T20",
+    "status": "cerrado",
+    "summary": "Versión 10: guardia de combate arreglada, enemigos que no se ven tras las paredes, telescopio, misiones nuevas, chat con amigos, fondos por raza, mina nueva y Joyería como oficio.",
+    "cover": "img/inicio_humano.jpg",
+    "chips": []
   }
 ]
