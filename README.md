@@ -1,6 +1,6 @@
-# Forjaz Hero · web pública
+# Forjaz · web pública
 
-Web estática (HTML + CSS + JS, sin dependencias ni paso de compilación) del juego **Forjaz Hero**:
+Web estática (HTML + CSS + JS, sin dependencias ni paso de compilación) del juego **Forjaz**:
 inicio con la información y capturas reales, y la sección **Avances** con un informe por sesión de trabajo.
 
 - Se despliega en Vercel directamente desde esta carpeta (raíz del repositorio).

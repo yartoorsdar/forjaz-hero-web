@@ -36,7 +36,7 @@ REPORTS = AV / "reports.json"
 REDACT = ROOT / "tools" / "redactions.json"
 
 NAV = """<div class="fh-nav"><div class="fh-in">
-  <a class="fh-brand" href="/"><img src="/assets/img/icon-192.png" alt="" width="38" height="38"><span>Forjaz Hero</span></a>
+  <a class="fh-brand" href="/"><img src="/assets/img/icon-192.png" alt="" width="38" height="38"><span>Forjaz</span></a>
   <button class="fh-burger" aria-expanded="false" aria-controls="menu">MENÚ</button>
   <nav class="fh-links" id="menu" aria-label="Principal">
     <a href="/#juego">El juego</a><a href="/clases/">Clases</a><a href="/#mundo">Mundo</a><a href="/#arena">Arena</a><a href="/#oficios">Oficios y comercio</a><a href="/#galeria">Galería</a><a href="/avances/"{cur}>Avances</a>
@@ -44,7 +44,7 @@ NAV = """<div class="fh-nav"><div class="fh-in">
 </div></div>"""
 
 FOOT = """<div class="fh-foot"><div class="fh-in">
-  <b>FORJAZ HERO</b>
+  <b>FORJAZ</b>
   <p>Juego en desarrollo. Las capturas y textos son del propio proyecto.<br><a href="/avances/">← Todos los avances</a> · <a href="/">Inicio</a></p>
 </div></div>"""
 
@@ -180,8 +180,8 @@ def rebuild_index(reports):
     page = f"""<!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Avances · Forjaz Hero</title>
-<meta name="description" content="Informes de avance de Forjaz Hero: lo hecho, lo verificado y lo pendiente tras cada sesión de trabajo, con capturas reales.">
+<title>Avances · Forjaz</title>
+<meta name="description" content="Informes de avance de Forjaz: lo hecho, lo verificado y lo pendiente tras cada sesión de trabajo, con capturas reales.">
 <meta name="theme-color" content="#110e0b">
 {HEAD_EXTRA}
 </head><body>
@@ -194,7 +194,7 @@ def rebuild_index(reports):
 <main class="wrap" style="padding-top:34px"><div class="news">
 {cards}
 </div></main>
-<footer class="fh-foot"><div class="wrap"><b>FORJAZ HERO</b><p>Juego en desarrollo.</p></div></footer>
+<footer class="fh-foot"><div class="wrap"><b>FORJAZ</b><p>Juego en desarrollo.</p></div></footer>
 <script src="/assets/js/site.js" defer></script>
 </body></html>
 """
@@ -254,8 +254,8 @@ def main():
     page = f"""<!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Avances · Forjaz Hero</title>
-<meta name="description" content="Informes de avance de Forjaz Hero: lo hecho, lo verificado y lo pendiente tras cada sesión de trabajo, con capturas reales.">
+<title>Avances · Forjaz</title>
+<meta name="description" content="Informes de avance de Forjaz: lo hecho, lo verificado y lo pendiente tras cada sesión de trabajo, con capturas reales.">
 <meta name="theme-color" content="#110e0b">
 {HEAD_EXTRA}
 </head><body>
@@ -268,7 +268,7 @@ def main():
 <main class="wrap" style="padding-top:34px"><div class="news">
 {cards}
 </div></main>
-<footer class="fh-foot"><div class="wrap"><b>FORJAZ HERO</b><p>Juego en desarrollo.</p></div></footer>
+<footer class="fh-foot"><div class="wrap"><b>FORJAZ</b><p>Juego en desarrollo.</p></div></footer>
 <script src="/assets/js/site.js" defer></script>
 </body></html>
 """
@@ -328,7 +328,7 @@ def main():
     page = f"""<!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{html.escape(a.title)} · Forjaz Hero</title>
+<title>{html.escape(a.title)} · Forjaz</title>
 <meta name="description" content="{html.escape(a.summary)}">
 <meta name="theme-color" content="#110e0b">
 {HEAD_EXTRA}

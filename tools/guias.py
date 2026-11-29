@@ -10,7 +10,7 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 NAV = """<div class="fh-nav"><div class="wrap">
-  <a class="fh-brand" href="/"><img src="/assets/img/icon-192.png" alt="" width="38" height="38"><span>Forjaz Hero</span></a>
+  <a class="fh-brand" href="/"><img src="/assets/img/icon-192.png" alt="" width="38" height="38"><span>Forjaz</span></a>
   <button class="fh-burger" aria-expanded="false" aria-controls="menu">MENÚ</button>
   <nav class="fh-links" id="menu" aria-label="Principal">
     <a href="/#juego">El juego</a><a href="/clases/" aria-current="page">Clases</a><a href="/#mundo">Mundo</a><a href="/#arena">Arena</a><a href="/#oficios">Oficios y comercio</a><a href="/#galeria">Galería</a><a href="/avances/">Avances</a>
@@ -18,7 +18,7 @@ NAV = """<div class="fh-nav"><div class="wrap">
 </div></div>"""
 
 FOOT = """<footer class="fh-foot"><div class="wrap">
-  <b>FORJAZ HERO</b>
+  <b>FORJAZ</b>
   <p>Juego en desarrollo. Las capturas, textos y música son del propio proyecto.<br>Habilidades, nombres y cifras pueden cambiar con el equilibrio del juego.</p>
 </div></footer>
 
@@ -348,8 +348,8 @@ def lista(items):
 
 def pagina_clase(c):
     otros = [o for o in CLASES if o["slug"] != c["slug"]]
-    desc = f"Guía del {c['nombre']} de Forjaz Hero: cómo se juega, sus tres caminos de talentos, hechizos clave y consejos para empezar y para la arena."
-    p = [head(f"Guía del {c['nombre']} · Forjaz Hero", desc, f"/clases/{c['slug']}/", c["foto"].split("?")[0])]
+    desc = f"Guía del {c['nombre']} de Forjaz: cómo se juega, sus tres caminos de talentos, hechizos clave y consejos para empezar y para la arena."
+    p = [head(f"Guía del {c['nombre']} · Forjaz", desc, f"/clases/{c['slug']}/", c["foto"].split("?")[0])]
     stats = "".join(f'<span class="stat">{k}: <b>{v}</b></span>' for k, v in c["stats"])
     p.append(f"""<header class="fh-ghero" style="background-image:url({c['fondo']})">
   <div class="fh-ghero-in">
@@ -366,7 +366,7 @@ def pagina_clase(c):
 <section class="sec" id="papel"><div class="wrap">
   <div class="sec-head reveal"><div class="eyebrow">Su papel</div><h2>Cómo se juega</h2><div class="orn"><b></b></div></div>
   <div class="class-top">
-    <div class="portrait reveal"><img src="{c['foto']}" alt="{c['nombre']} de Forjaz Hero" width="1024" height="1024"></div>
+    <div class="portrait reveal"><img src="{c['foto']}" alt="{c['nombre']} de Forjaz" width="1024" height="1024"></div>
     <div class="frame parch reveal">
       {''.join(f'<p>{t}</p>' for t in c['papel'])}
     </div>
@@ -434,8 +434,8 @@ def pagina_clase(c):
 
 
 def pagina_indice():
-    desc = "Guías de las clases de Forjaz Hero: Guerrero, Mago y Cazador. Qué papel cumple cada una, sus caminos de talentos y consejos para empezar."
-    p = [head("Clases y guías · Forjaz Hero", desc, "/clases/", "/assets/img/gal/razas.webp")]
+    desc = "Guías de las clases de Forjaz: Guerrero, Mago y Cazador. Qué papel cumple cada una, sus caminos de talentos y consejos para empezar."
+    p = [head("Clases y guías · Forjaz", desc, "/clases/", "/assets/img/gal/razas.webp")]
     p.append("""<header class="pagehead"><div class="wrap">
   <div class="crumbs"><a href="/">Inicio</a> · Clases</div>
   <h1>Clases y guías</h1>
@@ -451,7 +451,7 @@ def pagina_indice():
             f'<figure><img src="/assets/img/rutas/te_{w["img"]}.webp" alt="" loading="lazy" width="58" height="58">{w["nombre"]}</figure>'
             for w in c["caminos"])
         p.append(f"""    <article class="frame stone fh-classcard reveal">
-      <div class="portrait"><img src="{c['foto']}" alt="{c['nombre']} de Forjaz Hero" width="1024" height="1024"></div>
+      <div class="portrait"><img src="{c['foto']}" alt="{c['nombre']} de Forjaz" width="1024" height="1024"></div>
       <div class="tx">
         <h3>{c['nombre']}</h3><span><span class="pill {c['pill']}">{c['tipo']}</span><span class="pill dev">Dificultad {c['stats'][3][1]}</span></span>
         <p>{c['lema']}</p>

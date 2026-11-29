@@ -1,4 +1,4 @@
-/* Forjaz Hero — comportamiento mínimo del sitio (sin dependencias, sin analítica). */
+/* Forjaz — comportamiento mínimo del sitio (sin dependencias, sin analítica). */
 (function(){
   'use strict';
   var $=function(s,r){return (r||document).querySelector(s)};
