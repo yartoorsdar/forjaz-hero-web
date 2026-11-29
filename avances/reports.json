@@ -64,5 +64,16 @@
     "summary": "El juego va a 30 FPS estables en el teléfono de pruebas, ventanas con un estilo nuevo, 45 sonidos que faltaban y una intro con la historia de cada raza.",
     "cover": "img/movil_plaza_base.jpg",
     "chips": []
+  },
+  {
+    "slug": "madrugada-29",
+    "short": "Madrugada del 29",
+    "title": "Beta testers que no duermen: jugadores simulados a la caza de errores",
+    "date": "29 nov 2026 · madrugada",
+    "order": "2026-11-29T00",
+    "status": "cerrado",
+    "summary": "Cinco jugadores simulados entran al servidor, juegan cada uno a su manera y dejan un parte de lo raro que ven. En su primera noche encontraron cuatro agujeros de seguridad, y los cuatro quedaron cerrados.",
+    "cover": "/assets/img/gal/duelo-pc.webp",
+    "chips": []
   }
 ]
