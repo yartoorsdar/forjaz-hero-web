@@ -64,7 +64,7 @@ p{margin:.6rem 0}
 
 /* ---------- héroe ---------- */
 .fh-hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;overflow:hidden;border-bottom:3px solid #000}
-.fh-hero-bg{position:absolute;inset:0;background:#000 url(/assets/img/hero.webp?v=2) 30% 45%/cover no-repeat;transform:scale(1.04);animation:drift 40s ease-in-out infinite alternate}
+.fh-hero-bg{position:absolute;inset:0;background:#000 url(/assets/img/hero.webp?v=3) center 42%/cover no-repeat;transform:scale(1.04);animation:drift 40s ease-in-out infinite alternate}
 @keyframes drift{from{transform:scale(1.04) translateX(-.8%)}to{transform:scale(1.1) translateX(.8%)}}
 .fh-hero::before{content:"";position:absolute;inset:0;z-index:1;
   background:radial-gradient(120% 90% at 50% 40%,transparent 35%,rgba(0,0,0,.75) 100%),linear-gradient(180deg,rgba(0,0,0,.35) 0%,transparent 25%,rgba(10,8,7,.55) 62%,var(--stone-0) 100%)}
