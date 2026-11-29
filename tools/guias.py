@@ -237,8 +237,8 @@ CLASES = [
     },
     {
         "slug": "cazador", "nombre": "Cazador", "pill": "cza", "tipo": "Arco y mascota",
-        "foto": "/assets/img/gal/clase-cazador.webp?v=2", "fondo": "/assets/img/gal/aguila-domada.webp",
-        "accion": ("/assets/img/gal/establo-mascotas.webp", "El establo donde el Cazador guarda sus mascotas", 1280, 711),
+        "foto": "/assets/img/gal/clase-cazador.webp?v=2", "fondo": "/assets/img/gal/aguila-domada.webp?v=2",
+        "accion": ("/assets/img/gal/establo-mascotas.webp?v=2", "El establo donde el Cazador guarda sus mascotas", 1280, 711),
         "lema": "Arco, trampas y una bestia fiel. Golpea desde lejos, nunca se queda quieto y nunca pelea solo.",
         "stats": [("Recurso", "Concentración"), ("Armadura", "mallas"), ("Alcance", "a distancia"), ("Dificultad", "media")],
         "papel": [
