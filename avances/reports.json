@@ -78,13 +78,13 @@
   },
   {
     "slug": "manana-29",
-    "short": "Mañana del 29",
+    "short": "29 de noviembre",
     "title": "Primer día en línea: el juego sale a la calle y vuelve con una lista de arreglos",
     "date": "29 nov 2026",
     "order": "2026-11-29T07",
     "status": "cerrado",
-    "summary": "Forjaz ya tiene servidor en internet. Puerta nueva hacia el castillo, enemigos que se curan al perder a su rival, menú con iconos, gestos a un toque, mapa con las zonas de cada misión y una mina más amplia.",
-    "cover": "img/calzada.jpg",
+    "summary": "Forjaz ya tiene servidor en internet. Puerta nueva hacia el castillo, casas abiertas con vecinos, calabozo más amplio, menú con iconos, gestos a un toque y mapa con las zonas de cada misión.",
+    "cover": "img/calabozo.jpg",
     "chips": []
   }
 ]
