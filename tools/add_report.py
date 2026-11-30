@@ -36,7 +36,7 @@ REPORTS = AV / "reports.json"
 REDACT = ROOT / "tools" / "redactions.json"
 
 NAV = """<div class="fh-nav"><div class="fh-in">
-  <a class="fh-brand" href="/"><img src="/assets/img/icon-192.png" alt="" width="38" height="38"><span>Forjaz</span></a>
+  <a class="fh-brand" href="/"><img src="/assets/img/icon-192.png?v=2" alt="" width="38" height="38"><span>Forjaz</span></a>
   <button class="fh-burger" aria-expanded="false" aria-controls="menu">MENÚ</button>
   <nav class="fh-links" id="menu" aria-label="Principal">
     <a href="/#juego">El juego</a><a href="/clases/">Clases</a><a href="/#mundo">Mundo</a><a href="/#arena">Arena</a><a href="/#oficios">Oficios y comercio</a><a href="/#descargar">Descargar</a><a href="/#galeria">Galería</a><a href="/avances/"{cur}>Avances</a>
@@ -48,7 +48,7 @@ FOOT = """<div class="fh-foot"><div class="fh-in">
   <p>Juego en desarrollo. Las capturas y textos son del propio proyecto.<br><a href="/avances/">← Todos los avances</a> · <a href="/">Inicio</a></p>
 </div></div>"""
 
-HEAD_EXTRA = """<link rel="icon" href="/assets/img/icon-192.png" type="image/png">
+HEAD_EXTRA = """<link rel="icon" href="/assets/img/icon-192.png?v=2" type="image/png">
 <link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/site.css?v=5">"""
 
