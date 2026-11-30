@@ -99,17 +99,6 @@
     "chips": []
   },
   {
-    "slug": "madrugada-30",
-    "short": "Madrugada del 30",
-    "title": "El Depurador: cazar errores jugando",
-    "date": "30 nov 2026 · madrugada",
-    "order": "2026-11-30T02",
-    "status": "cerrado",
-    "summary": "Una herramienta propia para capturar errores en mitad de la partida, guardarlos como tickets con historial y mandarlos a arreglar por rondas; también desde el teléfono.",
-    "cover": "img/bandeja.jpg",
-    "chips": []
-  },
-  {
     "slug": "ronda-r001",
     "short": "Madrugada del 30 (ronda)",
     "title": "Ronda nocturna: 45 reportes arreglados y una clase nueva, el Pícaro",
