@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>El Depurador: cazar errores jugando · Forjaz</title>
+<meta name="description" content="Una herramienta propia para capturar errores en mitad de la partida, guardarlos como tickets con historial y mandarlos a arreglar por rondas; también desde el teléfono.">
+<meta name="theme-color" content="#110e0b">
+<link rel="icon" href="/assets/img/icon-192.png?v=2" type="image/png">
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/site.css?v=5">
+<style>
+/* Diseño: libro de forja oscuro. Una columna de lectura, cabeceras de sección como placas de hierro con remache, estado por color de brasa. */
+:root{
+  color-scheme: dark;
+  --bg:#110f0d; --panel:#1b1814; --panel-2:#231f1a; --line:#3a3128; --fg:#e9e1d4; --muted:#a99c89;
+  --gold:#d6a64f; --ember:#e0662c; --ok:#6fbf73; --verif:#6aa7d8; --pend:#e3b341; --curso:#e0662c;
+  --display:"Cinzel", "Trajan Pro", Georgia, serif;
+  --body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", Consolas, monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 48px}
+.wrap{max-width:900px;margin:0 auto}
+a{color:var(--gold)}
+code,.mono{font-family:var(--mono);font-size:.82em;background:var(--panel-2);border:1px solid var(--line);border-radius:4px;padding:0 .3em;overflow-wrap:anywhere}
+header.hero{margin-top:calc(-1 * env(safe-area-inset-top, 0px));padding-top:calc(env(safe-area-inset-top, 0px) + 2.2rem);padding-bottom:1.6rem;
+  background:radial-gradient(120% 80% at 50% 0%, #3a1f10 0%, var(--bg) 70%);margin-left:calc(-1 * max(16px, env(safe-area-inset-left, 0px)));margin-right:calc(-1 * max(16px, env(safe-area-inset-right, 0px)))}
+header.hero .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ember)}
+h1{font-family:var(--display);font-size:clamp(1.8rem,6vw,2.8rem);line-height:1.15;margin:.3rem 0 .6rem;color:var(--gold);text-wrap:balance}
+h2{font-family:var(--display);font-size:1.35rem;line-height:1.25;margin:0;color:var(--gold);text-wrap:balance}
+h3{font-family:var(--display);font-size:1.05rem;color:var(--fg);margin:1.4rem 0 .4rem;letter-spacing:.02em}
+p{margin:.5rem 0}
+.lead{color:var(--muted);max-width:65ch}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:1.2rem}
+.summary div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.7rem .8rem}
+.summary b{display:block;font-family:var(--display);font-size:1.3rem;color:var(--fg)}
+.summary span{font-size:.85rem;color:var(--muted)}
+nav.toc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem;margin:1.4rem 0}
+nav.toc h2{font-size:1rem;margin-bottom:.5rem}
+nav.toc ol{margin:0;padding-left:1.4rem;columns:2 260px;column-gap:1.6rem}
+nav.toc li{break-inside:avoid;margin:.15rem 0}
+nav.toc a{text-decoration:none;color:var(--fg)}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--gold);text-decoration:underline}
+.tag{display:inline-block;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;padding:1px 6px;border-radius:3px;margin-left:.35rem;vertical-align:2px;border:1px solid currentColor}
+.t-ok{color:var(--ok)} .t-ver{color:var(--verif)} .t-pend{color:var(--pend)} .t-curso{color:var(--curso)}
+section{margin-top:2.6rem;scroll-margin-top:12px}
+.plate{display:flex;align-items:center;gap:.7rem;padding:.65rem .9rem;background:linear-gradient(180deg,#2a241d,#1d1915);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:4px}
+.plate .rivet{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f2d18c,#7a5a24);flex:none}
+.plate .num{font-family:var(--mono);color:var(--muted);font-size:.8rem;margin-left:auto}
+.estado{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:1rem 0}
+.estado>div{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:6px;padding:.6rem .85rem;min-width:0}
+.estado h4{margin:0 0 .3rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.estado ul{margin:0;padding-left:1.1rem;font-size:.95rem}
+.estado li{margin:.2rem 0}
+.c-ok{--c:var(--ok)} .c-ver{--c:var(--verif)} .c-pend{--c:var(--pend)} .c-curso{--c:var(--curso)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:.8rem 0}
+.gal.wide{grid-template-columns:1fr}
+.gal.two{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;min-width:0}
+figure button{all:unset;display:block;cursor:zoom-in;width:100%}
+figure button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+figure img{display:block;width:100%;height:auto;max-width:100%}
+figcaption{font-size:.84rem;color:var(--muted);padding:.45rem .6rem;line-height:1.4}
+.tbl{overflow-x:auto;margin:.8rem 0;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:520px}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--panel-2);font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hueco{border:1px dashed var(--ember);border-radius:6px;padding:.8rem 1rem;color:var(--muted);background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(224,102,44,.05) 10px 20px);margin:.8rem 0}
+.hueco b{color:var(--ember)}
+.note{border-left:3px solid var(--verif);background:var(--panel);padding:.6rem .9rem;border-radius:0 6px 6px 0;margin:.8rem 0;font-size:.95rem}
+ul.plain{padding-left:1.1rem}
+.top{position:fixed;right:calc(14px + env(safe-area-inset-right, 0px));bottom:calc(14px + env(safe-area-inset-bottom, 0px));background:var(--panel-2);color:var(--gold);border:1px solid var(--gold);border-radius:20px;padding:.4rem .8rem;font-family:var(--mono);font-size:.75rem;text-decoration:none;z-index:5}
+#lb{position:fixed;inset:0;background:rgba(6,5,4,.94);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:calc(12px + env(safe-area-inset-top, 0px)) calc(8px + env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) calc(8px + env(safe-area-inset-left, 0px))}
+#lb .scroller{overflow:auto;max-width:100%;max-height:calc(100% - 3.5rem);touch-action:pinch-zoom pan-x pan-y}
+#lb img{display:block;max-width:100%;height:auto}
+#lb.zoom img{max-width:none;width:200%}
+#lb p{color:var(--fg);font-size:.9rem;margin:.6rem 0 0;text-align:center;max-width:70ch}
+#lb .bar{display:flex;gap:8px;margin-top:.5rem}
+#lb button{background:var(--panel-2);color:var(--gold);border:1px solid var(--gold);border-radius:4px;padding:.35rem .8rem;font:inherit;font-size:.85rem;cursor:pointer}
+.star .plate{border-left-color:var(--ember);background:linear-gradient(180deg,#3a2112,#1d1915)}
+.star{border:1px solid #5a3420;border-radius:8px;padding:12px;background:#16120e}
+.kicker{margin:.6rem 0}
+nav.toc li.hot{column-span:all;margin-bottom:.4rem}
+nav.toc li.hot a{color:var(--ember);font-weight:700}
+.mono-note{color:var(--muted);font-size:.85rem}
+.banner{background:#2a1a0f;border:1px solid var(--ember);border-radius:6px;padding:.7rem .9rem;margin:.4rem 0 .8rem;max-width:70ch}
+footer{margin-top:3rem;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:1rem}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+.barra{height:10px;background:var(--panel-2);border:1px solid var(--line);border-radius:5px;overflow:hidden;margin:.8rem 0}
+.barra>div{height:100%;width:0;background:linear-gradient(90deg,var(--ember),var(--gold))}
+td.dur{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+</style>
+<style>
+.fh-nav{margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)))}
+.fh-nav .fh-in,.fh-foot .fh-in{max-width:1120px;margin:0 auto;padding:0 18px}
+.fh-nav .fh-in{display:flex;align-items:center;gap:14px;height:100%}
+.fh-foot{margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));margin-top:3rem}
+body{background-image:none}
+[hidden]:not([hidden=until-found i]){display:none!important}
+img{max-width:100%}
+</style>
+</head><body>
+<div class="fh-nav"><div class="fh-in">
+  <a class="fh-brand" href="/"><img src="/assets/img/icon-192.png?v=2" alt="" width="38" height="38"><span>Forjaz</span></a>
+  <button class="fh-burger" aria-expanded="false" aria-controls="menu">MENÚ</button>
+  <nav class="fh-links" id="menu" aria-label="Principal">
+    <a href="/#juego">El juego</a><a href="/clases/">Clases</a><a href="/#mundo">Mundo</a><a href="/#arena">Arena</a><a href="/#oficios">Oficios y comercio</a><a href="/#descargar">Descargar</a><a href="/#galeria">Galería</a><a href="/avances/" aria-current="page">Avances</a>
+  </nav>
+</div></div>
+
+
+
+
+<header class="hero"><div class="wrap"><div class="eyebrow">Forjaz · informe de la sesión · 30-nov-2026, madrugada</div><h1>El Depurador: cazar errores jugando y llevarlos a arreglar con un botón</h1><div class="banner">Informe anterior: <a href="https://forjaz.app/avances/noche-29/">Noche del 29</a>.</div><p class="lead">Hasta ahora los errores se anotaban de memoria después de jugar. Desde hoy hay una herramienta propia: se pulsa un atajo en mitad de la partida, se captura una foto o un vídeo, se escribe una nota y el error queda guardado como un ticket. Cuando hay varios acumulados, un botón los manda todos juntos a una ronda de depuración, y cada ticket conserva su historia: qué se reportó, qué se encontró y en qué quedó.</p><div class="summary"><div><b>1</b><span>programa nuevo para PC</span></div><div><b>2</b><span>formas de reportar: PC y teléfono</span></div><div><b>7</b><span>estados de un ticket</span></div><div><b>1518</b><span>pruebas automáticas en verde</span></div></div></div></header><div class="wrap"><section id="tiempos"><div class="plate"><span class="rivet"></span><h2>Tiempos de esta sesión</h2><span class="num">reloj</span></div><div class="summary"><div><b>≈ 1 h 20</b><span>de trabajo (aprox.)</span></div><div><b>2</b><span>frentes en paralelo</span></div></div><div class="tbl"><table><thead><tr><th>Fase</th><th>Duración aprox.</th></tr></thead><tbody><tr><td><b>Idea, viabilidad y decisiones</b></td><td class="dur">10 min</td></tr><tr><td><b>Programa de PC y reportador del juego, a la vez</b></td><td class="dur">35 min</td></tr><tr><td><b>Pruebas reales (atajo, foto, vídeo, sugerencias), correcciones y compilación</b></td><td class="dur">35 min</td></tr></tbody></table></div><p class="mono-note">Cifras aproximadas.</p></section><nav class="toc" aria-label="Índice"><h2>Índice</h2><ol><li class="hot"><a href="#t1">Capturar sin salir del juego</a> <span class="tag t-ver">verificado</span></li><li><a href="#t2">La bandeja de tickets</a> <span class="tag t-ver">verificado</span></li><li><a href="#t3">Rondas de depuración</a> <span class="tag t-ok">hecho</span></li><li><a href="#t4">Reportar desde el teléfono</a> <span class="tag t-ok">hecho</span></li><li><a href="#tiempos">Tiempos</a></li></ol></nav><section id="t1"><div class="plate"><span class="rivet"></span><h2>Capturar sin salir del juego</h2><span class="num">captura</span></div><p>Un atajo de teclado funciona con el juego en primer plano. En el mismo instante se guarda la pantalla tal como estaba, y luego se elige: quedarse con esa foto o grabar un vídeo de lo que pasa. Después se escribe qué ocurrió, y un ayudante propone dos redacciones más claras del mismo error para elegir en un desplegable.</p><div class="gal wide"><figure><button type="button"><img src="img/bandeja.jpg" alt="Un ticket recién capturado: la imagen, el tipo, la gravedad, la nota del autor y el texto que se enviará a depuración." loading="lazy"></button><figcaption>Un ticket recién capturado: la imagen, el tipo, la gravedad, la nota del autor y el texto que se enviará a depuración.</figcaption></figure></div><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Atajo global con una ventanita flotante: foto, vídeo o cancelar.</li><li>El vídeo se convierte además en fotogramas, y se puede marcar el instante exacto del error.</li><li>Dos redacciones alternativas del reporte, en un desplegable, a partir de la nota y de la imagen.</li><li>Cada captura guarda de paso el final del registro del juego.</li><li>También se pueden escribir errores a mano, con o sin imagen.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Probado de verdad: atajo, foto, vídeo de 4 s con sus 8 fotogramas y las dos redacciones propuestas en unos 10 s.</li><li>El atajo elegido no llegaba al programa: el sistema se lo quedaba. Se cambió la forma de escucharlo y ya llega.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Probarlo con el juego a pantalla completa en una partida larga.</li><li>El vídeo no graba sonido.</li></ul></div></div></section><section id="t2"><div class="plate"><span class="rivet"></span><h2>La bandeja de tickets</h2><span class="num">tickets</span></div><p>Todo lo capturado se acumula en una bandeja con el aire de una ventana de MMO: los pendientes, los que están en depuración, los que esperan a que el autor compruebe el arreglo y el historial. La gravedad usa los colores de calidad de los objetos: verde, azul, morado y naranja.</p><div class="gal wide"><figure><button type="button"><img src="img/por_verificar.jpg" alt="Un arreglo esperando comprobación: causa, solución y cómo verificarlo en el juego, con dos botones: «ya no pasa» o «sigue fallando»." loading="lazy"></button><figcaption>Un arreglo esperando comprobación: causa, solución y cómo verificarlo en el juego, con dos botones: «ya no pasa» o «sigue fallando».</figcaption></figure></div><div class="gal wide"><figure><button type="button"><img src="img/historial.jpg" alt="Un ticket cerrado: qué se reportó, por qué pasaba, cómo se arregló y cómo comprobarlo. Debajo queda su historial, paso a paso." loading="lazy"></button><figcaption>Un ticket cerrado: qué se reportó, por qué pasaba, cómo se arregló y cómo comprobarlo. Debajo queda su historial, paso a paso.</figcaption></figure></div><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Siete estados: sin revisar, en depuración, corregido por verificar, no reproducido, aplazado, descartado y verificado.</li><li>«Sigue fallando» reabre el ticket y lo manda a la siguiente ronda con toda su historia, para no repetir el mismo arreglo.</li><li>«Dejar para después» aparta un reporte sin perderlo.</li><li>El programa se queda junto al reloj del sistema para que el atajo esté siempre listo.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Dieciséis comprobaciones automáticas del ciclo completo: crear, enviar, recibir el resultado, reabrir.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Buscar y filtrar por tipo cuando haya muchos tickets.</li></ul></div></div></section><section id="t3"><div class="plate"><span class="rivet"></span><h2>Rondas de depuración</h2><span class="num">rondas</span></div><p>El botón grande «Depuración» pregunta si se está seguro y manda todos los pendientes juntos a una sesión de trabajo nueva, con sus imágenes, sus notas y su contexto. Conforme se resuelve cada uno, el programa lo refleja solo. Cada ronda queda guardada con su resumen, y a partir de ahora las rondas se publicarán también en esta web.</p><div class="gal wide"><figure><button type="button"><img src="img/rondas.jpg" alt="Una ronda cerrada: dos arreglos listos para comprobar y un error que no se pudo reproducir." loading="lazy"></button><figcaption>Una ronda cerrada: dos arreglos listos para comprobar y un error que no se pudo reproducir.</figcaption></figure></div><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Una ronda = una sesión nueva con un encargo escrito por el programa.</li><li>El resultado vuelve al programa en vivo y actualiza cada ticket.</li><li>Historial de rondas con el desenlace de cada error.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>El envío y la vuelta del resultado, con datos de prueba.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>La primera ronda con errores reales.</li></ul></div></div></section><section id="t4"><div class="plate"><span class="rivet"></span><h2>Reportar desde el teléfono</h2><span class="num">juego</span></div><p>El juego trae ahora una opción apagada de serie, «Reportar errores». Al activarla aparece un botón «!» en pantalla: se pulsa, el juego guarda la captura de ese momento y abre una ventana para escribir qué pasó. Los reportes se quedan en el teléfono y el programa de PC los recoge por cable.</p><div class="gal wide"><figure><button type="button"><img src="img/juego_movil.jpg" alt="La ventana de reporte en el teléfono: la captura del momento, el tipo de problema y la nota." loading="lazy"></button><figcaption>La ventana de reporte en el teléfono: la captura del momento, el tipo de problema y la nota.</figcaption></figure></div><div class="gal wide"><figure><button type="button"><img src="img/juego_pc.jpg" alt="La misma ventana en PC." loading="lazy"></button><figcaption>La misma ventana en PC.</figcaption></figure></div><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Opción nueva en Opciones ▸ Controles, apagada de serie.</li><li>Botón «!» en el HUD de PC y de móvil, y tecla configurable en PC.</li><li>Cada reporte guarda captura, nota, tipo, las últimas líneas del registro y el contexto: clase, nivel, zona, posición y fotogramas por segundo.</li><li>Escribir en un campo de texto ya no mueve al personaje.</li><li>No sale nada por la red: los reportes se recogen por cable.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Probado en el editor con la interfaz de PC y con la de móvil: los tres archivos de cada reporte salen bien.</li><li>1518 pruebas automáticas en verde.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Probarlo en el teléfono real con la versión nueva.</li><li>En la ventana de móvil, el rótulo «Rendimiento» queda justo de ancho.</li></ul></div></div></section></div>
+<a class="top" href="#">↑ arriba</a>
+<div id="lb" hidden><div class="scroller"><img alt=""></div><p></p><div class="bar"><button id="lbz">Zoom</button><button id="lbc">Cerrar</button></div></div>
+<script>
+const lb=document.getElementById('lb'),li=lb.querySelector('img'),lp=lb.querySelector('p');
+document.querySelectorAll('figure button').forEach(b=>b.addEventListener('click',=>{const i=b.querySelector('img');li.src=i.src;lp.textContent=i.alt;lb.classList.remove('zoom');lb.hidden=false;}));
+document.getElementById('lbc').onclick==>lb.hidden=true;
+document.getElementById('lbz').onclick==>lb.classList.toggle('zoom');
+document.addEventListener('keydown',k=>{if(k.key==='Escape')lb.hidden=true;});
+const fmt=m=>{m=Math.max(0,Math.round(m));const h=Math.floor(m/60);return (h?h+' h ':'')+(m%60)+' min';};
+document.querySelectorAll('td.dur').forEach(td=>{const a=Date.parse(td.dataset.ini),b=Date.parse(td.dataset.fin);td.textContent=isNaN(a)||isNaN(b)?'—':fmt((b-a)/60000);});
+function reloj{const T=window.TIEMPO,ini=Date.parse(T.inicio),fin=Date.parse(T.fin_est),now=Date.now;
+ const end=T.terminado?Date.parse(T.terminado):now;
+ document.getElementById('t-lleva').textContent=fmt((end-ini)/60000);
+ document.getElementById('t-falta').textContent=T.terminado?'terminado':(now>fin?'pasada la estimación':fmt((fin-now)/60000));
+ document.getElementById('t-total').textContent=fmt((fin-ini)/60000);
+ document.getElementById('t-barra').style.width=Math.min(100,100*(end-ini)/(fin-ini)).toFixed(1)+'%';}
+reloj;setInterval(reloj,30000);
+</script>
+
+<div class="fh-foot"><div class="fh-in">
+  <b>FORJAZ</b>
+  <p>Juego en desarrollo. Las capturas y textos son del propio proyecto.<br><a href="/avances/">← Todos los avances</a> · <a href="/">Inicio</a></p>
+</div></div>
+<script src="/assets/js/site.js" defer></script>
+</body></html>
