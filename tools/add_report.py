@@ -117,8 +117,12 @@ def sanitize_body(body: str, reports: list) -> str:
         inner = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
         return "" if CODE_BAD.search(inner) else m.group(0)
     body = re.sub(r"<code>(.*?)</code>", fix_code, body, flags=re.S)
-    body = re.sub(r"\(\s*[,;]?\s*\)", "", body)
-    body = re.sub(r"\s+([,.;:])", r"\1", body)
+    # los <script> se respetan: «()» y espacios antes de «.» o «;» son código válido
+    trozos = re.split(r"(<script.*?</script>)", body, flags=re.S)
+    for k in range(0, len(trozos), 2):
+        trozos[k] = re.sub(r"\(\s*[,;]?\s*\)", "", trozos[k])
+        trozos[k] = re.sub(r"\s+([,.;:])", r"\1", trozos[k])
+    body = "".join(trozos)
     # texto visible: aplicar reglas solo fuera de las etiquetas
     parts = re.split(r"(<script.*?</script>|<[^>]+>)", body, flags=re.S)
     for i, p in enumerate(parts):
