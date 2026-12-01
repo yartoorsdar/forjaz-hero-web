@@ -39,7 +39,7 @@ NAV = """<div class="fh-nav"><div class="fh-in">
   <a class="fh-brand" href="/"><img src="/assets/img/icon-192.png?v=2" alt="" width="38" height="38"><span>Forjaz</span></a>
   <button class="fh-burger" aria-expanded="false" aria-controls="menu">MENÚ</button>
   <nav class="fh-links" id="menu" aria-label="Principal">
-    <a href="/#juego">El juego</a><a href="/clases/">Clases</a><a href="/#mundo">Mundo</a><a href="/#arena">Arena</a><a href="/#oficios">Oficios y comercio</a><a href="/#descargar">Descargar</a><a href="/#galeria">Galería</a><a href="/avances/"{cur}>Avances</a>
+    <a href="/#juego">El juego</a><a href="/clases/">Clases</a><a href="/#mundo">Mundo</a><a href="/#arena">Arena</a><a href="/#oficios">Oficios y comercio</a><a href="/#descargar">Descargar</a><a href="/#galeria">Galería</a><a href="/avances/"{cur}>Avances</a><a href="/changelog/">Changelog</a>
   </nav>
 </div></div>"""
 

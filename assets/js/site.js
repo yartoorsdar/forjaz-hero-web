@@ -71,6 +71,16 @@
     });
   });
 
+  // última versión (lee /changelog/latest.json)
+  var uv=$('#ultima-version');
+  if(uv){
+    fetch('/changelog/latest.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(v){
+      var a=document.createElement('a');a.href='/changelog/#'+v.anchor;
+      a.textContent='Última versión: '+v.version+(v.build?' (build '+v.build+')':'')+' · '+v.date;
+      uv.appendChild(a);uv.hidden=false;
+    }).catch(function(){});
+  }
+
   // últimos avances (lee /avances/reports.json)
   var box=$('#ultimos');
   if(box){

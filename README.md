@@ -16,6 +16,7 @@ avances/reports.json    datos de los informes (título, fecha, resumen, portada,
 avances/<slug>/         un informe: index.html + img/
 assets/                 css, js, fuentes (autoalojadas), imágenes, audio
 tools/add_report.py     añade o actualiza un informe
+tools/add_changelog.py  genera /changelog/ desde las notas de versión del juego
 tools/audit.py          auditoría de privacidad (obligatoria antes de cada push)
 vercel.json             URLs limpias, cabeceras de seguridad y caché
 ```
@@ -71,6 +72,19 @@ Un informe es una carpeta con `index.html` y, junto a él, una carpeta `img/` co
 > `tools/privado.py` (reglas privadas de saneado y de auditoría) **no está en el repositorio**: vive solo en el
 > equipo del autor, a propósito, porque nombra justo lo que no debe publicarse. Sin él, los scripts aplican solo
 > las reglas genéricas (rutas, IPs, correos, claves, metadatos).
+
+## Changelog por versión
+
+La página `/changelog/` (lista por versión con Nuevo / Cambios / Corregido) se genera desde las notas de versión
+del juego (`Docs/Versiones.md` del repo del juego). Tras añadir una versión allí:
+
+```powershell
+python tools/add_changelog.py --src "<ruta a Versiones.md>"
+python tools/audit.py
+```
+
+(`--src <ruta a Versiones.md>`, o la variable `FORJAZ_VERSIONES`). Escribe `changelog/index.html` y `changelog/latest.json`
+(la portada muestra con él «Última versión»). Aplica las mismas reglas de privacidad que los informes.
 
 ## Dominio propio
 
