@@ -119,5 +119,16 @@
     "summary": "El Pícaro estrena barra de sigilo y venenos, el ataque automático pesa menos, el mundo gana hierba y escaleras a ras de suelo, y cada criatura suena a lo que es.",
     "cover": "img/arbol.jpg",
     "chips": []
+  },
+  {
+    "slug": "noche-30",
+    "short": "Noche del 30",
+    "title": "Una noche entera jugando: quince personajes de prueba y veintidós arreglos",
+    "date": "1 dic 2026",
+    "order": "2026-12-01T07",
+    "status": "cerrado",
+    "summary": "Quince personajes de las cuatro clases y las seis razas jugaron toda la noche; veintidós problemas corregidos en el servidor, la economía y los avisos, 528 duelos de balance y medidas de rendimiento.",
+    "cover": "/assets/img/hero.webp",
+    "chips": []
   }
 ]
