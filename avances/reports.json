@@ -130,5 +130,16 @@
     "summary": "Quince personajes de las cuatro clases y las seis razas jugaron toda la noche; veintidós problemas corregidos en el servidor, la economía y los avisos, 528 duelos de balance y medidas de rendimiento.",
     "cover": "/assets/img/hero.webp",
     "chips": []
+  },
+  {
+    "slug": "mediodia-01",
+    "short": "Mediodía del 1",
+    "title": "El juego ya se llama Forjaz, y una revisión a fondo del código",
+    "date": "1 dic 2026 · mediodía",
+    "order": "2026-12-01T12",
+    "status": "cerrado",
+    "summary": "El juego pasa a llamarse solo Forjaz en todas partes, y una lectura completa de las reglas deja veintidós fallos corregidos: duelos que no acababan, botín robado con el último golpe y un sigilo que se delataba.",
+    "cover": "/assets/img/hero.webp",
+    "chips": []
   }
 ]

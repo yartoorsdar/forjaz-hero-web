@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>El juego ya se llama Forjaz, y una revisión a fondo del código · Forjaz</title>
+<meta name="description" content="El juego pasa a llamarse solo Forjaz en todas partes, y una lectura completa de las reglas deja veintidós fallos corregidos: duelos que no acababan, botín robado con el último golpe y un sigilo que se delataba.">
+<meta name="theme-color" content="#110e0b">
+<link rel="icon" href="/assets/img/icon-192.png?v=2" type="image/png">
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/site.css?v=5">
+<style>
+/* Diseño: libro de forja oscuro. Una columna de lectura, cabeceras de sección como placas de hierro con remache, estado por color de brasa. */
+:root{
+  color-scheme: dark;
+  --bg:#110f0d; --panel:#1b1814; --panel-2:#231f1a; --line:#3a3128; --fg:#e9e1d4; --muted:#a99c89;
+  --gold:#d6a64f; --ember:#e0662c; --ok:#6fbf73; --verif:#6aa7d8; --pend:#e3b341; --curso:#e0662c;
+  --display:"Cinzel", "Trajan Pro", Georgia, serif;
+  --body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", Consolas, monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 48px}
+.wrap{max-width:900px;margin:0 auto}
+a{color:var(--gold)}
+code,.mono{font-family:var(--mono);font-size:.82em;background:var(--panel-2);border:1px solid var(--line);border-radius:4px;padding:0 .3em;overflow-wrap:anywhere}
+header.hero{margin-top:calc(-1 * env(safe-area-inset-top, 0px));padding-top:calc(env(safe-area-inset-top, 0px) + 2.2rem);padding-bottom:1.6rem;
+  background:radial-gradient(120% 80% at 50% 0%, #3a1f10 0%, var(--bg) 70%);margin-left:calc(-1 * max(16px, env(safe-area-inset-left, 0px)));margin-right:calc(-1 * max(16px, env(safe-area-inset-right, 0px)))}
+header.hero .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ember)}
+h1{font-family:var(--display);font-size:clamp(1.8rem,6vw,2.8rem);line-height:1.15;margin:.3rem 0 .6rem;color:var(--gold);text-wrap:balance}
+h2{font-family:var(--display);font-size:1.35rem;line-height:1.25;margin:0;color:var(--gold);text-wrap:balance}
+h3{font-family:var(--display);font-size:1.05rem;color:var(--fg);margin:1.4rem 0 .4rem;letter-spacing:.02em}
+p{margin:.5rem 0}
+.lead{color:var(--muted);max-width:65ch}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:1.2rem}
+.summary div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.7rem .8rem}
+.summary b{display:block;font-family:var(--display);font-size:1.3rem;color:var(--fg)}
+.summary span{font-size:.85rem;color:var(--muted)}
+nav.toc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem;margin:1.4rem 0}
+nav.toc h2{font-size:1rem;margin-bottom:.5rem}
+nav.toc ol{margin:0;padding-left:1.4rem;columns:2 260px;column-gap:1.6rem}
+nav.toc li{break-inside:avoid;margin:.15rem 0}
+nav.toc a{text-decoration:none;color:var(--fg)}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--gold);text-decoration:underline}
+.tag{display:inline-block;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;padding:1px 6px;border-radius:3px;margin-left:.35rem;vertical-align:2px;border:1px solid currentColor}
+.t-ok{color:var(--ok)} .t-ver{color:var(--verif)} .t-pend{color:var(--pend)} .t-curso{color:var(--curso)}
+section{margin-top:2.6rem;scroll-margin-top:12px}
+.plate{display:flex;align-items:center;gap:.7rem;padding:.65rem .9rem;background:linear-gradient(180deg,#2a241d,#1d1915);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:4px}
+.plate .rivet{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f2d18c,#7a5a24);flex:none}
+.plate .num{font-family:var(--mono);color:var(--muted);font-size:.8rem;margin-left:auto}
+.estado{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:1rem 0}
+.estado>div{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:6px;padding:.6rem .85rem;min-width:0}
+.estado h4{margin:0 0 .3rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.estado ul{margin:0;padding-left:1.1rem;font-size:.95rem}
+.estado li{margin:.2rem 0}
+.c-ok{--c:var(--ok)} .c-ver{--c:var(--verif)} .c-pend{--c:var(--pend)} .c-curso{--c:var(--curso)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:.8rem 0}
+.gal.wide{grid-template-columns:1fr}
+.gal.two{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;min-width:0}
+figure button{all:unset;display:block;cursor:zoom-in;width:100%}
+figure button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+figure img{display:block;width:100%;height:auto;max-width:100%}
+figcaption{font-size:.84rem;color:var(--muted);padding:.45rem .6rem;line-height:1.4}
+.tbl{overflow-x:auto;margin:.8rem 0;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:520px}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--panel-2);font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hueco{border:1px dashed var(--ember);border-radius:6px;padding:.8rem 1rem;color:var(--muted);background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(224,102,44,.05) 10px 20px);margin:.8rem 0}
+.hueco b{color:var(--ember)}
+.note{border-left:3px solid var(--verif);background:var(--panel);padding:.6rem .9rem;border-radius:0 6px 6px 0;margin:.8rem 0;font-size:.95rem}
+ul.plain{padding-left:1.1rem}
+.top{position:fixed;right:calc(14px + env(safe-area-inset-right, 0px));bottom:calc(14px + env(safe-area-inset-bottom, 0px));background:var(--panel-2);color:var(--gold);border:1px solid var(--gold);border-radius:20px;padding:.4rem .8rem;font-family:var(--mono);font-size:.75rem;text-decoration:none;z-index:5}
+#lb{position:fixed;inset:0;background:rgba(6,5,4,.94);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:calc(12px + env(safe-area-inset-top, 0px)) calc(8px + env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) calc(8px + env(safe-area-inset-left, 0px))}
+#lb .scroller{overflow:auto;max-width:100%;max-height:calc(100% - 3.5rem);touch-action:pinch-zoom pan-x pan-y}
+#lb img{display:block;max-width:100%;height:auto}
+#lb.zoom img{max-width:none;width:200%}
+#lb p{color:var(--fg);font-size:.9rem;margin:.6rem 0 0;text-align:center;max-width:70ch}
+#lb .bar{display:flex;gap:8px;margin-top:.5rem}
+#lb button{background:var(--panel-2);color:var(--gold);border:1px solid var(--gold);border-radius:4px;padding:.35rem .8rem;font:inherit;font-size:.85rem;cursor:pointer}
+.star .plate{border-left-color:var(--ember);background:linear-gradient(180deg,#3a2112,#1d1915)}
+.star{border:1px solid #5a3420;border-radius:8px;padding:12px;background:#16120e}
+.kicker{margin:.6rem 0}
+nav.toc li.hot{column-span:all;margin-bottom:.4rem}
+nav.toc li.hot a{color:var(--ember);font-weight:700}
+.mono-note{color:var(--muted);font-size:.85rem}
+.banner{background:#2a1a0f;border:1px solid var(--ember);border-radius:6px;padding:.7rem .9rem;margin:.4rem 0 .8rem;max-width:70ch}
+footer{margin-top:3rem;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:1rem}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+.barra{height:10px;background:var(--panel-2);border:1px solid var(--line);border-radius:5px;overflow:hidden;margin:.8rem 0}
+.barra>div{height:100%;width:0;background:linear-gradient(90deg,var(--ember),var(--gold))}
+td.dur{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+</style>
+<style>
+.fh-nav{margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)))}
+.fh-nav .fh-in,.fh-foot .fh-in{max-width:1120px;margin:0 auto;padding:0 18px}
+.fh-nav .fh-in{display:flex;align-items:center;gap:14px;height:100%}
+.fh-foot{margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));margin-top:3rem}
+body{background-image:none}
+[hidden]:not([hidden=until-found i]){display:none!important}
+img{max-width:100%}
+</style>
+</head><body>
+<div class="fh-nav"><div class="fh-in">
+  <a class="fh-brand" href="/"><img src="/assets/img/icon-192.png?v=2" alt="" width="38" height="38"><span>Forjaz</span></a>
+  <button class="fh-burger" aria-expanded="false" aria-controls="menu">MENÚ</button>
+  <nav class="fh-links" id="menu" aria-label="Principal">
+    <a href="/#juego">El juego</a><a href="/clases/">Clases</a><a href="/#mundo">Mundo</a><a href="/#arena">Arena</a><a href="/#oficios">Oficios y comercio</a><a href="/#descargar">Descargar</a><a href="/#galeria">Galería</a><a href="/avances/" aria-current="page">Avances</a>
+  </nav>
+</div></div>
+
+
+
+
+<header class="hero"><div class="wrap"><div class="eyebrow">Forjaz · informe de la sesión · 1-dic-2026, mediodía</div><h1>El juego ya se llama Forjaz, y una revisión a fondo del código</h1><div class="banner">Informe anterior: <a href="https://forjaz.app/avances/noche-30/">Noche del 30</a>.</div><p class="lead">Dos trabajos en una mañana. El primero, de nombre: el juego deja atrás «Forjaz Hero» y pasa a llamarse solo <b>Forjaz</b> en todas partes, por fuera y por dentro. El segundo, de fondo: una lectura completa de las reglas de combate, del servidor y de la interfaz en busca de fallos reales. Salieron veinticuatro; veintidós quedan corregidos y los otros dos esperan una decisión de diseño.</p><div class="summary"><div><b>22</b><span>fallos corregidos de 24 encontrados</span></div><div><b>3 661</b><span>archivos renombrados sin perder un solo dato</span></div><div><b>1762</b><span>pruebas automáticas en verde</span></div><div><b>0</b><span>cambios de balance: solo arreglos</span></div></div></div></header><div class="wrap"><nav class="toc" aria-label="Índice"><h2>Índice</h2><ol><li class="hot"><a href="#t1">El juego se llama Forjaz</a> <span class="tag t-ok">hecho</span></li><li><a href="#t2">Duelos y combate</a> <span class="tag t-ver">verificado</span></li><li><a href="#t3">Botín y oro para quien empezó la pelea</a> <span class="tag t-ver">verificado</span></li><li><a href="#t4">Trampas cerradas</a> <span class="tag t-ver">verificado</span></li><li><a href="#t5">El sigilo del Pícaro ya no se delata</a> <span class="tag t-ok">hecho</span></li><li><a href="#t6">Interfaz: vender y borrar lo que elegiste</a> <span class="tag t-ok">hecho</span></li><li><a href="#t7">Lo que queda anotado</a> <span class="tag t-pend">pendiente</span></li></ol></nav>
+
+<section id="t1" class="star"><div class="plate"><span class="rivet"></span><h2>El juego se llama Forjaz</h2><span class="num">nombre</span></div><p>El título del menú ya decía «Forjaz» desde hace unos días, pero por dentro seguía siendo «Forjaz Hero»: el nombre de la aplicación, la ventana, los archivos y miles de referencias internas. Ahora el nombre es uno solo en todas partes.</p><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>La aplicación, la ventana del juego y sus archivos se llaman «Forjaz».</li><li>Todo el interior del juego usa el nombre nuevo: 3 661 archivos tocados.</li><li>En PC, el juego trae solo tus opciones, teclas y disposición de la interfaz desde la instalación anterior.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Ni un dato, objeto o pieza del mundo perdió su enlace tras el cambio: revisados más de 2 300 datos del juego, todos los personajes y el mundo entero.</li><li>Las 1762 pruebas automáticas siguen en verde.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Llegará con la próxima versión.</li><li>El paso de los ajustes en PC aún no se ha probado en una versión instalada.</li><li>Como en toda alpha, las cuentas pueden reiniciarse antes del lanzamiento.</li></ul></div></div></section>
+
+<section id="t2"><div class="plate"><span class="rivet"></span><h2>Duelos y combate</h2><span class="num">combate</span></div><p>Cuatro fallos de los que se notan en plena pelea. El más serio: en un duelo, si la vida de un jugador quedaba con decimales justo por encima de 1, ya ningún golpe «llegaba» al mínimo; se volvía inmortal y el duelo no terminaba nunca.</p><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Los duelos acaban siempre con el golpe que habría sido mortal.</li><li>El daño periódico ya no se cobra dos veces cuando salta un efecto del equipo «al recibir daño».</li><li>La mascota del Cazador que revive al reiniciarse un duelo o la arena deja de constar como muerta.</li><li>En las mazmorras, un monstruo ya no puede borrar el aviso de suelo de otro monstruo o del jefe.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Prueba automática nueva para el duelo con vida con decimales.</li><li>Cada caso se comprobó leyendo el camino completo del golpe en el servidor.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Verlos en partida con la próxima versión.</li></ul></div></div></section>
+
+<section id="t3"><div class="plate"><span class="rivet"></span><h2>Botín y oro para quien empezó la pelea</h2><span class="num">mundo</span></div><p>La experiencia y las misiones ya eran de quien daba el primer golpe a una criatura. El botín del cadáver y el oro, en cambio, se los llevaba quien daba el último: bastaba rematar al élite de otro para quedarse con todo.</p><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Botín y oro siguen la misma regla que la experiencia: son de quien marcó a la criatura, y de su grupo.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Las tres recompensas preguntan ahora al mismo sitio quién se lleva el crédito.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Probarlo con dos jugadores sobre la misma criatura.</li></ul></div></div></section>
+
+<section id="t4"><div class="plate"><span class="rivet"></span><h2>Trampas cerradas</h2><span class="num">servidor</span></div><p>El servidor decide todo lo importante, y aun así quedaban resquicios para un cliente modificado. Ninguno se había usado; todos quedan cerrados.</p><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>La tienda de la arena ya no entrega piezas encantadas ni con gemas: eso solo lo hacen los oficios, pagando materiales.</li><li>El mismo anillo o abalorio no se puede llevar puesto en dos ranuras a la vez.</li><li>Una receta que repite un material cobra la suma completa.</li><li>Aceptar una invitación ya no puede meterte en el grupo de un tercero.</li><li>Comprar piedras de forja respeta el espacio de la bolsa, y un intento de compra fallido ya no deja la bolsa «llena» para el servidor.</li><li>El registro de misiones guardado admite muchas más: con las que vienen, las últimas se habrían podido repetir.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Pruebas automáticas nuevas para la tienda y para las recetas.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Que sea el servidor quien cuente los huecos de la bolsa, sin fiarse del número que dice el cliente.</li></ul></div></div></section>
+
+<section id="t5"><div class="plate"><span class="rivet"></span><h2>El sigilo del Pícaro ya no se delata</h2><span class="num">pícaro</span></div><p>Un Pícaro en Penumbra no se dibuja para quien no lo detecta, pero dejaba pistas: un surco en la hierba que avanzaba solo, pasos que sonaban, alguna frase suelta si esperaba quieto y hasta el bocadillo del chat flotando sobre su cabeza invisible.</p><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Sin surco en la hierba, sin pasos, sin voz y sin bocadillo para quien no lo ve.</li><li>Sus aliados lo siguen viendo y oyendo como siempre.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Las cuatro pistas usan ya la misma regla que oculta el modelo y la placa de nombre.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Un arma cambiada o un efecto que nace mientras está oculto todavía se puede ver.</li></ul></div></div></section>
+
+<section id="t6"><div class="plate"><span class="rivet"></span><h2>Interfaz: vender y borrar lo que elegiste</h2><span class="num">interfaz</span></div><p>La tienda y la bolsa recordaban una posición, no un objeto. Si la lista se movía mientras tanto (vendías lo último de un montón, te llegaba botín), la misma posición señalaba otra cosa: el siguiente «Vender» o «Borrar» caía sobre un objeto que no habías elegido.</p><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Tienda y bolsa recuerdan el objeto elegido; si ya no está, no hay nada seleccionado.</li><li>En móvil, la ficha vende o equipa justo lo que enseña.</li><li>El anillo del objetivo cambia de color en cuanto empieza o acaba un duelo.</li><li>Una poción en enfriamiento ya no te baja de la montura.</li><li>Cambiar la calidad gráfica y volver a la anterior ya no deja el juego con los gráficos mal.</li><li>Las placas de nombre de criaturas que ya no existen se retiran.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Compila sin errores y con todas las pruebas en verde.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Repasarlo en PC y en móvil con la próxima versión.</li></ul></div></div></section>
+
+<section id="t7"><div class="plate"><span class="rivet"></span><h2>Lo que queda anotado</h2><span class="num">diseño</span></div><p>Dos hallazgos no se tocaron porque no son un arreglo sin más.</p><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Quedan descritos con su causa y su arreglo posible.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Los dos se reproducen sobre el papel siguiendo las reglas actuales.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Venenos y sangrados que se renuevan muy a menudo retrasan su propio daño: corregirlo cambia el balance medido de varios caminos, así que antes hay que decidirlo y volver a medir.</li><li>La Polimorfia y el ocultado de personajes lejanos o tras un muro se pisan: en algún caso se ven a la vez el personaje y el mono.</li></ul></div></div></section>
+
+</div>
+
+<a class="top" href="#">↑ arriba</a>
+
+<div class="fh-foot"><div class="fh-in">
+  <b>FORJAZ</b>
+  <p>Juego en desarrollo. Las capturas y textos son del propio proyecto.<br><a href="/avances/">← Todos los avances</a> · <a href="/">Inicio</a></p>
+</div></div>
+<script src="/assets/js/site.js" defer></script>
+</body></html>
