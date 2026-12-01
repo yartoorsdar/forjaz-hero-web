@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Build 12: sigilo, venenos, césped vivo y sonido · Forjaz</title>
+<meta name="description" content="El Pícaro estrena barra de sigilo y venenos, el ataque automático pesa menos, el mundo gana hierba y escaleras a ras de suelo, y cada criatura suena a lo que es.">
+<meta name="theme-color" content="#110e0b">
+<link rel="icon" href="/assets/img/icon-192.png?v=2" type="image/png">
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/site.css?v=5">
+<style>
+
+/* Diseño: libro de forja oscuro. Una columna de lectura, cabeceras de sección como placas de hierro con remache, estado por color de brasa. */
+:root{
+  color-scheme: dark;
+  --bg:#110f0d; --panel:#1b1814; --panel-2:#231f1a; --line:#3a3128; --fg:#e9e1d4; --muted:#a99c89;
+  --gold:#d6a64f; --ember:#e0662c; --ok:#6fbf73; --verif:#6aa7d8; --pend:#e3b341; --curso:#e0662c;
+  --display:"Cinzel", "Trajan Pro", Georgia, serif;
+  --body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", Consolas, monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 48px}
+.wrap{max-width:900px;margin:0 auto}
+a{color:var(--gold)}
+code,.mono{font-family:var(--mono);font-size:.82em;background:var(--panel-2);border:1px solid var(--line);border-radius:4px;padding:0 .3em;overflow-wrap:anywhere}
+header.hero{margin-top:calc(-1 * env(safe-area-inset-top, 0px));padding-top:calc(env(safe-area-inset-top, 0px) + 2.2rem);padding-bottom:1.6rem;
+  background:radial-gradient(120% 80% at 50% 0%, #3a1f10 0%, var(--bg) 70%);margin-left:calc(-1 * max(16px, env(safe-area-inset-left, 0px)));margin-right:calc(-1 * max(16px, env(safe-area-inset-right, 0px)))}
+header.hero .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ember)}
+h1{font-family:var(--display);font-size:clamp(1.8rem,6vw,2.8rem);line-height:1.15;margin:.3rem 0 .6rem;color:var(--gold);text-wrap:balance}
+h2{font-family:var(--display);font-size:1.35rem;line-height:1.25;margin:0;color:var(--gold);text-wrap:balance}
+h3{font-family:var(--display);font-size:1.05rem;color:var(--fg);margin:1.4rem 0 .4rem;letter-spacing:.02em}
+p{margin:.5rem 0}
+.lead{color:var(--muted);max-width:65ch}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:1.2rem}
+.summary div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.7rem .8rem}
+.summary b{display:block;font-family:var(--display);font-size:1.3rem;color:var(--fg)}
+.summary span{font-size:.85rem;color:var(--muted)}
+nav.toc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem;margin:1.4rem 0}
+nav.toc h2{font-size:1rem;margin-bottom:.5rem}
+nav.toc ol{margin:0;padding-left:1.4rem;columns:2 260px;column-gap:1.6rem}
+nav.toc li{break-inside:avoid;margin:.15rem 0}
+nav.toc a{text-decoration:none;color:var(--fg)}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--gold);text-decoration:underline}
+.tag{display:inline-block;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;padding:1px 6px;border-radius:3px;margin-left:.35rem;vertical-align:2px;border:1px solid currentColor}
+.t-ok{color:var(--ok)} .t-ver{color:var(--verif)} .t-pend{color:var(--pend)} .t-curso{color:var(--curso)}
+section{margin-top:2.6rem;scroll-margin-top:12px}
+.plate{display:flex;align-items:center;gap:.7rem;padding:.65rem .9rem;background:linear-gradient(180deg,#2a241d,#1d1915);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:4px}
+.plate .rivet{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f2d18c,#7a5a24);flex:none}
+.plate .num{font-family:var(--mono);color:var(--muted);font-size:.8rem;margin-left:auto}
+.estado{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:1rem 0}
+.estado>div{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:6px;padding:.6rem .85rem;min-width:0}
+.estado h4{margin:0 0 .3rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.estado ul{margin:0;padding-left:1.1rem;font-size:.95rem}
+.estado li{margin:.2rem 0}
+.c-ok{--c:var(--ok)} .c-ver{--c:var(--verif)} .c-pend{--c:var(--pend)} .c-curso{--c:var(--curso)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:.8rem 0}
+.gal.wide{grid-template-columns:1fr}
+.gal.two{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;min-width:0}
+figure button{all:unset;display:block;cursor:zoom-in;width:100%}
+figure button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+figure img{display:block;width:100%;height:auto;max-width:100%}
+figcaption{font-size:.84rem;color:var(--muted);padding:.45rem .6rem;line-height:1.4}
+.tbl{overflow-x:auto;margin:.8rem 0;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:520px}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--panel-2);font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hueco{border:1px dashed var(--ember);border-radius:6px;padding:.8rem 1rem;color:var(--muted);background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(224,102,44,.05) 10px 20px);margin:.8rem 0}
+.hueco b{color:var(--ember)}
+.note{border-left:3px solid var(--verif);background:var(--panel);padding:.6rem .9rem;border-radius:0 6px 6px 0;margin:.8rem 0;font-size:.95rem}
+ul.plain{padding-left:1.1rem}
+.top{position:fixed;right:calc(14px + env(safe-area-inset-right, 0px));bottom:calc(14px + env(safe-area-inset-bottom, 0px));background:var(--panel-2);color:var(--gold);border:1px solid var(--gold);border-radius:20px;padding:.4rem .8rem;font-family:var(--mono);font-size:.75rem;text-decoration:none;z-index:5}
+#lb{position:fixed;inset:0;background:rgba(6,5,4,.94);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:calc(12px + env(safe-area-inset-top, 0px)) calc(8px + env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) calc(8px + env(safe-area-inset-left, 0px))}
+#lb .scroller{overflow:auto;max-width:100%;max-height:calc(100% - 3.5rem);touch-action:pinch-zoom pan-x pan-y}
+#lb img{display:block;max-width:100%;height:auto}
+#lb.zoom img{max-width:none;width:200%}
+#lb p{color:var(--fg);font-size:.9rem;margin:.6rem 0 0;text-align:center;max-width:70ch}
+#lb .bar{display:flex;gap:8px;margin-top:.5rem}
+#lb button{background:var(--panel-2);color:var(--gold);border:1px solid var(--gold);border-radius:4px;padding:.35rem .8rem;font:inherit;font-size:.85rem;cursor:pointer}
+.star .plate{border-left-color:var(--ember);background:linear-gradient(180deg,#3a2112,#1d1915)}
+.star{border:1px solid #5a3420;border-radius:8px;padding:12px;background:#16120e}
+.kicker{margin:.6rem 0}
+nav.toc li.hot{column-span:all;margin-bottom:.4rem}
+nav.toc li.hot a{color:var(--ember);font-weight:700}
+.mono-note{color:var(--muted);font-size:.85rem}
+.banner{background:#2a1a0f;border:1px solid var(--ember);border-radius:6px;padding:.7rem .9rem;margin:.4rem 0 .8rem;max-width:70ch}
+footer{margin-top:3rem;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:1rem}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+.barra{height:10px;background:var(--panel-2);border:1px solid var(--line);border-radius:5px;overflow:hidden;margin:.8rem 0}
+.barra>div{height:100%;width:0;background:linear-gradient(90deg,var(--ember),var(--gold))}
+td.dur{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+
+</style>
+<style>
+.fh-nav{margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)))}
+.fh-nav .fh-in,.fh-foot .fh-in{max-width:1120px;margin:0 auto;padding:0 18px}
+.fh-nav .fh-in{display:flex;align-items:center;gap:14px;height:100%}
+.fh-foot{margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));margin-top:3rem}
+body{background-image:none}
+[hidden]:not([hidden=until-found i]){display:none!important}
+img{max-width:100%}
+</style>
+</head><body>
+<div class="fh-nav"><div class="fh-in">
+  <a class="fh-brand" href="/"><img src="/assets/img/icon-192.png?v=2" alt="" width="38" height="38"><span>Forjaz</span></a>
+  <button class="fh-burger" aria-expanded="false" aria-controls="menu">MENÚ</button>
+  <nav class="fh-links" id="menu" aria-label="Principal">
+    <a href="/#juego">El juego</a><a href="/clases/">Clases</a><a href="/#mundo">Mundo</a><a href="/#arena">Arena</a><a href="/#oficios">Oficios y comercio</a><a href="/#descargar">Descargar</a><a href="/#galeria">Galería</a><a href="/avances/" aria-current="page">Avances</a>
+  </nav>
+</div></div>
+
+<header class="hero"><div class="wrap"><div class="eyebrow">Forjaz · informe de la sesión · 30-nov-2026</div><h1>Build 12: el sigilo del Pícaro, venenos, césped vivo y un repaso completo al sonido</h1><div class="banner">Informe anterior: <a href="https://forjaz.app/avances/ronda-r001/">Madrugada del 30</a>.</div><p class="lead">Un día entero de mejoras pedidas jugando, reunidas en una sola versión: el Pícaro estrena barra de sigilo y venenos que se aplican a las dagas, el ataque automático deja de mandar en el daño, el botín es al azar, el mundo gana hierba y escaleras por las que se sube andando, y cada criatura suena por fin a lo que es.</p><div class="summary"><div><b>12</b><span>versión publicada</span></div><div><b>174</b><span>sonidos nuevos</span></div><div><b>16</b><span>entradas de edificios a ras de suelo</span></div><div><b>1748</b><span>pruebas automáticas en verde</span></div></div></div></header><div class="wrap"><nav class="toc" aria-label="Índice"><h2>Índice</h2><ol><li class="hot"><a href="#t1">El Pícaro, a fondo</a> <span class="tag t-ok">hecho</span></li><li><a href="#t2">Combate y equilibrio</a> <span class="tag t-ok">hecho</span></li><li><a href="#t3">Botín y equipo</a> <span class="tag t-ok">hecho</span></li><li><a href="#t4">El mundo</a> <span class="tag t-ok">hecho</span></li><li><a href="#t5">Interfaz</a> <span class="tag t-ok">hecho</span></li><li><a href="#t6">Sonido</a> <span class="tag t-ok">hecho</span></li><li><a href="#t7">Cazador: águilas y establo</a> <span class="tag t-ok">hecho</span></li></ol></nav><div class="star"><section id="t1"><div class="plate"><span class="rivet"></span><h2>El Pícaro, a fondo</h2><span class="num">venenos, combo y sigilo</span></div><p>La cuarta clase llegó en la sesión anterior; en esta se ha rematado lo que la hace distinta: los venenos, los puntos de combo y, sobre todo, el sigilo.</p><div class="gal two"><figure><button type="button"><img src="img/sigilo_pc.jpg" alt="En Penumbra el personaje se agacha y se vuelve translúcido, la barra cambia a una propia y aparece el botón «Salir»." loading="lazy"></button><figcaption>En Penumbra el personaje se agacha y se vuelve translúcido, la barra cambia a una propia y aparece el botón «Salir».</figcaption></figure><figure><button type="button"><img src="img/sigilo_movil.jpg" alt="Lo mismo en la disposición de móvil: el tambor de hechizos pasa a ser el de Penumbra." loading="lazy"></button><figcaption>Lo mismo en la disposición de móvil: el tambor de hechizos pasa a ser el de Penumbra.</figcaption></figure></div><h3>Lo que cambia</h3><ul class="plain"><li><b>Barra de Penumbra.</b> Al entrar en sigilo la barra de hechizos se sustituye por otra solo para el sigilo. Se puede ordenar a gusto (se guarda por personaje y especialización) y mover o escalar como cualquier otra pieza. Un botón «Salir» cancela el sigilo sin tener que atacar.</li><li><b>Aspecto y sonido.</b> En Penumbra el Pícaro avanza agachado, se ve translúcido para sí mismo y para sus aliados, y entrar o salir tiene su propio sonido.</li><li><b>Puntos de combo.</b> Las «Muescas» pasan a llamarse puntos de combo. No caducan en combate; fuera de él se pierden a los 30 segundos.</li><li><b>Venenos aplicados.</b> Las dagas ya no envenenan solas. Hay cinco venenos con tres niveles cada uno; se llevan en la bolsa como dosis y se aplican a la daga que se elija. Duran 30 minutos de juego, no se pierden al morir y cada daga lleva el suyo.</li><li><b>Cómo se consiguen.</b> Todo Pícaro empieza con 10 dosis del más sencillo. Una misión de Sabina Zarzanegra, en la guarida de pícaros del barrio, enseña a reconocer las plantas de veneno repartidas por el mundo; con ellas se preparan las dosis en la guarida.</li><li><b>Sonidos propios.</b> Riñonada, Golpe sucio, Acecho mortal y el resto del kit tienen sonido propio de daga.</li></ul><div class="gal two"><figure><button type="button"><img src="img/veneno.jpg" alt="El veneno aplicado a la daga derecha, con su tiempo restante, sobre la barra." loading="lazy"></button><figcaption>El veneno aplicado a la daga derecha, con su tiempo restante, sobre la barra.</figcaption></figure><figure><button type="button"><img src="img/planta.jpg" alt="Las plantas de veneno se distinguen por su forma y brillan para que se vean de lejos." loading="lazy"></button><figcaption>Las plantas de veneno se distinguen por su forma y brillan para que se vean de lejos.</figcaption></figure></div><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Barra de Penumbra, botón Salir, puntos de combo, venenos, misión, plantas y guarida.</li><li>22 sonidos nuevos del Pícaro.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Visto en el juego en PC y en disposición de móvil: la barra cambia al entrar en sigilo y vuelve al salir.</li><li>Aplicar una dosis gasta una de la bolsa y muestra el veneno sobre la barra.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Probar la barra de sigilo en el teléfono y con dos jugadores.</li><li>Iconos definitivos de algunas habilidades.</li></ul></div></div></section></div><section id="t2"><div class="plate"><span class="rivet"></span><h2>Combate y equilibrio</h2><span class="num">reglas</span></div><p>El ataque automático pesaba demasiado en el daño total. Se ha rebajado para que lo importante sean las habilidades y los talentos, y se han compensado las clases con varias tandas de duelos simulados.</p><div class="tbl"><table><thead><tr><th>Clase</th><th>Duelos ganados (última tanda)</th></tr></thead><tbody><tr><td><b>Mago</b></td><td>57 %</td></tr><tr><td><b>Pícaro</b></td><td>53 %</td></tr><tr><td><b>Cazador</b></td><td>46 %</td></tr><tr><td><b>Guerrero</b></td><td>44 %</td></tr></tbody></table></div><p class="mono-note">El automático queda entre el 16 y el 32 % del daño según la clase. Tras esta tanda se aplicó un último ajuste fino que todavía no está medido.</p><ul class="plain"><li><b>Aturdimientos.</b> Un monstruo, un NPC o una mascota aturdidos se quedan quietos de verdad: antes seguían persiguiendo.</li><li><b>Desollar.</b> Se puede desollar en combate y el cadáver desaparece al terminar.</li><li><b>Postura de combate.</b> Con un rival fijado los personajes flexionan más las rodillas, en guardia.</li></ul><div class="gal two"><figure><button type="button"><img src="img/guardia.jpg" alt="Guardia de combate con las rodillas flexionadas." loading="lazy"></button><figcaption>Guardia de combate con las rodillas flexionadas.</figcaption></figure><figure><button type="button"><img src="img/montura.jpg" alt="Invocar la montura: se guarda el arma y se frotan las manos." loading="lazy"></button><figcaption>Invocar la montura: se guarda el arma y se frotan las manos.</figcaption></figure></div><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Ataque automático rebajado y habilidades compensadas en las cuatro clases.</li><li>Aturdimientos que inmovilizan, desollar en combate, postura de guardia.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Seis tandas de duelos simulados entre todos los caminos.</li><li>Visto en el juego: un monstruo que persigue se detiene al ser aturdido.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Medir el último ajuste fino.</li><li>Los talentos aún no se han tocado en esta nivelación.</li></ul></div></div></section><section id="t3"><div class="plate"><span class="rivet"></span><h2>Botín y equipo</h2><span class="num">como en los clásicos</span></div><ul class="plain"><li><b>Botín al azar.</b> Los monstruos y cofres del mundo sueltan piezas de cualquier tipo, no solo las de la clase de quien los abre. Las misiones siguen recompensando con equipo de la clase.</li><li><b>Quién puede llevar qué.</b> Desaparece la línea «Clase» de las fichas. Manda el tipo de armadura: el Guerrero puede con todo; el Cazador con mallas, cuero y tela; el Pícaro con cuero y tela; el Mago solo con tela. Abalorios, capas, conjuntos y piezas naranjas son para cualquiera, y las armas van por tipo.</li><li><b>Regalos de inicio.</b> El equipo, la mochila y las dosis que se dan al crear un personaje no se pueden vender a los vendedores.</li><li><b>Iconos propios.</b> Dagas, piezas de cuero, bolsas por tamaño, recetas, objetos de misión, venenos, plantas y varios materiales antiguos estrenan icono; ya no queda ningún objeto con icono prestado.</li></ul><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Botín del mundo al azar, reglas de equipo por tipo de armadura, regalos no vendibles e iconos.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Pruebas automáticas de las reglas de equipo y de venta.</li><li>Auditoría de iconos: ningún objeto sin icono propio.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Ver en partida la variedad del botín y los mensajes al intentar equipar algo no permitido.</li></ul></div></div></section><section id="t4"><div class="plate"><span class="rivet"></span><h2>El mundo</h2><span class="num">césped, árboles y casas</span></div><p>El suelo era demasiado plano. Ahora la pradera tiene verdes variados con florecillas, hierba alta en parches que se mece con el viento, tréboles, setas y piedrecillas a los pies, y la hierba se aparta cuando pasa un personaje o una montura.</p><div class="gal two"><figure><button type="button"><img src="img/cesped.jpg" alt="Hierba alta en parches junto a la muralla, con el suelo nuevo de la pradera." loading="lazy"></button><figcaption>Hierba alta en parches junto a la muralla, con el suelo nuevo de la pradera.</figcaption></figure><figure><button type="button"><img src="img/arbol.jpg" alt="Árboles, pinos y plantas con textura de hoja y corteza." loading="lazy"></button><figcaption>Árboles, pinos y plantas con textura de hoja y corteza.</figcaption></figure></div><ul class="plain"><li><b>Escaleras a ras de suelo.</b> Todas las casas y torres de la ciudad y del barrio se han asentado para que su primer peldaño toque el suelo: se sube andando, sin saltar. Se revisaron los doce edificios uno a uno.</li><li><b>Entradas despejadas.</b> Las peñas y matorrales sueltos ya no caen delante de puertas y escaleras.</li><li><b>Torres sin andamios.</b> Se quitaron las escaleras de madera exteriores de las torres: se sube por dentro.</li><li><b>Pantallas de carga.</b> Ocho ilustraciones de Ellandor con un consejo de juego mientras carga el mundo.</li></ul><div class="gal two"><figure><button type="button"><img src="img/casa.jpg" alt="Una casa del barrio con su escalera hasta el suelo." loading="lazy"></button><figcaption>Una casa del barrio con su escalera hasta el suelo.</figcaption></figure><figure><button type="button"><img src="img/guarida.jpg" alt="La guarida de pícaros, también a pie de calle." loading="lazy"></button><figcaption>La guarida de pícaros, también a pie de calle.</figcaption></figure></div><div class="gal two"><figure><button type="button"><img src="img/carga.jpg" alt="Una de las ocho pantallas de carga." loading="lazy"></button><figcaption>Una de las ocho pantallas de carga.</figcaption></figure></div><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Suelo variado, hierba con viento, detalle a los pies y hierba que reacciona.</li><li>Escaleras de los doce edificios, texturas del bioma y pantallas de carga.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Auditoría de escaleras: dieciséis entradas a un escalón del suelo, ninguna al aire ni enterrada.</li><li>Hierba vista en el juego en PC.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Medir el coste de la hierba en el teléfono: en la calidad más baja va apagada.</li><li>Las torres han quedado más bajas al asentarlas.</li></ul></div></div></section><section id="t5"><div class="plate"><span class="rivet"></span><h2>Interfaz</h2><span class="num">ventanas y avisos</span></div><div class="gal two"><figure><button type="button"><img src="img/talentos.jpg" alt="Una ventana abierta manda: el resto de la interfaz queda por debajo." loading="lazy"></button><figcaption>Una ventana abierta manda: el resto de la interfaz queda por debajo.</figcaption></figure></div><ul class="plain"><li><b>Las ventanas tienen prioridad.</b> Con una ventana abierta (talentos, bolsa, personaje…) ya no se le pone nada encima, salvo lo que de verdad no puede esperar: invitaciones a grupo, peticiones de comercio, un hechizo nuevo, el aviso de muerte y el de reinicio de mazmorra.</li><li><b>Historial del personaje.</b> En la lista de personajes, el equipo se muestra ordenado igual que en la ventana de personaje, junto al tiempo jugado.</li></ul><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Capas de la interfaz y orden del historial.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Visto en el juego: la ventana de talentos tapa el resto.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Probar un aviso crítico real encima de una ventana y revisar el historial con una cuenta.</li></ul></div></div></section><section id="t6"><div class="plate"><span class="rivet"></span><h2>Sonido</h2><span class="num">141 voces de criaturas</span></div><p>Los zorros sonaban como un golpe contra armadura. Ahora cada familia de criaturas tiene sus propios sonidos de ataque, de recibir daño, de morir y de entrar en combate: bestias, rapaces, goblins, orcos, gigantes, esqueletos, zombis, espectros, demonios, gárgolas, brujas y cultistas, entre otras.</p><p>Además se hizo una revisión completa de la coherencia del sonido de combate, con duelos simulados y registro de cada sonido que suena:</p><div class="summary"><div><b>141</b><span>sonidos nuevos de criaturas</span></div><div><b>33</b><span>sonidos nuevos de habilidades</span></div><div><b>51 → 22</b><span>incoherencias detectadas</span></div><div><b>11 → 1</b><span>de ellas, graves</span></div></div><ul class="plain"><li><b>Golpes evitados.</b> Un golpe esquivado, parado o bloqueado ya no suena como si hubiera acertado.</li><li><b>Una sola voz.</b> Cada personaje tiene una única voz: la muerte manda sobre el dolor y el dolor sobre la frase de lanzar; ya no se pisan.</li><li><b>Sin quejidos por veneno.</b> El daño periódico no hace gritar al personaje en cada tic.</li><li><b>Sin amontonar.</b> El mismo sonido no se dispara varias veces a la vez y los volúmenes están igualados.</li></ul><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Sonidos de criaturas y de habilidades, y arreglos de coherencia.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Dos simulaciones completas de catorce escenarios, antes y después.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Escuchar jugando: el timbre no lo mide una simulación.</li><li>Quedan objetos de equipo sin sonido propio.</li></ul></div></div></section><section id="t7"><div class="plate"><span class="rivet"></span><h2>Cazador: águilas y establo</h2><span class="num">mascotas</span></div><ul class="plain"><li><b>Águila salvaje.</b> Ahora vuela, se posa y baja a pelear por su cuenta, también en el servidor en línea. Antes no llegaba a posarse y domarla fallaba siempre.</li><li><b>Silbato del establo.</b> Una habilidad nueva del Cazador abre el establo a distancia durante un minuto para cambiar de mascota, con cinco minutos de espera y solo fuera de combate.</li><li><b>Más sitio.</b> El establo pasa a tener cuatro huecos.</li></ul><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Comportamiento del águila, silbato y huecos del establo.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Visto en el juego: el águila alterna entre posarse y volar.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Domar un águila y usar el silbato en una partida real.</li></ul></div></div></section></div>
+<a class="top" href="#">↑ arriba</a>
+<div id="lb" hidden><div class="scroller"><img alt=""></div><p></p><div class="bar"><button id="lbz">Zoom</button><button id="lbc">Cerrar</button></div></div>
+<script>
+const lb=document.getElementById('lb'),li=lb.querySelector('img'),lp=lb.querySelector('p');
+document.querySelectorAll('figure button').forEach(function(b){b.addEventListener('click',function(){var i=b.querySelector('img');li.src=i.src;lp.textContent=i.alt;lb.classList.remove('zoom');lb.hidden=false;});});
+document.getElementById('lbc').onclick=function(){lb.hidden=true;};
+document.getElementById('lbz').onclick=function(){lb.classList.toggle('zoom');};
+document.addEventListener('keydown',function(k){if(k.key==='Escape')lb.hidden=true;});
+</script>
+
+<div class="fh-foot"><div class="fh-in">
+  <b>FORJAZ</b>
+  <p>Juego en desarrollo. Las capturas y textos son del propio proyecto.<br><a href="/avances/">← Todos los avances</a> · <a href="/">Inicio</a></p>
+</div></div>
+<script src="/assets/js/site.js" defer></script>
+</body></html>

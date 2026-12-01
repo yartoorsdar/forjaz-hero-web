@@ -55,22 +55,22 @@
   "redirects": [
     {
       "source": "/descargar/android",
-      "destination": "https://github.com/yartoorsdar/forjaz-hero-web/releases/download/apk-build11/Forjaz_build11.apk",
+      "destination": "https://github.com/yartoorsdar/forjaz-hero-web/releases/download/apk-build12/Forjaz_build12.apk",
       "permanent": false
     },
     {
       "source": "/descargar/windows",
-      "destination": "https://github.com/yartoorsdar/forjaz-hero-web/releases/download/pc-build11/Forjaz_build11_Windows.zip",
+      "destination": "https://github.com/yartoorsdar/forjaz-hero-web/releases/download/pc-build12/Forjaz_build12_Windows.zip",
       "permanent": false
     },
     {
       "source": "/descargar/windows/",
-      "destination": "https://github.com/yartoorsdar/forjaz-hero-web/releases/download/pc-build11/Forjaz_build11_Windows.zip",
+      "destination": "https://github.com/yartoorsdar/forjaz-hero-web/releases/download/pc-build12/Forjaz_build12_Windows.zip",
       "permanent": false
     },
     {
       "source": "/descargar/android/",
-      "destination": "https://github.com/yartoorsdar/forjaz-hero-web/releases/download/apk-build11/Forjaz_build11.apk",
+      "destination": "https://github.com/yartoorsdar/forjaz-hero-web/releases/download/apk-build12/Forjaz_build12.apk",
       "permanent": false
     }
   ]

@@ -108,5 +108,16 @@
     "summary": "Durante una noche sin nadie delante se arreglaron los 45 reportes capturados jugando (controles, interfaz, ciudad, castillo, animaciones y texturas) y se añadió el Pícaro, la cuarta clase. Todo llegará en el próximo build, aún sin publicar.",
     "cover": "img/picaro.jpg",
     "chips": []
+  },
+  {
+    "slug": "tarde-30",
+    "short": "Build 12",
+    "title": "Build 12: sigilo, venenos, césped vivo y sonido",
+    "date": "30 nov 2026",
+    "order": "2026-11-30T18",
+    "status": "cerrado",
+    "summary": "El Pícaro estrena barra de sigilo y venenos, el ataque automático pesa menos, el mundo gana hierba y escaleras a ras de suelo, y cada criatura suena a lo que es.",
+    "cover": "img/arbol.jpg",
+    "chips": []
   }
 ]
