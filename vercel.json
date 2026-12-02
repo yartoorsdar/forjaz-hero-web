@@ -55,7 +55,7 @@
   "redirects": [
     {
       "source": "/descargar/android",
-      "destination": "https://github.com/yartoorsdar/forjaz-web/releases/download/apk-build14/Forjaz_build14.apk",
+      "destination": "https://github.com/yartoorsdar/forjaz-web/releases/download/apk-build15/Forjaz_build15.apk",
       "permanent": false
     },
     {
@@ -70,7 +70,7 @@
     },
     {
       "source": "/descargar/android/",
-      "destination": "https://github.com/yartoorsdar/forjaz-web/releases/download/apk-build14/Forjaz_build14.apk",
+      "destination": "https://github.com/yartoorsdar/forjaz-web/releases/download/apk-build15/Forjaz_build15.apk",
       "permanent": false
     }
   ]
