@@ -185,5 +185,16 @@
     "summary": "Dos clases nuevas, Brujo y Druida, con sus demonios y sus formas; nivel 25, golpes nuevos para el Guerrero, tres comienzos y más de 150 misiones. Además, roca, plantas y monturas renovadas.",
     "cover": "img/baile.jpg",
     "chips": []
+  },
+  {
+    "slug": "tarde-03",
+    "short": "Tarde del 3",
+    "title": "Primeros pasos más claros y un chat más seguro",
+    "date": "3-dic-2026",
+    "order": "2026-12-03T24",
+    "status": "cerrado",
+    "summary": "Una ronda de arreglos para quien empieza: crear personaje, misiones, avisos y barras. Además llegan el bloqueo y la denuncia de jugadores, las normas y el borrado de cuenta. Todo sale con la próxima versión.",
+    "cover": "img/aviso.jpg",
+    "chips": []
   }
 ]
