@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Volar a la cumbre: grifos, dragones y un bosque más vivo · Forjaz</title>
+<meta name="description" content="Rutas de vuelo entre el pueblo y la cumbre a lomos de un grifo o un dragón, animales rehechos, árboles nuevos con ramas y hojas, misiones del palacio, una cripta escondida con su baile, daño por caída y arreglos de montura y objetivo.">
+<meta name="theme-color" content="#110e0b">
+<link rel="icon" href="/assets/img/icon-192.png?v=2" type="image/png">
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/site.css?v=5">
+<style>
+/* Diseño: libro de forja oscuro. Una columna de lectura, cabeceras de sección como placas de hierro con remache, estado por color de brasa. */
+:root{
+  color-scheme: dark;
+  --bg:#110f0d; --panel:#1b1814; --panel-2:#231f1a; --line:#3a3128; --fg:#e9e1d4; --muted:#a99c89;
+  --gold:#d6a64f; --ember:#e0662c; --ok:#6fbf73; --verif:#6aa7d8; --pend:#e3b341; --curso:#e0662c;
+  --display:"Cinzel", "Trajan Pro", Georgia, serif;
+  --body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", Consolas, monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 48px}
+.wrap{max-width:900px;margin:0 auto}
+a{color:var(--gold)}
+code,.mono{font-family:var(--mono);font-size:.82em;background:var(--panel-2);border:1px solid var(--line);border-radius:4px;padding:0 .3em;overflow-wrap:anywhere}
+header.hero{margin-top:calc(-1 * env(safe-area-inset-top, 0px));padding-top:calc(env(safe-area-inset-top, 0px) + 2.2rem);padding-bottom:1.6rem;
+  background:radial-gradient(120% 80% at 50% 0%, #3a1f10 0%, var(--bg) 70%);margin-left:calc(-1 * max(16px, env(safe-area-inset-left, 0px)));margin-right:calc(-1 * max(16px, env(safe-area-inset-right, 0px)))}
+header.hero .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ember)}
+h1{font-family:var(--display);font-size:clamp(1.8rem,6vw,2.8rem);line-height:1.15;margin:.3rem 0 .6rem;color:var(--gold);text-wrap:balance}
+h2{font-family:var(--display);font-size:1.35rem;line-height:1.25;margin:0;color:var(--gold);text-wrap:balance}
+h3{font-family:var(--display);font-size:1.05rem;color:var(--fg);margin:1.4rem 0 .4rem;letter-spacing:.02em}
+p{margin:.5rem 0}
+.lead{color:var(--muted);max-width:65ch}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:1.2rem}
+.summary div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.7rem .8rem}
+.summary b{display:block;font-family:var(--display);font-size:1.3rem;color:var(--fg)}
+.summary span{font-size:.85rem;color:var(--muted)}
+nav.toc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem;margin:1.4rem 0}
+nav.toc h2{font-size:1rem;margin-bottom:.5rem}
+nav.toc ol{margin:0;padding-left:1.4rem;columns:2 260px;column-gap:1.6rem}
+nav.toc li{break-inside:avoid;margin:.15rem 0}
+nav.toc a{text-decoration:none;color:var(--fg)}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--gold);text-decoration:underline}
+.tag{display:inline-block;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;padding:1px 6px;border-radius:3px;margin-left:.35rem;vertical-align:2px;border:1px solid currentColor}
+.t-ok{color:var(--ok)} .t-ver{color:var(--verif)} .t-pend{color:var(--pend)} .t-curso{color:var(--curso)}
+section{margin-top:2.6rem;scroll-margin-top:12px}
+.plate{display:flex;align-items:center;gap:.7rem;padding:.65rem .9rem;background:linear-gradient(180deg,#2a241d,#1d1915);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:4px}
+.plate .rivet{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f2d18c,#7a5a24);flex:none}
+.plate .num{font-family:var(--mono);color:var(--muted);font-size:.8rem;margin-left:auto}
+.estado{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:1rem 0}
+.estado>div{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:6px;padding:.6rem .85rem;min-width:0}
+.estado h4{margin:0 0 .3rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.estado ul{margin:0;padding-left:1.1rem;font-size:.95rem}
+.estado li{margin:.2rem 0}
+.c-ok{--c:var(--ok)} .c-ver{--c:var(--verif)} .c-pend{--c:var(--pend)} .c-curso{--c:var(--curso)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:.8rem 0}
+.gal.wide{grid-template-columns:1fr}
+.gal.two{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;min-width:0}
+figure button{all:unset;display:block;cursor:zoom-in;width:100%}
+figure button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+figure img{display:block;width:100%;height:auto;max-width:100%}
+figcaption{font-size:.84rem;color:var(--muted);padding:.45rem .6rem;line-height:1.4}
+.tbl{overflow-x:auto;margin:.8rem 0;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:520px}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--panel-2);font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hueco{border:1px dashed var(--ember);border-radius:6px;padding:.8rem 1rem;color:var(--muted);background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(224,102,44,.05) 10px 20px);margin:.8rem 0}
+.hueco b{color:var(--ember)}
+.note{border-left:3px solid var(--verif);background:var(--panel);padding:.6rem .9rem;border-radius:0 6px 6px 0;margin:.8rem 0;font-size:.95rem}
+ul.plain{padding-left:1.1rem}
+.top{position:fixed;right:calc(14px + env(safe-area-inset-right, 0px));bottom:calc(14px + env(safe-area-inset-bottom, 0px));background:var(--panel-2);color:var(--gold);border:1px solid var(--gold);border-radius:20px;padding:.4rem .8rem;font-family:var(--mono);font-size:.75rem;text-decoration:none;z-index:5}
+#lb{position:fixed;inset:0;background:rgba(6,5,4,.94);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:calc(12px + env(safe-area-inset-top, 0px)) calc(8px + env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) calc(8px + env(safe-area-inset-left, 0px))}
+#lb .scroller{overflow:auto;max-width:100%;max-height:calc(100% - 3.5rem);touch-action:pinch-zoom pan-x pan-y}
+#lb img{display:block;max-width:100%;height:auto}
+#lb.zoom img{max-width:none;width:200%}
+#lb p{color:var(--fg);font-size:.9rem;margin:.6rem 0 0;text-align:center;max-width:70ch}
+#lb .bar{display:flex;gap:8px;margin-top:.5rem}
+#lb button{background:var(--panel-2);color:var(--gold);border:1px solid var(--gold);border-radius:4px;padding:.35rem .8rem;font:inherit;font-size:.85rem;cursor:pointer}
+.star .plate{border-left-color:var(--ember);background:linear-gradient(180deg,#3a2112,#1d1915)}
+.star{border:1px solid #5a3420;border-radius:8px;padding:12px;background:#16120e}
+.kicker{margin:.6rem 0}
+nav.toc li.hot{column-span:all;margin-bottom:.4rem}
+nav.toc li.hot a{color:var(--ember);font-weight:700}
+.mono-note{color:var(--muted);font-size:.85rem}
+.banner{background:#2a1a0f;border:1px solid var(--ember);border-radius:6px;padding:.7rem .9rem;margin:.4rem 0 .8rem;max-width:70ch}
+footer{margin-top:3rem;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:1rem}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+.barra{height:10px;background:var(--panel-2);border:1px solid var(--line);border-radius:5px;overflow:hidden;margin:.8rem 0}
+.barra>div{height:100%;width:0;background:linear-gradient(90deg,var(--ember),var(--gold))}
+td.dur{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+</style>
+<style>
+.fh-nav{margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)))}
+.fh-nav .fh-in,.fh-foot .fh-in{max-width:1120px;margin:0 auto;padding:0 18px}
+.fh-nav .fh-in{display:flex;align-items:center;gap:14px;height:100%}
+.fh-foot{margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));margin-top:3rem}
+body{background-image:none}
+[hidden]:not([hidden=until-found i]){display:none!important}
+img{max-width:100%}
+</style>
+</head><body>
+<div class="fh-nav"><div class="fh-in">
+  <a class="fh-brand" href="/"><img src="/assets/img/icon-192.png?v=2" alt="" width="38" height="38"><span>Forjaz</span></a>
+  <button class="fh-burger" aria-expanded="false" aria-controls="menu">MENÚ</button>
+  <nav class="fh-links" id="menu" aria-label="Principal">
+    <a href="/#juego">El juego</a><a href="/clases/">Clases</a><a href="/#mundo">Mundo</a><a href="/#arena">Arena</a><a href="/#oficios">Oficios y comercio</a><a href="/#descargar">Descargar</a><a href="/#galeria">Galería</a><a href="/avances/" aria-current="page">Avances</a><a href="/changelog/">Changelog</a>
+  </nav>
+</div></div>
+
+
+
+
+<header class="hero"><div class="wrap"><div class="eyebrow">Forjaz · informe de la sesión · 3-dic-2026, madrugada</div><h1>Volar a la cumbre: grifos, dragones y un bosque más vivo</h1><div class="banner">Informe anterior: <a href="https://forjaz.app/avances/noche-02/">Noche del 2</a>.</div><p class="lead">Una sesión larga de mejoras pedidas jugando: rutas de vuelo con grifo y dragón, animales del bosque rehechos, árboles con ramas de verdad, misiones y líderes en el palacio de la cumbre, una cripta con baile oculto, daño por caída y un puñado de arreglos de monturas, objetivo y mochila.</p><div class="summary"><div><b>20 / 23</b><span>peticiones resueltas</span></div><div><b>2</b><span>monturas voladoras</span></div><div><b>6 + 5</b><span>animales y árboles nuevos</span></div><div><b>8</b><span>misiones nuevas</span></div></div></div></header><div class="wrap"><nav class="toc" aria-label="Índice"><h2>Índice</h2><ol><li><a href="#t1">Rutas de vuelo: grifo y dragón</a> <span class="tag t-ver">verificado</span></li><li><a href="#t2">Animales del bosque, rehechos</a> <span class="tag t-ver">verificado</span></li><li><a href="#t3">Árboles con ramas de verdad</a> <span class="tag t-ok">hecho</span></li><li><a href="#t4">El palacio de la cumbre cobra vida</a> <span class="tag t-ver">verificado</span></li><li><a href="#t5">Una cripta escondida y un baile nuevo</a> <span class="tag t-ver">verificado</span></li><li><a href="#t6">Caídas, barandas y caminos</a> <span class="tag t-ver">verificado</span></li><li><a href="#t7">Monturas, objetivo y mochila</a> <span class="tag t-ver">verificado</span></li></ol></nav>
+<section id="t1"><div class="plate"><span class="rivet"></span><h2>Rutas de vuelo: grifo y dragón</h2><span class="num">mundo</span></div><p>Ya se puede volar entre la entrada de Ellandor y el palacio de la cumbre. Cada facción tiene su halconero en los dos extremos y su propia montura: los Shields vuelan en <b>grifo blanco</b> y los Hammers en <b>dragón rojo</b>. El viaje cuesta 5 de plata, no se puede pedir en combate y antes hay que haber visitado al halconero del destino. Las dos monturas se rehicieron a mitad de sesión: ahora apoyan sus cuatro patas en el suelo, pliegan las alas al posarse, aletean, planean y se inclinan en las curvas, y el jinete va sentado en la silla durante todo el vuelo.</p><div class="gal"><figure><img src="img/grifo_vuelo.jpg" alt="Jinete volando sobre un grifo blanco por encima del bosque." loading="lazy"><figcaption>El grifo de los Shields, a medio camino de la cumbre.</figcaption></figure><figure><img src="img/dragon_vuelo.jpg" alt="Jinete sobre un dragón rojo en vuelo." loading="lazy"><figcaption>El dragón de los Hammers sobre el río.</figcaption></figure><figure><img src="img/grifo_posado.jpg" alt="Grifo blanco posado junto a su halconera en la explanada." loading="lazy"><figcaption>Posado en la cumbre junto a su halconera.</figcaption></figure><figure><img src="img/dragon_posado.jpg" alt="Dragón rojo de cuatro patas posado en la cumbre." loading="lazy"><figcaption>El dragón, con las alas plegadas.</figcaption></figure><figure><img src="img/grifo_aterriza.jpg" alt="Grifo aterrizando con las patas por delante." loading="lazy"><figcaption>Aterrizaje: patas por delante.</figcaption></figure></div><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Dos rutas (una por facción) con cuatro halconeros.</li><li>Monturas nuevas de cuatro patas con animación propia.</li><li>Icono de halconero en el mapa.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Un vuelo completo con cada montura: unos 21 segundos, cobro correcto y aterrizaje sin daño.</li><li>En el aire no se puede andar ni lanzar hechizos.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>La montura desaparece nada más tocar suelo: falta verla plegar las alas.</li><li>Llegará con la próxima versión.</li></ul></div></div></section>
+
+<section id="t2"><div class="plate"><span class="rivet"></span><h2>Animales del bosque, rehechos</h2><span class="num">criaturas</span></div><p>El jabalí, el oso, el tigre, el águila, la quimera y el mono de la Polimorfia tenían modelos muy toscos. Se han rehecho los seis conservando su esqueleto, así que andan, atacan y mueren igual que antes, pero con mucho mejor aspecto.</p><div class="gal"><figure><img src="img/jabali.jpg" alt="Jabalí nuevo mirando a cámara en el prado." loading="lazy"><figcaption>Jabalí.</figcaption></figure><figure><img src="img/oso.jpg" alt="Oso pardo nuevo de lado." loading="lazy"><figcaption>Oso pardo.</figcaption></figure><figure><img src="img/aguila.jpg" alt="Águila posada en el suelo del bosque." loading="lazy"><figcaption>Águila salvaje.</figcaption></figure><figure><img src="img/mono.jpg" alt="Mono de la Polimorfia." loading="lazy"><figcaption>El mono de la Polimorfia.</figcaption></figure></div><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Seis animales con modelo nuevo.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Vistos en partida vivos, atacando y muertos.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Medir su coste en teléfonos.</li><li>Llegará con la próxima versión.</li></ul></div></div></section>
+
+<section id="t3"><div class="plate"><span class="rivet"></span><h2>Árboles con ramas de verdad</h2><span class="num">mundo</span></div><p>Los pinos y los árboles de la pradera eran conos verdes apilados sobre un palo. Ahora hay cinco árboles propios (tres coníferas y dos de hoja ancha) con tronco que se estrecha, raíces, ramas a la vista y manojos de hojas, y se mecen con el viento. Los árboles gigantes del bosque de inicio estrenan además hojas de cuatro colores y corteza con relieve.</p><div class="gal two"><figure><img src="img/arboles.jpg" alt="Fila de árboles nuevos junto a un pino antiguo en forma de cono." loading="lazy"><figcaption>Los cinco árboles nuevos; en un extremo, el pino de cono de antes.</figcaption></figure><figure><img src="img/arboles_mundo.jpg" alt="Arboleda de robles y pinos nuevos en la pradera." loading="lazy"><figcaption>Ya plantados en la pradera, donde antes había árboles de cono.</figcaption></figure><figure><img src="img/hojas.jpg" alt="Copa de un árbol gigante con hojas verdes y doradas." loading="lazy"><figcaption>Hojas nuevas en los árboles gigantes.</figcaption></figure></div><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Cinco árboles propios, ligeros para móvil, con versión simplificada para la distancia.</li><li>Hojas, corteza, palmeras, plantas y vetas de mineral con textura.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Árboles comprobados de cerca, a contraluz y de lejos.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Medirlos en teléfonos.</li><li>Dos rocas de la cumbre siguen con su textura antigua: la nueva quedaba peor.</li></ul></div></div></section>
+
+<section id="t4"><div class="plate"><span class="rivet"></span><h2>El palacio de la cumbre cobra vida</h2><span class="num">contenido</span></div><p>El palacio ya tiene su propia cadena de siete misiones para niveles 18 a 20, con más experiencia y equipo azul, y los líderes de las dos facciones esperan en la explanada bajo sus estandartes. La intendente de la arena abre ahora su tienda en la sección que tu nivel puede comprar y explica cuándo se desbloquean las demás. Dentro del salón del trono no se monta ni se reta a duelo.</p><div class="gal"><figure><img src="img/edrin.jpg" alt="Líder de los Shields con armadura junto a estandartes azules." loading="lazy"><figcaption>Edrin, de los Shields.</figcaption></figure><figure><img src="img/vorka.jpg" alt="Líder de los Hammers junto a estandartes rojos." loading="lazy"><figcaption>Vorka, de los Hammers.</figcaption></figure><figure><img src="img/cumbre.jpg" alt="Camino empedrado que sube a la cumbre con barandas y guardias." loading="lazy"><figcaption>El camino de la cumbre.</figcaption></figure></div><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Siete misiones nuevas y dos líderes de facción.</li><li>Tienda de arena que siempre enseña algo que puedes comprar.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Tienda probada con un personaje de nivel 13.</li><li>Entrar montado al salón desmonta.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Llegará con la próxima versión.</li></ul></div></div></section>
+
+<section id="t5"><div class="plate"><span class="rivet"></span><h2>Una cripta escondida y un baile nuevo</h2><span class="num">contenido</span></div><p>En la cumbre hay ahora una cripta apartada. Un juglar de la explanada encarga encontrarla: quien se acerca a la tumba del Rey del Paso Lunar acaba bailando, y al volver con el juglar se queda con el gesto «Paso lunar» para siempre.</p><div class="gal wide"><figure><img src="img/cripta.jpg" alt="Interior de la cripta con la tumba y una placa." loading="lazy"><figcaption>La tumba, dentro de la cripta.</figcaption></figure></div><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Misión nueva, cripta y gesto desbloqueable.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Misión completada de principio a fin en partida.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Llegará con la próxima versión.</li></ul></div></div></section>
+
+<section id="t6"><div class="plate"><span class="rivet"></span><h2>Caídas, barandas y caminos</h2><span class="num">combate y mundo</span></div><p>Caer desde muy alto ya hace daño, con las distancias clásicas del género; los Pícaros reciben la mitad. A cambio, la cumbre ha perdido sus muros invisibles: las barandas se saltan y de la calzada se pasa a la hierba sin chocar con nada. Solo queda protegido lo que sería una caída sin salida.</p><div class="gal"></div><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Daño por caída (agua profunda, vuelos y teletransportes no cuentan).</li><li>Barandas bajas en lugar de muros invisibles.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Caídas de 20 y 35 metros medidas con varias clases.</li><li>Salto de baranda probado a pie.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Probar el salto de baranda montado.</li><li>Llegará con la próxima versión.</li></ul></div></div></section>
+
+<section id="t7"><div class="plate"><span class="rivet"></span><h2>Monturas, objetivo y mochila</h2><span class="num">jugabilidad</span></div><p>Varios arreglos de las cosas que se notan a cada minuto: el jinete del lobo va mejor sentado y ya no se hunde en cuestas; saquear no hace girar al personaje; la ayuda de objetivo solo mantiene enfocado al enemigo que tú eliges (apagada en PC, encendida en móvil); los nombres de los personajes del mundo ya no se ven a través de los muros; y la primera mochila es permanente, así que nadie puede quedarse sin bolsa.</p><div class="gal wide"><figure><img src="img/lobo.jpg" alt="Jinete sobre un lobo subiendo una cuesta empedrada." loading="lazy"><figcaption>Cuesta arriba, bien sentado.</figcaption></figure></div><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Cinco arreglos de jugabilidad.</li><li>Cristales del claro de inicio movidos a una zona de más nivel y tres manadas más de jabalíes para la misión de la montura.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Cuesta arriba con el lobo, nombres tras un muro y saqueo sin giro, probados en partida.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Llegará con la próxima versión.</li></ul></div></div></section>
+
+</div>
+
+<a class="top" href="#">↑ arriba</a>
+
+<div class="fh-foot"><div class="fh-in">
+  <b>FORJAZ</b>
+  <p>Juego en desarrollo. Las capturas y textos son del propio proyecto.<br><a href="/avances/">← Todos los avances</a> · <a href="/">Inicio</a></p>
+</div></div>
+<script src="/assets/js/site.js" defer></script>
+</body></html>

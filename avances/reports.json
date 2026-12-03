@@ -163,5 +163,16 @@
     "summary": "El palacio de la cumbre sin montañas encima, ventanas que ya no llevan al vacío, un portal a su altura en el Ala de las Leyendas, la barra de sigilo del Pícaro desde el primer nivel y emblemas de clase más grandes.",
     "cover": "img/a76.jpg",
     "chips": []
+  },
+  {
+    "slug": "madrugada-03",
+    "short": "Madrugada del 3",
+    "title": "Volar a la cumbre: grifos, dragones y un bosque más vivo",
+    "date": "3-dic-2026",
+    "order": "2026-12-03T05",
+    "status": "cerrado",
+    "summary": "Rutas de vuelo entre el pueblo y la cumbre a lomos de un grifo o un dragón, animales rehechos, árboles nuevos con ramas y hojas, misiones del palacio, una cripta escondida con su baile, daño por caída y arreglos de montura y objetivo.",
+    "cover": "img/aguila.jpg",
+    "chips": []
   }
 ]
