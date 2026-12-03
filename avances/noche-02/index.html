@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La cumbre de Ellandor, despejada: ocho arreglos en el palacio y el creador · Forjaz</title>
+<meta name="description" content="El palacio de la cumbre sin montañas encima, ventanas que ya no llevan al vacío, un portal a su altura en el Ala de las Leyendas, la barra de sigilo del Pícaro desde el primer nivel y emblemas de clase más grandes.">
+<meta name="theme-color" content="#110e0b">
+<link rel="icon" href="/assets/img/icon-192.png?v=2" type="image/png">
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/site.css?v=5">
+<style>
+/* Diseño: libro de forja oscuro. Una columna de lectura, cabeceras de sección como placas de hierro con remache, estado por color de brasa. */
+:root{
+  color-scheme: dark;
+  --bg:#110f0d; --panel:#1b1814; --panel-2:#231f1a; --line:#3a3128; --fg:#e9e1d4; --muted:#a99c89;
+  --gold:#d6a64f; --ember:#e0662c; --ok:#6fbf73; --verif:#6aa7d8; --pend:#e3b341; --curso:#e0662c;
+  --display:"Cinzel", "Trajan Pro", Georgia, serif;
+  --body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", Consolas, monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 48px}
+.wrap{max-width:900px;margin:0 auto}
+a{color:var(--gold)}
+code,.mono{font-family:var(--mono);font-size:.82em;background:var(--panel-2);border:1px solid var(--line);border-radius:4px;padding:0 .3em;overflow-wrap:anywhere}
+header.hero{margin-top:calc(-1 * env(safe-area-inset-top, 0px));padding-top:calc(env(safe-area-inset-top, 0px) + 2.2rem);padding-bottom:1.6rem;
+  background:radial-gradient(120% 80% at 50% 0%, #3a1f10 0%, var(--bg) 70%);margin-left:calc(-1 * max(16px, env(safe-area-inset-left, 0px)));margin-right:calc(-1 * max(16px, env(safe-area-inset-right, 0px)))}
+header.hero .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ember)}
+h1{font-family:var(--display);font-size:clamp(1.8rem,6vw,2.8rem);line-height:1.15;margin:.3rem 0 .6rem;color:var(--gold);text-wrap:balance}
+h2{font-family:var(--display);font-size:1.35rem;line-height:1.25;margin:0;color:var(--gold);text-wrap:balance}
+h3{font-family:var(--display);font-size:1.05rem;color:var(--fg);margin:1.4rem 0 .4rem;letter-spacing:.02em}
+p{margin:.5rem 0}
+.lead{color:var(--muted);max-width:65ch}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:1.2rem}
+.summary div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.7rem .8rem}
+.summary b{display:block;font-family:var(--display);font-size:1.3rem;color:var(--fg)}
+.summary span{font-size:.85rem;color:var(--muted)}
+nav.toc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem;margin:1.4rem 0}
+nav.toc h2{font-size:1rem;margin-bottom:.5rem}
+nav.toc ol{margin:0;padding-left:1.4rem;columns:2 260px;column-gap:1.6rem}
+nav.toc li{break-inside:avoid;margin:.15rem 0}
+nav.toc a{text-decoration:none;color:var(--fg)}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--gold);text-decoration:underline}
+.tag{display:inline-block;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;padding:1px 6px;border-radius:3px;margin-left:.35rem;vertical-align:2px;border:1px solid currentColor}
+.t-ok{color:var(--ok)} .t-ver{color:var(--verif)} .t-pend{color:var(--pend)} .t-curso{color:var(--curso)}
+section{margin-top:2.6rem;scroll-margin-top:12px}
+.plate{display:flex;align-items:center;gap:.7rem;padding:.65rem .9rem;background:linear-gradient(180deg,#2a241d,#1d1915);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:4px}
+.plate .rivet{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f2d18c,#7a5a24);flex:none}
+.plate .num{font-family:var(--mono);color:var(--muted);font-size:.8rem;margin-left:auto}
+.estado{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:1rem 0}
+.estado>div{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:6px;padding:.6rem .85rem;min-width:0}
+.estado h4{margin:0 0 .3rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.estado ul{margin:0;padding-left:1.1rem;font-size:.95rem}
+.estado li{margin:.2rem 0}
+.c-ok{--c:var(--ok)} .c-ver{--c:var(--verif)} .c-pend{--c:var(--pend)} .c-curso{--c:var(--curso)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:.8rem 0}
+.gal.wide{grid-template-columns:1fr}
+.gal.two{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;min-width:0}
+figure button{all:unset;display:block;cursor:zoom-in;width:100%}
+figure button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+figure img{display:block;width:100%;height:auto;max-width:100%}
+figcaption{font-size:.84rem;color:var(--muted);padding:.45rem .6rem;line-height:1.4}
+.tbl{overflow-x:auto;margin:.8rem 0;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:520px}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--panel-2);font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hueco{border:1px dashed var(--ember);border-radius:6px;padding:.8rem 1rem;color:var(--muted);background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(224,102,44,.05) 10px 20px);margin:.8rem 0}
+.hueco b{color:var(--ember)}
+.note{border-left:3px solid var(--verif);background:var(--panel);padding:.6rem .9rem;border-radius:0 6px 6px 0;margin:.8rem 0;font-size:.95rem}
+ul.plain{padding-left:1.1rem}
+.top{position:fixed;right:calc(14px + env(safe-area-inset-right, 0px));bottom:calc(14px + env(safe-area-inset-bottom, 0px));background:var(--panel-2);color:var(--gold);border:1px solid var(--gold);border-radius:20px;padding:.4rem .8rem;font-family:var(--mono);font-size:.75rem;text-decoration:none;z-index:5}
+#lb{position:fixed;inset:0;background:rgba(6,5,4,.94);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:calc(12px + env(safe-area-inset-top, 0px)) calc(8px + env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) calc(8px + env(safe-area-inset-left, 0px))}
+#lb .scroller{overflow:auto;max-width:100%;max-height:calc(100% - 3.5rem);touch-action:pinch-zoom pan-x pan-y}
+#lb img{display:block;max-width:100%;height:auto}
+#lb.zoom img{max-width:none;width:200%}
+#lb p{color:var(--fg);font-size:.9rem;margin:.6rem 0 0;text-align:center;max-width:70ch}
+#lb .bar{display:flex;gap:8px;margin-top:.5rem}
+#lb button{background:var(--panel-2);color:var(--gold);border:1px solid var(--gold);border-radius:4px;padding:.35rem .8rem;font:inherit;font-size:.85rem;cursor:pointer}
+.star .plate{border-left-color:var(--ember);background:linear-gradient(180deg,#3a2112,#1d1915)}
+.star{border:1px solid #5a3420;border-radius:8px;padding:12px;background:#16120e}
+.kicker{margin:.6rem 0}
+nav.toc li.hot{column-span:all;margin-bottom:.4rem}
+nav.toc li.hot a{color:var(--ember);font-weight:700}
+.mono-note{color:var(--muted);font-size:.85rem}
+.banner{background:#2a1a0f;border:1px solid var(--ember);border-radius:6px;padding:.7rem .9rem;margin:.4rem 0 .8rem;max-width:70ch}
+footer{margin-top:3rem;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:1rem}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+.barra{height:10px;background:var(--panel-2);border:1px solid var(--line);border-radius:5px;overflow:hidden;margin:.8rem 0}
+.barra>div{height:100%;width:0;background:linear-gradient(90deg,var(--ember),var(--gold))}
+td.dur{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+</style>
+<style>
+.fh-nav{margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)))}
+.fh-nav .fh-in,.fh-foot .fh-in{max-width:1120px;margin:0 auto;padding:0 18px}
+.fh-nav .fh-in{display:flex;align-items:center;gap:14px;height:100%}
+.fh-foot{margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));margin-top:3rem}
+body{background-image:none}
+[hidden]:not([hidden=until-found i]){display:none!important}
+img{max-width:100%}
+</style>
+</head><body>
+<div class="fh-nav"><div class="fh-in">
+  <a class="fh-brand" href="/"><img src="/assets/img/icon-192.png?v=2" alt="" width="38" height="38"><span>Forjaz</span></a>
+  <button class="fh-burger" aria-expanded="false" aria-controls="menu">MENÚ</button>
+  <nav class="fh-links" id="menu" aria-label="Principal">
+    <a href="/#juego">El juego</a><a href="/clases/">Clases</a><a href="/#mundo">Mundo</a><a href="/#arena">Arena</a><a href="/#oficios">Oficios y comercio</a><a href="/#descargar">Descargar</a><a href="/#galeria">Galería</a><a href="/avances/" aria-current="page">Avances</a><a href="/changelog/">Changelog</a>
+  </nav>
+</div></div>
+
+
+
+
+<header class="hero"><div class="wrap"><div class="eyebrow">Forjaz · informe de la sesión · 2-dic-2026, noche</div><h1>La cumbre de Ellandor, despejada: ocho arreglos en el palacio y el creador</h1><div class="banner">Informe anterior: <a href="https://forjaz.app/avances/tarde-01/">Tarde del 1</a>.</div><p class="lead">Ocho problemas vistos jugando en la cumbre nueva del palacio y en la pantalla de crear personaje, todos corregidos: montañas del fondo que se metían en el palacio, ventanas que dejaban caminar en el aire, una entrada estrecha en los caminos, un portal demasiado pequeño, la barra de sigilo del Pícaro y los emblemas de clase.</p><div class="summary"><div><b>8 / 8</b><span>problemas corregidos</span></div><div><b>1786</b><span>pruebas automáticas en verde</span></div><div><b>2</b><span>reconstrucciones completas del mundo</span></div><div><b>3</b><span>arreglos por probar en partida</span></div></div></div></header><div class="wrap"><nav class="toc" aria-label="Índice"><h2>Índice</h2><ol><li><a href="#t1">El palacio, sin montañas encima</a> <span class="tag t-ver">verificado</span></li><li><a href="#t2">Ventanas que ya no llevan al vacío</a> <span class="tag t-ok">hecho</span></li><li><a href="#t3">Caminos de la cumbre: la entrada, mucho más ancha</a> <span class="tag t-ok">hecho</span></li><li><a href="#t4">Ala de las Leyendas: una entrada a su altura</a> <span class="tag t-ver">verificado</span></li><li><a href="#t5">Pícaro: la barra de sigilo desde el primer nivel</a> <span class="tag t-ok">hecho</span></li><li><a href="#t6">Crear personaje: emblemas de clase más grandes</a> <span class="tag t-ver">verificado</span></li></ol></nav>
+
+<section id="t1"><div class="plate"><span class="rivet"></span><h2>El palacio, sin montañas encima</h2><span class="num">mundo</span></div><p>El palacio élfico se mudó hace poco a una cumbre al norte de la ciudad, y el decorado de montañas del horizonte no se había enterado: una colina caía justo delante de la fachada y atravesaba los pisos altos, y la punta de una montaña asomaba como una peña en mitad del salón del trono. Ahora, al terminar de levantar el palacio, el mundo retira cualquier colina, montaña o pino del fondo que suba por encima de las losas de la cumbre.</p><div class="gal"><figure><img src="img/a79.jpg" alt="Una colina tapando la fachada del palacio." loading="lazy"><figcaption>Antes: la colina tapaba la entrada del palacio.</figcaption></figure><figure><img src="img/v79.jpg" alt="Fachada del palacio despejada vista desde la explanada." loading="lazy"><figcaption>Después: la fachada, despejada desde la explanada.</figcaption></figure><figure><img src="img/a80.jpg" alt="Una peña dentro del salón del trono." loading="lazy"><figcaption>Antes: una peña dentro del salón del trono.</figcaption></figure><figure><img src="img/v80.jpg" alt="Salón del trono sin la peña." loading="lazy"><figcaption>Después: el salón, limpio.</figcaption></figure><figure><img src="img/cumbre.jpg" alt="Vista aérea de la cumbre con el palacio y la explanada." loading="lazy"><figcaption>La cumbre entera, sin nada encima.</figcaption></figure></div><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>La colina de la fachada y la montaña del salón ya no están, ni los pinos que crecían en ellas.</li><li>La limpieza es automática: si la cumbre cambia, se repite sola.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Mundo reconstruido y comprobado con capturas del frente, del salón y desde el aire.</li><li>Ninguna otra pieza del fondo sube por encima de la explanada.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Llegará con la próxima versión.</li></ul></div></div></section>
+
+<section id="t2"><div class="plate"><span class="rivet"></span><h2>Ventanas que ya no llevan al vacío</h2><span class="num">mundo</span></div><p>El muro curvo del salón del trono tiene ventanas sin cristal a la altura del primer piso. Saliendo por una desde las salas de detrás, el personaje se quedaba apoyado en el canto, «caminando en el aire» a ocho metros sobre el salón. Ahora esas ventanas están cerradas por dentro con un muro que no se ve: se sigue viendo el salón, pero no se pasa.</p><div class="gal"></div><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Cerradas las ventanas altas en todo el arco del muro.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>El cierre cubre el muro entero, medido pieza a pieza en el mundo.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Falta recorrerlo a pie en una partida.</li></ul></div></div></section>
+
+<section id="t3"><div class="plate"><span class="rivet"></span><h2>Caminos de la cumbre: la entrada, mucho más ancha</h2><span class="num">mundo</span></div><p>Al final de los dos caminos en zigzag que suben al palacio, la hierba entre el último tramo y la explanada parecía pisable, pero solo se podía pasar por una boca de cuatro metros y medio: quien cortaba por la hierba se paraba en seco. La boca mide ahora doce metros en los dos caminos.</p><div class="gal"></div><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Boca de 12 m en el camino este y en el oeste; el empedrado sigue el trazado nuevo.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Mundo reconstruido con el trazado nuevo.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Falta subirlo a pie en una partida.</li></ul></div></div></section>
+
+<section id="t4"><div class="plate"><span class="rivet"></span><h2>Ala de las Leyendas: una entrada a su altura</h2><span class="num">mundo</span></div><p>El Ala de las Leyendas, las tres salas de humor del palacio, tenía por entrada un hueco pequeño en un muro enorme. Ahora es un portal de ocho metros de ancho y más de cinco de alto, con jambas y dintel de piedra y su rótulo encima; las puertas entre salas crecen también.</p><div class="gal"><figure><img src="img/a83.jpg" alt="Entrada pequeña del Ala de las Leyendas." loading="lazy"><figcaption>Antes: un hueco pequeño bajo el rótulo.</figcaption></figure><figure><img src="img/v83.jpg" alt="Entrada grande con jambas y dintel de piedra." loading="lazy"><figcaption>Después: el portal nuevo, con el monumento al fondo.</figcaption></figure></div><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Portal de 8 × 5,3 m con jambas y dintel.</li><li>Puertas interiores de 6 × 5 m.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Comprobado con captura desde la explanada.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Llegará con la próxima versión.</li></ul></div></div></section>
+
+<section id="t5"><div class="plate"><span class="rivet"></span><h2>Pícaro: la barra de sigilo desde el primer nivel</h2><span class="num">interfaz</span></div><p>En PC, al entrar en Penumbra la barra de hechizos cambia a la de sigilo. Pero un Pícaro recién creado aún no tiene aperturas, y con la lista vacía la barra no cambiaba. Ahora, mientras no aprende su primera apertura, la barra de Penumbra enseña sus ataques; en cuanto la aprende, vuelve la regla de siempre.</p><div class="gal"></div><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>La barra cambia al entrar en Penumbra también a nivel bajo.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Prueba automática nueva; las 1786 pruebas en verde.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Falta verlo en una partida con un Pícaro de nivel bajo.</li></ul></div></div></section>
+
+<section id="t6"><div class="plate"><span class="rivet"></span><h2>Crear personaje: emblemas de clase más grandes</h2><span class="num">interfaz</span></div><p>Los emblemas de clase quedaban justos: el aro dorado se comía las puntas del dibujo (las hachas del Guerrero casi no se veían). Ahora son más grandes, el aro va por fuera y la tarjeta se reordena para que quepan con su nombre.</p><div class="gal"><figure><img src="img/a76.jpg" alt="Creador de personajes con los emblemas de clase pequeños." loading="lazy"><figcaption>Antes: emblemas pequeños y recortados.</figcaption></figure><figure><img src="img/v76.jpg" alt="Creador de personajes con los emblemas grandes, en PC." loading="lazy"><figcaption>Después, en PC.</figcaption></figure><figure><img src="img/v76m.jpg" alt="El mismo creador en pantalla de móvil." loading="lazy"><figcaption>Después, en móvil.</figcaption></figure></div><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Emblemas un 30 % más grandes y enteros.</li><li>Género, rótulo y nombres recolocados.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Capturado en PC y en formato de móvil.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Llegará con la próxima versión.</li></ul></div></div></section>
+
+</div>
+
+<a class="top" href="#">↑ arriba</a>
+
+<div class="fh-foot"><div class="fh-in">
+  <b>FORJAZ</b>
+  <p>Juego en desarrollo. Las capturas y textos son del propio proyecto.<br><a href="/avances/">← Todos los avances</a> · <a href="/">Inicio</a></p>
+</div></div>
+<script src="/assets/js/site.js" defer></script>
+</body></html>

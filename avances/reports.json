@@ -152,5 +152,16 @@
     "summary": "Botín como en WoW, misiones de correa con tiempo, un maestro forjador propio, el castillo bien unido, una cascada que nace en la roca y portales nuevos: treinta arreglos de lo que vimos jugando.",
     "cover": "img/d72f.jpg",
     "chips": []
+  },
+  {
+    "slug": "noche-02",
+    "short": "Noche del 2",
+    "title": "La cumbre de Ellandor, despejada: ocho arreglos en el palacio y el creador",
+    "date": "2 dic 2026 · noche",
+    "order": "2026-12-02T22",
+    "status": "cerrado",
+    "summary": "El palacio de la cumbre sin montañas encima, ventanas que ya no llevan al vacío, un portal a su altura en el Ala de las Leyendas, la barra de sigilo del Pícaro desde el primer nivel y emblemas de clase más grandes.",
+    "cover": "img/a76.jpg",
+    "chips": []
   }
 ]
