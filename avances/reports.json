@@ -174,5 +174,16 @@
     "summary": "Rutas de vuelo entre el pueblo y la cumbre a lomos de un grifo o un dragón, animales rehechos, árboles nuevos con ramas y hojas, misiones del palacio, una cripta escondida con su baile, daño por caída y arreglos de montura y objetivo.",
     "cover": "img/aguila.jpg",
     "chips": []
+  },
+  {
+    "slug": "noche-03",
+    "short": "Noche del 3",
+    "title": "Misiones con carácter, montañas nuevas y monturas firmes",
+    "date": "3-dic-2026",
+    "order": "2026-12-03T23",
+    "status": "curso",
+    "summary": "Sesión de noche en marcha: aceptar una misión ya se siente como algo importante, las montañas estrenan roca, el jinete no se cae de la montura y las plantas por fin parecen plantas. Este informe crece durante la noche.",
+    "cover": "img/baile.jpg",
+    "chips": []
   }
 ]
