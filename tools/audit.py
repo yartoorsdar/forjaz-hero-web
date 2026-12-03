@@ -57,6 +57,7 @@ def scan_text(path: Path):
     for pat, label in GENERIC[:1] + PRIVATE:
         if re.search(pat, path.name, re.I):
             report(path, 0, "nombre de archivo: " + label, path.name)
+    text = text.replace("forjazapp@gmail.com", "")  # el correo público del juego
     for n, line in enumerate(text.splitlines(), 1):
         if path.suffix in (".css",) and "<!--" in line:
             continue
