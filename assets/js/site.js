@@ -71,6 +71,10 @@
     });
   });
 
+  // «Ver el tráiler» baja hasta él y lo pone en marcha
+  var tv=$('#trailer video');
+  if(tv)$$('a[href$="#trailer"]').forEach(function(a){a.addEventListener('click',function(){tv.play().catch(function(){})})});
+
   // última versión (lee /changelog/latest.json)
   var uv=$('#ultima-version');
   if(uv){

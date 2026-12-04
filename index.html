@@ -3,22 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Forjaz · MMORPG poligonal de fantasía en el mundo de Ellandor</title>
-<meta name="description" content="Forjaz es un MMORPG poligonal de fantasía para todos los públicos: explora Ellandor, cumple misiones y mazmorras, pelea en la arena PvP, aprende oficios y comercia con otros jugadores. En desarrollo para Android, iOS y PC.">
-<meta name="theme-color" content="#110e0b">
+<title>Forjaz · MMORPG de fantasía para Android y PC</title>
+<meta name="description" content="MMORPG de fantasía para Android y PC: seis clases, un mundo sin pantallas de carga, mazmorras con jefes, oficios y duelos 1 contra 1. Alfa gratis ya disponible.">
+<meta name="theme-color" content="#14212f">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Forjaz">
-<meta property="og:description" content="MMORPG poligonal de fantasía: PvP en la arena, misiones y mazmorras, oficios y comercio. Para todos los públicos. En desarrollo.">
+<meta property="og:description" content="MMORPG de fantasía para Android y PC: seis clases, un mundo sin pantallas de carga, mazmorras con jefes, oficios y duelos 1 contra 1. Alfa gratis ya disponible.">
 <meta property="og:url" content="https://forjaz.app/">
-<meta property="og:image" content="https://forjaz.app/assets/img/hero.webp?v=3">
+<meta property="og:image" content="https://forjaz.app/assets/img/juego/portada.jpg?v=1">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/img/icon-192.png?v=2" type="image/png">
 <link rel="preload" href="/assets/fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/img/hero.webp?v=3" as="image">
+<link rel="preload" href="/assets/img/juego/final.webp?v=1" as="image">
 <link rel="stylesheet" href="/assets/css/fonts.css">
-<link rel="stylesheet" href="/assets/css/site.css?v=5">
+<link rel="stylesheet" href="/assets/css/site.css?v=7">
+<link rel="stylesheet" href="/assets/css/inicio.css?v=3">
 </head>
-<body>
+<body class="fh-home">
 
 <div class="fh-nav"><div class="wrap">
   <a class="fh-brand" href="/"><img src="/assets/img/icon-192.png?v=2" alt="" width="38" height="38"><span>Forjaz</span></a>
@@ -28,342 +29,141 @@
   </nav>
 </div></div>
 
-<header class="fh-hero">
-  <div class="fh-hero-bg" role="img" aria-label="La ciudad élfica de Ellandor tras su puerta, con las montañas al fondo, captura del juego"></div>
-  <div class="embers" aria-hidden="true"></div>
-  <div class="fh-hero-in">
-    <img class="fh-hero-logo" src="/assets/img/logo.webp?v=2" alt="Emblema de Forjaz: una espada ante la ciudad élfica de Ellandor" width="132" height="132">
+<header class="fh-top">
+  <video class="fh-top-v" autoplay muted loop playsinline poster="/assets/img/juego/final.webp?v=1" aria-hidden="true"><source src="/assets/video/vuelo.mp4?v=1" type="video/mp4"></video>
+  <div class="wrap">
     <h1>Forjaz</h1>
-    <p class="tag">Aventura, oficios, comercio y duelos</p>
-    <div class="cta">
-      <a class="btn red" href="#juego">Descubre el juego</a>
-      <a class="btn" href="/descargar/android/" rel="nofollow">Descargar para Android</a>
-      <a class="btn iron" href="/clases/">Guías de clase</a>
-    </div>
-    <div class="badges"><span class="badge">En desarrollo</span><span class="badge">Android · iOS · PC</span><span class="badge">Para todos los públicos</span></div>
+    <p>Un mundo de fantasía para jugar en el móvil y en el PC. Hazte fuerte en Ellandor y luego demuéstralo en la arena.</p>
+    <div class="cta"><a class="btn red" href="#descargar">Descargar gratis</a><a class="btn iron" href="#trailer">Ver el tráiler</a></div>
+    <p id="ultima-version" class="fh-ver" hidden></p>
   </div>
 </header>
 
 <main>
 
-<section class="sec" id="juego"><div class="wrap">
-  <div class="sec-head reveal"><div class="eyebrow">Qué es</div><h2>Un mundo de fantasía para todos</h2><div class="orn"><b></b></div></div>
-  <div class="frame parch reveal">
-    <div class="split">
-      <div>
-        <p class="lead"><b>Forjaz</b> es un <b>MMORPG poligonal de fantasía</b>: creas a tu héroe, recorres el mundo de Ellandor con otros jugadores, cumples misiones, entras en mazmorras, aprendes oficios, comercias y, cuando quieras medirte, peleas en la arena.</p>
-        <p>Tiene el sabor de los juegos de rol en línea de siempre —eliges objetivo, lanzas tus habilidades, cuidas tus tiempos— pero pensado para jugar a ratos, también desde el móvil, sin que haga falta dedicarle la vida.</p>
-        <ul class="rune">
-          <li><b>PvP de verdad:</b> duelos en la arena donde gana quien mejor lee al rival.</li>
-          <li><b>Un poco de PvE:</b> misiones, criaturas, jefes y mazmorras para ir solo o en grupo.</li>
-          <li><b>Oficios y comercio:</b> recolecta, fabrica y vende a otros jugadores.</li>
-          <li><b>Apto para todos los públicos:</b> estilo colorido de polígonos, sin sangre ni contenido adulto.</li>
-        </ul>
-      </div>
-      <figure class="shot" data-gallery><img src="/assets/img/gal/ciudad-puerta.webp" alt="La ciudad élfica de Ellandor vista desde su puerta, con las montañas al fondo" loading="lazy" width="1600" height="900"></figure>
-    </div>
-  </div>
-
-  <div class="sec-head reveal" style="margin-top:46px"><div class="eyebrow">Qué se hace</div><h2>Cinco formas de jugar</h2><div class="orn"><b></b></div></div>
-  <div class="fh-pillars">
-    <a class="fh-pillar reveal" href="#mundo"><img src="/assets/img/gal/sendero-hongos.webp" alt="" loading="lazy" width="1600" height="900"><div><b>Explorar</b><span>Bosques, ciudad, minas, lagos y un castillo, a pie, a nado o en tu montura.</span></div></a>
-    <a class="fh-pillar reveal" href="#mundo"><img src="/assets/img/gal/jefe-demonio.webp" alt="" loading="lazy" width="1280" height="720"><div><b>Misiones y mazmorras</b><span>Historias cortas, jefes con mecánicas y botín para tu personaje.</span></div></a>
-    <a class="fh-pillar reveal" href="#arena"><img src="/assets/img/gal/duelo-fuego.webp" alt="" loading="lazy" width="1600" height="900"><div><b>Arena PvP</b><span>Duelos contra otros jugadores, con reglas iguales para todos.</span></div></a>
-    <a class="fh-pillar reveal" href="#oficios"><img src="/assets/img/gal/oficio-mineria.webp?v=2" alt="" loading="lazy" width="1600" height="900"><div><b>Oficios</b><span>Mina, desuella, recoge hierbas y fabrica equipo y pociones.</span></div></a>
-    <a class="fh-pillar reveal" href="#oficios"><img src="/assets/img/gal/mercado.webp?v=2" alt="" loading="lazy" width="1600" height="900"><div><b>Comerciar</b><span>Intercambia en persona o vende en el mercado de la ciudad.</span></div></a>
-  </div>
-
-  <div class="grid g2 fh-who" style="margin-top:34px">
-    <div class="frame reveal">
-      <h3><span class="pill war">Competitivo</span>Si te gusta ganar</h3>
-      <p>Tres clases y nueve caminos de talentos que cambian cómo se juega, control con contrajuego, interrupciones y una arena donde la habilidad pesa más que el equipo.</p>
-      <ul class="rune"><li>Cada habilidad fuerte se puede leer y responder.</li><li>Talentos para afinar tu forma de jugar punto a punto.</li><li>Una forja para perfeccionar cada pieza, si quieres exprimirla.</li></ul>
-    </div>
-    <div class="frame reveal">
-      <h3><span class="pill cza">Casual</span>Si vienes a pasarlo bien</h3>
-      <p>Pocos botones, textos claros y sesiones cortas. Puedes hacer una mazmorra tú solo en modo fácil, dedicarte a tus oficios o simplemente pasear por el mundo.</p>
-      <ul class="rune"><li><b>Equipo de valores fijos:</b> lo que dice la ficha es lo que te llevas, sin depender de la suerte.</li><li>Ayudas para jugar fácil: autoobjetivo, talentos recomendados y controles táctiles.</li><li>Sin castigos duros: si caes, vuelves enseguida.</li></ul>
-    </div>
+<section class="fh-que" id="juego"><div class="wrap">
+  <h2>Subes de nivel con amigos. Ganas duelos tú solo.</h2>
+  <div class="fh-que-g">
+    <p><b>El mundo te hace fuerte.</b> Más de 150 misiones, mazmorras con jefes y equipo que forjas tú. Del nivel 1 al 25, en solitario o en grupo.</p>
+    <p><b>La arena no perdona.</b> Duelos 1 contra 1 en los que cuenta cuándo lanzas, cuándo cortas al rival y cuándo te quitas de en medio.</p>
+    <p><b>No hay tienda.</b> El mejor equipo se consigue jugando, y en el móvil y en el PC es el mismo mundo con la misma gente.</p>
   </div>
 </div></section>
 
-<section class="sec" id="heroes"><div class="wrap">
-  <div class="sec-head reveal"><div class="eyebrow">Tu personaje</div><h2>Seis razas · dos facciones</h2><div class="orn"><b></b></div>
-    <p>Elige raza, género y aspecto: piel, ojos, peinado, barba y complexión. Tu armadura se ve pieza a pieza sobre tu personaje.</p></div>
-  <div class="split">
-    <div class="reveal">
-      <figure class="shot" data-gallery><img src="/assets/img/gal/razas.webp" alt="Las seis razas jugables, en hombre y mujer, con la misma armadura" loading="lazy" width="1600" height="863"><figcaption>Las seis razas, en hombre y mujer</figcaption></figure>
-      <div class="fh-races">
-        <div class="fh-faction"><b>Shields</b><span>Humanos, Elfos y Nórdicos.</span></div>
-        <div class="fh-faction b"><b>Hammers</b><span>No muertos, Goblins y Umbríos.</span></div>
-      </div>
-    </div>
-    <div class="frame parch reveal">
-      <h3>Cada raza, con lo suyo</h3>
-      <p>Cada raza trae sus propios dones: una habilidad para la barra y pequeñas ventajas pasivas. Ninguna decide un combate, pero dan carácter a tu héroe.</p>
-      <p>Las dos facciones comparten el mundo. Los grupos y el comercio son entre compañeros de la misma facción; el combate entre jugadores queda dentro de la arena, así que nadie te atacará mientras exploras.</p>
-      <figure class="shot" data-gallery style="margin-top:12px"><img src="/assets/img/gal/crear-personaje.webp?v=2" alt="Pantalla de creación de personaje con raza, género, clase y aspecto" loading="lazy" width="1600" height="765"></figure>
-    </div>
-  </div>
-</div></section>
-
-<section class="sec" id="clases"><div class="wrap">
-  <div class="sec-head reveal"><div class="eyebrow">Elige tu destino</div><h2>Tres clases · nueve caminos</h2><div class="orn"><b></b></div>
-    <p>Cada clase tiene tres caminos de talentos que cambian de verdad cómo se juega. Cada una tiene su guía, con consejos para empezar y para la arena.</p></div>
-  <div class="fh-classcards">
-    <article class="frame stone fh-classcard reveal" id="guerrero">
-      <div class="portrait"><img src="/assets/img/gal/clase-guerrero.webp?v=2" alt="Guerrero con armadura de placas, espada y escudo" loading="lazy" width="1024" height="1024"></div>
-      <div class="tx">
-        <h3>Guerrero</h3><span><span class="pill war">Cuerpo a cuerpo</span><span class="pill dev">Placas</span></span>
-        <p>Se lanza sobre su objetivo, no lo deja escapar y lo castiga golpe a golpe. Cuanto más dura la pelea, más Furia tiene.</p>
-        <div class="ways">
-          <figure><img src="/assets/img/rutas/te_guerrero_carnicero.webp" alt="" loading="lazy" width="58" height="58">Carnicero</figure>
-          <figure><img src="/assets/img/rutas/te_guerrero_verdugo.webp" alt="" loading="lazy" width="58" height="58">Verdugo</figure>
-          <figure><img src="/assets/img/rutas/te_guerrero_baluarte.webp" alt="" loading="lazy" width="58" height="58">Baluarte</figure>
-        </div>
-        <a class="btn small" href="/clases/guerrero/">Guía del Guerrero</a>
-      </div>
+<section class="fh-clases" id="clases" aria-label="Las seis clases">
+  <div class="wrap"><h2>Elige a quién llevas</h2></div>
+  <div class="fh-ks"><input class="fh-kr" type="radio" name="clase" id="k-guerrero"><input class="fh-kr" type="radio" name="clase" id="k-mago" checked><input class="fh-kr" type="radio" name="clase" id="k-cazador"><input class="fh-kr" type="radio" name="clase" id="k-picaro"><input class="fh-kr" type="radio" name="clase" id="k-brujo"><input class="fh-kr" type="radio" name="clase" id="k-druida">
+    <div class="fh-kt"><label for="k-guerrero" style="--c:#e8834f"><img src="/assets/img/juego/clase-guerrero.webp?v=1" alt="" width="1024" height="1024" loading="lazy"><span>Guerrero</span></label><label for="k-mago" style="--c:#7cc4f2"><img src="/assets/img/juego/clase-mago.webp?v=1" alt="" width="1024" height="1024" loading="lazy"><span>Mago</span></label><label for="k-cazador" style="--c:#9ccf72"><img src="/assets/img/juego/clase-cazador.webp?v=1" alt="" width="1024" height="1024" loading="lazy"><span>Cazador</span></label><label for="k-picaro" style="--c:#c3a6f0"><img src="/assets/img/juego/clase-picaro.webp?v=1" alt="" width="1024" height="1024" loading="lazy"><span>Pícaro</span></label><label for="k-brujo" style="--c:#b4e25f"><img src="/assets/img/juego/clase-brujo.webp?v=1" alt="" width="1024" height="1024" loading="lazy"><span>Brujo</span></label><label for="k-druida" style="--c:#f0a860"><img src="/assets/img/juego/clase-druida.webp?v=1" alt="" width="1024" height="1024" loading="lazy"><span>Druida</span></label></div>
+    <div class="fh-kp">
+    <article class="fh-k fh-k-guerrero" style="--c:#e8834f">
+      <img src="/assets/img/juego/fondo-guerrero.webp?v=1" alt="Guerrero con su mejor equipo, captura del juego" width="1600" height="900" loading="lazy">
+      <div class="fh-k-tx"><h3>Guerrero</h3><p>Carga, aturde y remata. Cuanto más le pegan, más furia tiene para devolverlo.</p><ul><li><img src="/assets/img/rutas/te_guerrero_carnicero.webp" alt="" width="52" height="52" loading="lazy"><span><b>Carnicero</b>Heridas que no se cierran</span></li><li><img src="/assets/img/rutas/te_guerrero_verdugo.webp" alt="" width="52" height="52" loading="lazy"><span><b>Verdugo</b>Un golpe, una sentencia</span></li><li><img src="/assets/img/rutas/te_guerrero_baluarte.webp" alt="" width="52" height="52" loading="lazy"><span><b>Baluarte</b>El que aguanta, gana</span></li></ul><a class="btn small" href="/clases/guerrero/">Guía del Guerrero</a></div>
     </article>
-    <article class="frame stone fh-classcard reveal" id="mago">
-      <div class="portrait"><img src="/assets/img/gal/clase-mago.webp?v=2" alt="Mago con túnica oscura y bastón a la espalda" loading="lazy" width="1024" height="1024"></div>
-      <div class="tx">
-        <h3>Mago</h3><span><span class="pill mag">A distancia</span><span class="pill dev">Tela</span></span>
-        <p>Fuego, hielo y energía arcana. Controla al rival, se escabulle con un destello y decide el combate con un par de hechizos bien colocados.</p>
-        <div class="ways">
-          <figure><img src="/assets/img/rutas/te_mago_piromante.webp" alt="" loading="lazy" width="58" height="58">Piromante</figure>
-          <figure><img src="/assets/img/rutas/te_mago_arcanista.webp" alt="" loading="lazy" width="58" height="58">Arcanista</figure>
-          <figure><img src="/assets/img/rutas/te_mago_escarcha.webp" alt="" loading="lazy" width="58" height="58">Escarcha</figure>
-        </div>
-        <a class="btn small" href="/clases/mago/">Guía del Mago</a>
-      </div>
+    <article class="fh-k fh-k-mago" style="--c:#7cc4f2">
+      <img src="/assets/img/juego/fondo-mago.webp?v=1" alt="Mago con su mejor equipo, captura del juego" width="1600" height="900" loading="lazy">
+      <div class="fh-k-tx"><h3>Mago</h3><p>Fuego, hielo y arcano desde lejos. Frágil de cerca, así que procura que nadie llegue.</p><ul><li><img src="/assets/img/rutas/te_mago_piromante.webp" alt="" width="52" height="52" loading="lazy"><span><b>Piromante</b>Todo arde</span></li><li><img src="/assets/img/rutas/te_mago_arcanista.webp" alt="" width="52" height="52" loading="lazy"><span><b>Arcanista</b>Cada hechizo, más fuerte que el anterior</span></li><li><img src="/assets/img/rutas/te_mago_escarcha.webp" alt="" width="52" height="52" loading="lazy"><span><b>Escarcha</b>Nadie se mueve si tú no quieres</span></li></ul><a class="btn small" href="/clases/mago/">Guía del Mago</a></div>
     </article>
-    <article class="frame stone fh-classcard reveal" id="cazador">
-      <div class="portrait"><img src="/assets/img/gal/clase-cazador.webp?v=2" alt="Cazador con arco, carcaj y armadura de mallas" loading="lazy" width="1024" height="1024"></div>
-      <div class="tx">
-        <h3>Cazador</h3><span><span class="pill cza">Arco y mascota</span><span class="pill dev">Mallas</span></span>
-        <p>Dispara desde lejos, frena a quien se acerca y pelea junto a la bestia que él mismo ha domado. Siempre en movimiento.</p>
-        <div class="ways">
-          <figure><img src="/assets/img/rutas/te_cazador_francotirador.webp" alt="" loading="lazy" width="58" height="58">Francotirador</figure>
-          <figure><img src="/assets/img/rutas/te_cazador_acechador.webp" alt="" loading="lazy" width="58" height="58">Envenenador</figure>
-          <figure><img src="/assets/img/rutas/te_cazador_merodeador.webp" alt="" loading="lazy" width="58" height="58">Cazador</figure>
-        </div>
-        <a class="btn small" href="/clases/cazador/">Guía del Cazador</a>
-      </div>
+    <article class="fh-k fh-k-cazador" style="--c:#9ccf72">
+      <img src="/assets/img/juego/fondo-cazador.webp?v=1" alt="Cazador con su mejor equipo, captura del juego" width="1600" height="900" loading="lazy">
+      <div class="fh-k-tx"><h3>Cazador</h3><p>Arco, trampas y una bestia que has domado tú: lobo, zorro, águila o quimera.</p><ul><li><img src="/assets/img/rutas/te_cazador_francotirador.webp" alt="" width="52" height="52" loading="lazy"><span><b>Francotirador</b>Quieto, lejos y certero</span></li><li><img src="/assets/img/rutas/te_cazador_acechador.webp" alt="" width="52" height="52" loading="lazy"><span><b>Envenenador</b>Paciencia y ponzoña</span></li><li><img src="/assets/img/rutas/te_cazador_merodeador.webp" alt="" width="52" height="52" loading="lazy"><span><b>Cazador</b>Dos contra uno</span></li></ul><a class="btn small" href="/clases/cazador/">Guía del Cazador</a></div>
     </article>
-  </div>
-  <div class="split reveal" style="margin-top:30px">
-    <div class="paths" style="margin-top:0;grid-template-columns:1fr">
-      <div class="path" style="min-height:150px;background-image:url(/assets/img/rutas/tb_guerrero_verdugo.webp)"><small>Guerrero</small><h4>Verdugo</h4><p>Golpes enormes y el mejor remate.</p></div>
-      <div class="path" style="min-height:150px;background-image:url(/assets/img/rutas/tb_mago_escarcha.webp)"><small>Mago</small><h4>Escarcha</h4><p>Congelar, frenar y castigar.</p></div>
-      <div class="path" style="min-height:150px;background-image:url(/assets/img/rutas/tb_cazador_merodeador.webp)"><small>Cazador</small><h4>Cazador</h4><p>Tu mascota es el arma.</p></div>
+    <article class="fh-k fh-k-picaro" style="--c:#c3a6f0">
+      <img src="/assets/img/juego/fondo-picaro.webp?v=1" alt="Pícaro con su mejor equipo, captura del juego" width="1600" height="900" loading="lazy">
+      <div class="fh-k-tx"><h3>Pícaro</h3><p>Entra sin que lo vean, elige el momento y prepara sus propios venenos.</p><ul><li><img src="/assets/img/rutas/te_picaro_bandido.webp" alt="" width="52" height="52" loading="lazy"><span><b>Bandido</b>Sombras, aturdimientos y emboscadas</span></li><li><img src="/assets/img/rutas/te_picaro_dagas.webp" alt="" width="52" height="52" loading="lazy"><span><b>Dagas</b>Acero rápido, heridas que sangran</span></li><li><img src="/assets/img/rutas/te_picaro_venenoso.webp" alt="" width="52" height="52" loading="lazy"><span><b>Venenoso</b>Veneno, paciencia y desgaste</span></li></ul><a class="btn small" href="/clases/picaro/">Guía del Pícaro</a></div>
+    </article>
+    <article class="fh-k fh-k-brujo" style="--c:#b4e25f">
+      <img src="/assets/img/juego/fondo-brujo.webp?v=1" alt="Brujo con su mejor equipo, captura del juego" width="1600" height="900" loading="lazy">
+      <div class="fh-k-tx"><h3>Brujo</h3><p>Maldiciones, fuego verde y cuatro demonios que obedecen, casi siempre.</p><ul><li><img src="/assets/img/rutas/te_brujo_devastacion.webp" alt="" width="52" height="52" loading="lazy"><span><b>Devastación</b>Fuego vil y golpes enormes</span></li><li><img src="/assets/img/rutas/te_brujo_agonia.webp" alt="" width="52" height="52" loading="lazy"><span><b>Agonía</b>Males en cadena y drenajes</span></li><li><img src="/assets/img/rutas/te_brujo_invocador.webp" alt="" width="52" height="52" loading="lazy"><span><b>Invocador</b>Pactos y un demonio que pega fuerte</span></li></ul><a class="btn small" href="/clases/brujo/">Guía del Brujo</a></div>
+    </article>
+    <article class="fh-k fh-k-druida" style="--c:#f0a860">
+      <img src="/assets/img/juego/fondo-druida.webp?v=1" alt="Druida con su mejor equipo, captura del juego" width="1600" height="900" loading="lazy">
+      <div class="fh-k-tx"><h3>Druida</h3><p>Pelea como lechuza, gato montés u oso. Viaja como ciervo y nada como nutria.</p><ul><li><img src="/assets/img/rutas/te_druida_lechuza.webp" alt="" width="52" height="52" loading="lazy"><span><b>Lechuza</b>Estrellas, plumas y tormentas</span></li><li><img src="/assets/img/rutas/te_druida_gato.webp" alt="" width="52" height="52" loading="lazy"><span><b>Gato</b>Acecho, zarpa y sangre</span></li><li><img src="/assets/img/rutas/te_druida_oso.webp" alt="" width="52" height="52" loading="lazy"><span><b>Oso</b>Pelaje, aguante y colmillo</span></li></ul><a class="btn small" href="/clases/druida/">Guía del Druida</a></div>
+    </article>
     </div>
-    <div class="frame">
-      <h3>Talentos que se notan</h3>
-      <p>Cada camino tiene trece talentos y cada personaje reparte <b>21 puntos</b>: trece te llevan hasta el talento final de un camino y los ocho restantes sirven para asomarte a los otros dos.</p>
-      <ul class="rune"><li>Cada punto hace algo: no hay talentos de relleno.</li><li>Los caminos añaden hechizos nuevos a tu barra y sustituyen otros.</li><li>Más adelante puedes tener dos especializaciones y cambiar entre ellas.</li></ul>
-    </div>
   </div>
+</section>
+
+<section class="fh-tr" id="trailer"><div class="wrap">
+  <h2>El tráiler</h2>
+  <video controls preload="none" playsinline poster="/assets/img/juego/dragon.webp?v=1" width="1600" height="670"><source src="/assets/video/trailer.mp4?v=1" type="video/mp4"></video>
+  <p>52 segundos, todo grabado dentro del juego.</p>
 </div></section>
 
-<section class="sec" id="mundo"><div class="wrap">
-  <div class="sec-head reveal"><div class="eyebrow">El mundo</div><h2>Ellandor</h2><div class="orn"><b></b></div>
-    <p>Un solo mundo sin pantallas de carga: sales del bosque donde despiertas y llegas andando a la ciudad.</p></div>
-  <div class="split">
-    <div class="reveal">
-      <div class="frame parch">
-        <h3>Bosque encantado</h3>
-        <p>Árboles de colores, hongos luminosos y un sendero de farolas. Aquí empiezas, entre zorros, jabalíes, osos y lobos.</p>
-        <h3 style="margin-top:1rem">Ciudad élfica</h3>
-        <p>Plaza, forja, mercado, maestros de oficio y la arena. Sus vecinos te dan misiones y te enseñan lo que necesitas.</p>
-        <h3 style="margin-top:1rem">Más allá</h3>
-        <p>Minas, lagos donde nadar y bucear, montañas, un establo donde eliges montura y el castillo de Ellandor, con torreón, adarve y calabozo.</p>
-        <h3 style="margin-top:1rem">Mazmorras y jefes</h3>
-        <p>Tres mazmorras con grupos de enemigos y jefes por fases. Los ataques grandes se avisan en el suelo: se aprenden y se esquivan. Si entras solo, la mazmorra se pone en modo fácil; en grupo, de dos a cinco jugadores, en modo normal.</p>
-      </div>
-    </div>
-    <figure class="shot mapa reveal" data-gallery><img src="/assets/img/gal/mapa-ellandor.webp?v=2" alt="Mapa cenital de Ellandor con el bosque, la ciudad, los caminos y las montañas" loading="lazy" width="1600" height="1499"></figure>
-  </div>
-  <div class="grid g3" data-gallery style="margin-top:24px">
-    <figure class="shot reveal"><img src="/assets/img/gal/ciudad-torres.webp" alt="Torres y tejados de la ciudad élfica" loading="lazy" width="1600" height="900"><figcaption>La ciudad élfica</figcaption></figure>
-    <figure class="shot reveal"><img src="/assets/img/gal/castillo.webp" alt="El castillo de Ellandor entre las colinas" loading="lazy" width="1280" height="720"><figcaption>El castillo de Ellandor</figcaption></figure>
-    <figure class="shot reveal"><img src="/assets/img/gal/jefe-combate.webp" alt="Combate contra un jefe de mazmorra" loading="lazy" width="1280" height="720"><figcaption>Un jefe de mazmorra</figcaption></figure>
-    <figure class="shot reveal"><img src="/assets/img/gal/montura-galope.webp" alt="Héroe cabalgando un lobo de guerra" loading="lazy" width="1280" height="720"><figcaption>Monturas: lobo de guerra, sabueso infernal o huargo de las nieves</figcaption></figure>
-    <figure class="shot reveal"><img src="/assets/img/gal/nadar.webp?v=2" alt="Un héroe nadando en el lago" loading="lazy" width="1280" height="711"><figcaption>A nado por el lago</figcaption></figure>
-    <figure class="shot reveal"><img src="/assets/img/gal/gesto-saludo.webp" alt="Una nórdica saluda con la mano" loading="lazy" width="1280" height="960"><figcaption>Gestos para saludar, bailar o presumir</figcaption></figure>
-  </div>
+<div class="fh-baja" id="mundo">
+  <section class="fh-piso fh-cumbre" aria-label="La cumbre">
+    <img src="/assets/img/juego/palacio.webp?v=1" alt="El palacio élfico en la cumbre de Ellandor" width="2000" height="1125" loading="lazy">
+    <div class="fh-piso-tx"><span class="fh-alt">+52 m</span><h2>La cumbre</h2><p>El palacio élfico vigila Ellandor desde arriba. Se sube a pie por la montaña o, cuando conoces a los halconeros, a lomos de un grifo o de un dragón.</p></div>
+    <div class="fh-tira" data-gallery><figure class="shot"><img src="/assets/img/juego/grifo.webp?v=1" alt="Un jinete vuela en grifo sobre el valle" width="1600" height="900" loading="lazy"></figure><figure class="shot"><img src="/assets/img/juego/dragon.webp?v=1" alt="Un jinete vuela en dragón hacia la cumbre" width="1600" height="900" loading="lazy"></figure><figure class="shot"><img src="/assets/img/juego/valle.webp?v=1" alt="El valle de Ellandor visto desde la cumbre" width="2000" height="1125" loading="lazy"></figure></div>
+  </section>
+
+  <section class="fh-piso fh-plaza" id="oficios" aria-label="La ciudad">
+    <img src="/assets/img/juego/plaza.webp?v=1" alt="La plaza de la ciudad con sus portales, vista desde arriba" width="2000" height="1125" loading="lazy">
+    <div class="fh-piso-tx"><span class="fh-alt">+4 m</span><h2>La ciudad</h2><p>Aquí se vende, se fabrica y se presume. Cinco oficios (Herrería, Joyería, Peletería, Sastrería y Alquimia), una forja para mejorar tus piezas y un mercado en el que el precio lo ponen los jugadores.</p></div>
+  </section>
+
+  <section class="fh-piso fh-arena" id="arena" aria-label="La arena">
+    <img src="/assets/img/juego/accion-mago.webp?v=1" alt="Un mago envuelve en llamas a un guerrero durante un duelo" width="1600" height="900" loading="lazy">
+    <div class="fh-piso-tx"><h2>La arena</h2><p>Tú, tu rival y las mismas reglas para los dos. Si quieres practicar antes, retas a un amigo donde estés: nadie muere ni pierde nada.</p></div>
+  </section>
+
+  <section class="fh-piso fh-bosque" aria-label="El bosque">
+    <img src="/assets/img/juego/bosque.webp?v=1" alt="El claro del bosque encantado donde empieza la aventura" width="2000" height="1125" loading="lazy">
+    <div class="fh-piso-tx"><span class="fh-alt">+3 m</span><h2>El bosque</h2><p>Según tu raza, empiezas en el claro, en el Campamento de los Leñadores o en el Estanque del Alba. A nivel 5 eliges montura. El narrador te acompaña, con muy poca paciencia.</p></div>
+  </section>
+
+  <section class="fh-piso fh-mazm" aria-label="Las mazmorras">
+    <img src="/assets/img/juego/trono.webp?v=1" alt="Morgrath espera en su salón rodeado de orcos" width="2000" height="1125" loading="lazy">
+    <div class="fh-piso-tx"><span class="fh-alt">&minus;150 m</span><h2>Las mazmorras</h2><p>Las zonas de peligro se marcan en el suelo: si te quedas, duele. Puedes bajar solo, con los enemigos a tu medida, o en un grupo de hasta cinco.</p></div>
+    <div class="fh-tira" data-gallery><figure class="shot"><img src="/assets/img/juego/morgrath.webp?v=1" alt="Morgrath, el rey hundido de Hondavena" width="1600" height="900" loading="lazy"></figure><figure class="shot"><img src="/assets/img/juego/vorthak.webp?v=1" alt="Vorthak, el demonio del cráter" width="1600" height="900" loading="lazy"></figure><figure class="shot"><img src="/assets/img/juego/nerezza.webp?v=1" alt="Un grupo pelea en la Fortaleza de Sombravelo" width="1600" height="900" loading="lazy"></figure></div>
+  </section>
+</div>
+
+<section class="fh-band"><div class="wrap">
+  <img src="/assets/img/juego/comandantes.webp?v=1" alt="Aurelio Muroalto, de los Shields, y Grunilda Rompecumbres, de los Hammers" width="1600" height="900" loading="lazy">
+  <div><h2>Dos bandos que no se hablan</h2>
+    <p class="fh-b1"><b>Shields</b> Humanos, elfos y nórdicos.</p>
+    <p class="fh-b2"><b>Hammers</b> No muertos, goblins y umbríos.</p>
+    <p>Aurelio Muroalto y Grunilda Rompecumbres llevan encerrados en el Paso del Alba desde que se cayó la montaña. Para salir van a tener que ponerse de acuerdo, y ahí entras tú.</p></div>
 </div></section>
 
-<section class="sec" id="arena"><div class="wrap">
-  <div class="sec-head reveal"><div class="eyebrow">Jugador contra jugador</div><h2>La arena</h2><div class="orn"><b></b></div>
-    <p>El PvP ocurre en la arena de la ciudad: fuera de ella el mundo es tranquilo. Reta a otro jugador a un duelo y que gane quien mejor lea al rival.</p></div>
-  <div class="grid g2" data-gallery>
-    <figure class="shot reveal"><img src="/assets/img/gal/duelo-fuego.webp" alt="Un mago lanza fuego sobre un guerrero en pleno duelo" loading="lazy" width="1600" height="900"></figure>
-    <figure class="shot reveal"><img src="/assets/img/gal/duelo-acero.webp" alt="Un guerrero carga contra un mago en la ciudad" loading="lazy" width="1600" height="900"></figure>
+<section class="fh-gal" id="galeria"><div class="wrap">
+  <h2>Así se juega</h2>
+  <div class="fh-gal-g" data-gallery>
+    <figure class="shot"><img src="/assets/img/juego/ui-movil.webp?v=1" alt="En el móvil: joystick a la izquierda y tus hechizos bajo el pulgar" width="1600" height="720" loading="lazy"></figure>
+    <figure class="shot"><img src="/assets/img/juego/ui-pc.webp?v=1" alt="En el PC: teclado, ratón y todas las teclas a tu gusto" width="1600" height="900" loading="lazy"></figure>
+    <figure class="shot"><img src="/assets/img/juego/ui-creador.webp?v=1" alt="Crear personaje: seis razas, seis clases y tu propio aspecto" width="1600" height="900" loading="lazy"></figure>
+    <figure class="shot"><img src="/assets/img/juego/ui-talentos.webp?v=1" alt="El árbol de talentos del Mago, con sus tres caminos" width="1262" height="880" loading="lazy"></figure>
   </div>
-  <div class="frame reveal" style="margin-top:26px">
-    <h3>Cómo se pelea</h3>
-    <div class="rules">
-      <div class="rule"><b>Objetivo y barra</b><span>Eliges a tu rival y usas tus habilidades; cada una tiene su tiempo de espera.</span></div>
-      <div class="rule"><b>Hechizos con preparación</b><span>Los más fuertes tardan en lanzarse: moverte los cancela y el rival puede cortarlos.</span></div>
-      <div class="rule"><b>Control con límite</b><span>Aturdir, congelar o asustar dura cada vez menos si se repite: nadie queda bloqueado para siempre.</span></div>
-      <div class="rule"><b>Ritmo pausado</b><span>Un tiempo común de 1,5 s entre habilidades, igual para todos: se piensa antes de pulsar.</span></div>
-      <div class="rule"><b>Juego limpio</b><span>En la arena solo valen comida, bebida y pociones básicas. Todo lo decide el servidor.</span></div>
-      <div class="rule"><b>Recompensas</b><span>Ganas puntos de arena para comprar equipo de PvP de valores fijos.</span></div>
-    </div>
-  </div>
-  <div class="split rev reveal" style="margin-top:26px">
-    <figure class="shot" data-gallery><img src="/assets/img/gal/mago-hechizo.webp" alt="Un mago prepara un hechizo con su bastón" loading="lazy" width="1600" height="900"></figure>
-    <div class="frame parch">
-      <h3>Llega preparado</h3>
-      <p>En la arena todos juegan con las mismas reglas, así que la diferencia la pone conocer tu clase y la del rival: qué hechizo conviene cortar, cuándo guardar tu escape y cuándo apretar.</p>
-      <p>Las <a href="/clases/">guías de clase</a> explican qué hace cada camino y cómo enfrentarte a cada rival.</p>
-    </div>
-  </div>
+  <p>En el móvil, joystick a la izquierda y hechizos bajo el pulgar. En el PC, teclado y ratón con las teclas que quieras. Y toda la interfaz se puede mover y cambiar de tamaño.</p>
 </div></section>
 
-<section class="sec" id="oficios"><div class="wrap">
-  <div class="sec-head reveal"><div class="eyebrow">Economía</div><h2>Oficios y comercio</h2><div class="orn"><b></b></div>
-    <p>Lo que recoges y fabricas tiene valor: úsalo tú o véndeselo a otro jugador.</p></div>
-
-  <div class="split reveal">
-    <figure class="shot" data-gallery><img src="/assets/img/gal/oficio-herreria.webp?v=2" alt="Ventana de herrería con recetas y materiales" loading="lazy" width="1600" height="900"></figure>
-    <div class="frame">
-      <h3>Cuatro oficios</h3>
-      <p>Cada personaje aprende <b>dos oficios</b> con los maestros de la ciudad. Cada uno incluye su forma de conseguir materiales:</p>
-      <ul class="rune">
-        <li><b>Herrería:</b> pica vetas de mineral y forja armas y placas.</li>
-        <li><b>Peletería:</b> desuella bestias y cose cuero y mallas.</li>
-        <li><b>Sastrería:</b> teje las telas que sueltan los enemigos.</li>
-        <li><b>Alquimia:</b> recoge hierbas y prepara pociones y elixires.</li>
-      </ul>
-      <p>Además, la <b>forja</b>, el <b>encantamiento</b> y la <b>joyería</b> mejoran el equipo que ya tienes.</p>
-    </div>
+<section class="fh-dls" id="descargar"><div class="wrap">
+  <h2>Entra ya a Ellandor</h2>
+  <div class="fh-dls-g">
+    <div><h3>Android</h3><a class="btn red" href="/descargar/android/" rel="nofollow">Descargar para Android</a>
+      <p class="fh-dl-meta">0.5.0 (build 21) · 1 GB</p>
+      <ol><li>Descarga el archivo .apk, mejor con wifi.</li><li>Ábrelo y, si Android lo pide, permite instalar desde ese origen.</li><li>Crea tu cuenta dentro del juego.</li></ol></div>
+    <div><h3>PC con Windows</h3><a class="btn red" href="/descargar/windows/" rel="nofollow">Descargar para Windows</a>
+      <p class="fh-dl-meta">0.5.0 (build 21) · 805 MB (.zip)</p>
+      <ol><li>Clic derecho en el .zip y «Extraer todo».</li><li>Abre Forjaz.exe dentro de la carpeta Forjaz.</li><li>Si Windows no lo reconoce: «Más información» y «Ejecutar de todas formas».</li></ol></div>
   </div>
-
-  <div class="split rev reveal" style="margin-top:30px">
-    <figure class="shot" data-gallery><img src="/assets/img/gal/comercio.webp?v=2" alt="Ventana de intercambio entre dos jugadores con objetos y oro" loading="lazy" width="1600" height="900"></figure>
-    <div class="frame">
-      <h3>Comercio entre jugadores</h3>
-      <ul class="rune">
-        <li><b>Intercambio directo:</b> acércate a otro jugador, poned objetos y oro sobre la mesa y aceptad los dos. Si alguien cambia algo, hay que volver a aceptar.</li>
-        <li><b>Mercado de la ciudad:</b> deja tus objetos a la venta y sigue jugando; si alguien los compra, el oro te espera en el buzón.</li>
-      </ul>
-      <p>El reparto se hace de una sola vez y lo decide el servidor: nadie se queda a medias ni puede engañarte con el cambio.</p>
-    </div>
-  </div>
-
-  <div class="split reveal" style="margin-top:30px">
-    <figure class="shot" data-gallery><img src="/assets/img/gal/equipo.webp" alt="Conjuntos de armadura de las tres clases" loading="lazy" width="1280" height="1229"></figure>
-    <div class="frame">
-      <h3>Equipo a tu medida</h3>
-      <p><b>13 ranuras</b> de equipo, conjuntos con bonos y cuatro calidades:</p>
-      <div class="rar"><span style="color:#7bd06b">Verde</span><span class="r-azul">Azul</span><span class="r-morado">Morado</span><span class="r-naranja">Naranja</span></div>
-      <p><b>Para quien no quiere complicarse</b> hay equipo de valores fijos, como el de la arena o el conjunto de la Guardia de Ellandor: lo que ves en la ficha es lo que te llevas, sin tiradas al azar.</p>
-      <p><b>Para quien quiere exprimirlo</b>, la forja permite pasar la mejor estadística de una pieza a otra hasta dejarla perfecta.</p>
-    </div>
-  </div>
-
-  <div class="grid g3" style="margin-top:30px" data-gallery>
-    <figure class="shot reveal"><img src="/assets/img/gal/oficio-desuello.webp?v=2" alt="Un cazador desuella a un jabalí" loading="lazy" width="1600" height="900"><figcaption>Desollar para la peletería</figcaption></figure>
-    <figure class="shot reveal"><img src="/assets/img/gal/mercado.webp?v=2" alt="El mercado de Ellandor con objetos a la venta" loading="lazy" width="1600" height="900"><figcaption>El mercado de Ellandor</figcaption></figure>
-    <figure class="shot reveal"><img src="/assets/img/gal/aguila-domada.webp?v=2" alt="Un cazador con el águila que acaba de domar" loading="lazy" width="1280" height="711"><figcaption>Mascotas: zorro, lobo, águila o quimera</figcaption></figure>
-  </div>
+  <p class="fh-nota">Es una alfa: cambia a menudo y puede tener fallos. Necesitas conexión a internet. La versión de iOS llegará más adelante.</p>
 </div></section>
 
-<section class="sec" id="descargar"><div class="wrap">
-  <div class="sec-head reveal"><div class="eyebrow">Pruébalo ya</div><h2>Descargar</h2><div class="orn"><b></b></div>
-    <p>El juego está en desarrollo, pero ya puedes entrar a Ellandor con la versión de prueba.</p></div>
-  <div class="grid g2">
-    <div class="frame stone reveal fh-dl">
-      <h3>Android</h3>
-      <p><a class="btn red" href="/descargar/android/" rel="nofollow">Descargar para Android</a></p>
-      <p class="fh-dl-meta">Versión de prueba · 0.5.0 (build 21) · 1 GB</p>
-      <p><b>Novedades:</b> dos clases nuevas, Brujo y Druida; nivel 25, tres comienzos, más de 150 misiones, palacio en la cumbre y rutas de vuelo (lista completa en el <a href="/changelog/">Changelog</a>). Si tienes una versión anterior, el juego te avisará para que descargues esta.</p>
-      <ul class="rune">
-        <li>Descarga el archivo <b>.apk</b> en tu teléfono y espera a que termine del todo (mejor con wifi); después, ábrelo.</li>
-        <li>Si Android te lo pide, permite instalar aplicaciones desde ese origen (el navegador o el gestor de archivos).</li>
-        <li>Necesita conexión a internet para jugar.</li>
-        <li>Es una versión en desarrollo: cambiará a menudo y puede tener fallos.</li>
-      </ul>
-    </div>
-    <div class="frame stone reveal fh-dl">
-      <h3>PC (Windows)</h3>
-      <p><a class="btn red" href="/descargar/windows/" rel="nofollow">Descargar para Windows</a></p>
-      <p class="fh-dl-meta">Versión de prueba · 0.5.0 (build 21) · 805 MB (.zip)</p>
-      <ul class="rune">
-        <li>Clic derecho en el <b>.zip</b>, «Extraer todo», y abre <b>Forjaz.exe</b> dentro de la carpeta Forjaz. No necesitas WinRAR ni otro programa.</li>
-        <li>Si Windows avisa de que no reconoce el programa, elige «Más información» y «Ejecutar de todas formas».</li>
-        <li>Mismo mundo y mismos jugadores que la versión de móvil.</li>
-      </ul>
-      <h3 style="margin-top:1rem">iOS <span class="pill dev">Más adelante</span></h3>
-      <p>Llegará cuando el juego esté más avanzado.</p>
-    </div>
-  </div>
-</div></section>
-
-<section class="sec" id="plataformas"><div class="wrap">
-  <div class="sec-head reveal"><div class="eyebrow">Dónde jugar</div><h2>Plataformas</h2><div class="orn"><b></b></div>
-    <p>Un mismo mundo para PC y móvil: juegas con las mismas personas uses lo que uses. El juego está en desarrollo y todavía no tiene fecha de lanzamiento.</p></div>
-  <div class="grid g2">
-    <div class="frame parch reveal">
-      <h3>PC</h3>
-      <p>Controles de juego de rol clásico, con todas las teclas configurables:</p>
-      <ul class="rune"><li><b>WASD</b> para moverte y el ratón para girar la cámara.</li><li><b>Tab</b> o clic para elegir objetivo; <b>1–0</b> para tus habilidades.</li><li>Ventanas a un toque: personaje, talentos, bolsa, mapa y oficios.</li></ul>
-    </div>
-    <div class="frame parch reveal">
-      <h3>Android e iOS</h3>
-      <p>Pensado para el móvil desde el principio:</p>
-      <ul class="rune"><li>Joystick táctil y botones grandes dispuestos para el pulgar.</li><li>Autoobjetivo que fija al rival por ti.</li><li>Fichas grandes para leer hechizos y objetos con calma.</li></ul>
-    </div>
-  </div>
-  <div class="grid g2" data-gallery style="margin-top:22px">
-    <figure class="shot reveal"><img src="/assets/img/gal/movil-plaza.webp?v=2" alt="La plaza de la ciudad vista en un móvil, con joystick y botones táctiles" loading="lazy" width="1600" height="587"></figure>
-    <figure class="shot reveal"><img src="/assets/img/gal/movil-comercio.webp?v=2" alt="Ventana de comercio en un móvil" loading="lazy" width="1600" height="720"></figure>
-  </div>
+<section class="sec" id="avances"><div class="wrap">
+  <h2 class="fh-h">Lo último que hemos hecho</h2>
+  <div class="news" id="ultimos"><p>Cargando…</p></div>
+  <p class="fh-mas"><a class="btn" href="/avances/">Todos los avances</a> <a class="btn iron" href="/changelog/">Lista de cambios</a></p>
 </div></section>
 
 <section class="sec" id="musica"><div class="wrap">
-  <div class="sec-head reveal"><div class="eyebrow">Banda sonora</div><h2>Música del juego</h2><div class="orn"><b></b></div>
-    <p>Pistas propias del juego. Solo suenan cuando tú pulsas play.</p></div>
-  <div class="frame stone reveal"><div class="tracks">
+  <h2 class="fh-h">La música de Ellandor</h2>
+  <div class="tracks">
     <div class="track" data-src="/assets/audio/menu-magico.mp3"><button class="play" aria-pressed="false" aria-label="Reproducir Menú mágico">▶</button><div style="flex:1"><b>Menú mágico</b><span>Pantalla de título</span></div><div class="bar"><i></i></div></div>
     <div class="track" data-src="/assets/audio/bosque-elfico.mp3"><button class="play" aria-pressed="false" aria-label="Reproducir Bosque élfico">▶</button><div style="flex:1"><b>Bosque élfico</b><span>Exploración</span></div><div class="bar"><i></i></div></div>
     <div class="track" data-src="/assets/audio/aldea-elfica.mp3"><button class="play" aria-pressed="false" aria-label="Reproducir Aldea élfica">▶</button><div style="flex:1"><b>Aldea élfica</b><span>La ciudad</span></div><div class="bar"><i></i></div></div>
     <div class="track" data-src="/assets/audio/arena-oscura.mp3"><button class="play" aria-pressed="false" aria-label="Reproducir Arena oscura">▶</button><div style="flex:1"><b>Arena oscura</b><span>Mazmorras</span></div><div class="bar"><i></i></div></div>
-  </div></div>
-</div></section>
-
-<section class="sec" id="galeria"><div class="wrap">
-  <div class="sec-head reveal"><div class="eyebrow">Capturas</div><h2>Galería</h2><div class="orn"><b></b></div><p>Capturas reales del juego en desarrollo. Toca una para verla en grande.</p></div>
-  <div class="gallery" data-gallery>
-    <figure class="shot"><img src="/assets/img/gal/guerrero-claro.webp" alt="Un guerrero con armadura completa en un claro del bosque" loading="lazy" width="1600" height="900"></figure>
-    <figure class="shot"><img src="/assets/img/gal/bosque-aereo.webp" alt="Vista aérea del bosque de Ellandor" loading="lazy" width="1280" height="720"></figure>
-    <figure class="shot"><img src="/assets/img/gal/guerrero-yunque.webp" alt="Guerrero con un conjunto de placas hecho por un herrero" loading="lazy" width="1280" height="1280"></figure>
-    <figure class="shot"><img src="/assets/img/gal/vado.webp" alt="Un héroe cruza el vado del río camino de la ciudad" loading="lazy" width="1600" height="900"></figure>
-    <figure class="shot"><img src="/assets/img/gal/claro-encantado.webp" alt="Claro encantado con árboles de colores" loading="lazy" width="1280" height="720"></figure>
-    <figure class="shot"><img src="/assets/img/gal/quimera-viva.webp" alt="Una quimera entre cristales en el bosque" loading="lazy" width="1600" height="900"></figure>
-    <figure class="shot"><img src="/assets/img/gal/ciudad-oeste.webp" alt="Barrio oeste de la ciudad élfica" loading="lazy" width="1280" height="720"></figure>
-    <figure class="shot"><img src="/assets/img/gal/castillo-salon.webp" alt="Salón del trono del castillo de Ellandor" loading="lazy" width="1280" height="720"></figure>
-    <figure class="shot"><img src="/assets/img/gal/montanas.webp" alt="Montañas nevadas en el borde del mundo" loading="lazy" width="1280" height="720"></figure>
-    <figure class="shot"><img src="/assets/img/gal/gestos.webp?v=2" alt="Ventana de gestos del personaje" loading="lazy" width="1600" height="900"></figure>
-    <figure class="shot"><img src="/assets/img/gal/ciudad-mercader.webp" alt="Mercader en la ciudad" loading="lazy" width="1280" height="720"></figure>
-    <figure class="shot"><img src="/assets/img/gal/montura-vuelo.webp?v=2" alt="Héroe montado en pleno salto" loading="lazy" width="1280" height="717"></figure>
-    <figure class="shot"><img src="/assets/img/gal/establo-mascotas.webp?v=2" alt="El establo de mascotas del Cazador" loading="lazy" width="1280" height="711"></figure>
-    <figure class="shot"><img src="/assets/img/gal/mina.webp" alt="Galería de una mina con raíles y vagoneta" loading="lazy" width="1280" height="720"></figure>
-    <figure class="shot"><img src="/assets/img/gal/mazmorra-trono.webp" alt="Trono al final de la escalinata de una mazmorra" loading="lazy" width="1280" height="720"></figure>
-    <figure class="shot"><img src="/assets/img/gal/jefe-demonio.webp" alt="Jefe demonio sobre un círculo de fuego" loading="lazy" width="1280" height="720"></figure>
-    <figure class="shot"><img src="/assets/img/gal/fortaleza.webp" alt="Fortaleza de piedra con estandartes" loading="lazy" width="1280" height="677"></figure>
-    <figure class="shot"><img src="/assets/img/gal/forja.webp?v=2" alt="Ventana de la forja con piezas de equipo" loading="lazy" width="1280" height="677"></figure>
-    <figure class="shot"><img src="/assets/img/gal/mazmorra-salon.webp" alt="Salón de una mazmorra con pilares" loading="lazy" width="1280" height="720"></figure>
   </div>
-</div></section>
-
-<section class="sec" id="avances"><div class="wrap">
-  <div class="sec-head reveal"><div class="eyebrow">Cuaderno de forja</div><h2>Últimos avances</h2><div class="orn"><b></b></div>
-    <p>Tras cada sesión de trabajo se publica un informe con lo hecho, lo verificado y lo pendiente, con capturas reales.</p></div>
-  <div class="news" id="ultimos"><p>Cargando…</p></div>
-  <p style="text-align:center;margin-top:26px"><a class="btn" href="/avances/">Ver todos los avances</a> <a class="btn iron" href="/changelog/">Changelog</a></p>
-  <p id="ultima-version" style="text-align:center;margin-top:12px;color:var(--muted)" hidden></p>
 </div></section>
 
 </main>
@@ -373,6 +173,6 @@
   <p>Juego en desarrollo. Las capturas, textos y música son del propio proyecto.<br>Todo el contenido está sujeto a cambios.<br><a href="/normas/">Normas</a> · <a href="/privacidad/">Privacidad</a> · <a href="/borrar-cuenta/">Borrar cuenta</a></p>
 </div></footer>
 
-<script src="/assets/js/site.js?v=2" defer></script>
+<script src="/assets/js/site.js?v=3" defer></script>
 </body>
 </html>

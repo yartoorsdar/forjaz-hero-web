@@ -43,6 +43,8 @@ p{margin:.6rem 0}
 .fh-links a:hover,.fh-links a[aria-current]{color:var(--gold-hi);background:rgba(214,166,79,.1)}
 .fh-links a[aria-current]::after,.fh-links a:hover::after{content:"";position:absolute;left:.6rem;right:.6rem;bottom:2px;height:2px;background:var(--gold-grad)}
 .fh-burger{display:none;margin-left:auto;background:linear-gradient(180deg,var(--stone-4),var(--stone-2));color:var(--gold-hi);border:1px solid var(--gold-lo);border-radius:4px;padding:.4rem .7rem;font:700 .8rem var(--display);letter-spacing:.1em;cursor:pointer}
+.fh-nav .wrap,.fh-nav .fh-in{width:100%;max-width:1320px}
+@media(min-width:1121px) and (max-width:1340px){.fh-links a{font-size:.74rem;letter-spacing:.06em;padding:.5rem .5rem}}
 @media(max-width:1120px){
   .fh-burger{display:block}
   .fh-links{position:absolute;left:0;right:0;top:var(--nav-h);flex-direction:column;align-items:stretch;background:#16120e;border-bottom:2px solid var(--gold-lo);padding:6px 18px 12px;display:none;margin:0}
@@ -289,3 +291,7 @@ a.fh-pillar:hover{transform:translateY(-3px);outline-color:var(--gold-hi);color:
 /* ---------- descargas ---------- */
 .fh-dl-meta{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-hi);margin:.2rem 0 .6rem}
 .fh-links a[href$="#descargar"]{color:var(--gold-hi)}
+
+.pill.pic{background:rgba(140,110,190,.18);color:#c7b3ea;border-color:rgba(140,110,190,.5)}
+.pill.bru{background:rgba(130,200,60,.15);color:#b6e27a;border-color:rgba(130,200,60,.45)}
+.pill.dru{background:rgba(214,134,50,.18);color:#e8b27a;border-color:rgba(214,134,50,.5)}

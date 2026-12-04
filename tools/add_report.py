@@ -50,7 +50,7 @@ FOOT = """<div class="fh-foot"><div class="fh-in">
 
 HEAD_EXTRA = """<link rel="icon" href="/assets/img/icon-192.png?v=2" type="image/png">
 <link rel="stylesheet" href="/assets/css/fonts.css">
-<link rel="stylesheet" href="/assets/css/site.css?v=5">"""
+<link rel="stylesheet" href="/assets/css/site.css?v=7">"""
 
 # Ajuste para que la barra del sitio ocupe todo el ancho aunque el informe use padding lateral en <body>.
 NAV_FIX = """<style>
