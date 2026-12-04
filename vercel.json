@@ -55,22 +55,22 @@
   "redirects": [
     {
       "source": "/descargar/android",
-      "destination": "https://github.com/yartoorsdar/forjaz-web/releases/download/apk-build21/Forjaz_build21.apk",
+      "destination": "https://github.com/yartoorsdar/forjaz-web/releases/download/apk-build23/Forjaz_build23.apk",
       "permanent": false
     },
     {
       "source": "/descargar/windows",
-      "destination": "https://github.com/yartoorsdar/forjaz-web/releases/download/pc-build21/Forjaz_build21_Windows.zip",
+      "destination": "https://github.com/yartoorsdar/forjaz-web/releases/download/pc-build23/Forjaz_build23_Windows.zip",
       "permanent": false
     },
     {
       "source": "/descargar/windows/",
-      "destination": "https://github.com/yartoorsdar/forjaz-web/releases/download/pc-build21/Forjaz_build21_Windows.zip",
+      "destination": "https://github.com/yartoorsdar/forjaz-web/releases/download/pc-build23/Forjaz_build23_Windows.zip",
       "permanent": false
     },
     {
       "source": "/descargar/android/",
-      "destination": "https://github.com/yartoorsdar/forjaz-web/releases/download/apk-build21/Forjaz_build21.apk",
+      "destination": "https://github.com/yartoorsdar/forjaz-web/releases/download/apk-build23/Forjaz_build23.apk",
       "permanent": false
     }
   ]

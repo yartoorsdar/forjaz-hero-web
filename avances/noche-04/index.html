@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Iconos nuevos, misiones revisadas y más fluidez · Forjaz</title>
+<meta name="description" content="176 iconos nuevos, 234 misiones jugadas enteras y un juego más fluido en el teléfono.">
+<meta name="theme-color" content="#110e0b">
+<link rel="icon" href="/assets/img/icon-192.png?v=2" type="image/png">
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/site.css?v=7">
+<style>
+
+/* Diseño: libro de forja oscuro. Una columna de lectura, cabeceras de sección como placas de hierro con remache, estado por color de brasa. */
+:root{
+  color-scheme: dark;
+  --bg:#110f0d; --panel:#1b1814; --panel-2:#231f1a; --line:#3a3128; --fg:#e9e1d4; --muted:#a99c89;
+  --gold:#d6a64f; --ember:#e0662c; --ok:#6fbf73; --verif:#6aa7d8; --pend:#e3b341; --curso:#e0662c;
+  --display:"Cinzel", "Trajan Pro", Georgia, serif;
+  --body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", Consolas, monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 48px}
+.wrap{max-width:900px;margin:0 auto}
+a{color:var(--gold)}
+code,.mono{font-family:var(--mono);font-size:.82em;background:var(--panel-2);border:1px solid var(--line);border-radius:4px;padding:0 .3em;overflow-wrap:anywhere}
+header.hero{margin-top:calc(-1 * env(safe-area-inset-top, 0px));padding-top:calc(env(safe-area-inset-top, 0px) + 2.2rem);padding-bottom:1.6rem;
+  background:radial-gradient(120% 80% at 50% 0%, #3a1f10 0%, var(--bg) 70%);margin-left:calc(-1 * max(16px, env(safe-area-inset-left, 0px)));margin-right:calc(-1 * max(16px, env(safe-area-inset-right, 0px)))}
+header.hero .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ember)}
+h1{font-family:var(--display);font-size:clamp(1.8rem,6vw,2.8rem);line-height:1.15;margin:.3rem 0 .6rem;color:var(--gold);text-wrap:balance}
+h2{font-family:var(--display);font-size:1.35rem;line-height:1.25;margin:0;color:var(--gold);text-wrap:balance}
+h3{font-family:var(--display);font-size:1.05rem;color:var(--fg);margin:1.4rem 0 .4rem;letter-spacing:.02em}
+p{margin:.5rem 0}
+.lead{color:var(--muted);max-width:65ch}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:1.2rem}
+.summary div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.7rem .8rem}
+.summary b{display:block;font-family:var(--display);font-size:1.3rem;color:var(--fg)}
+.summary span{font-size:.85rem;color:var(--muted)}
+nav.toc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem;margin:1.4rem 0}
+nav.toc h2{font-size:1rem;margin-bottom:.5rem}
+nav.toc ol{margin:0;padding-left:1.4rem;columns:2 260px;column-gap:1.6rem}
+nav.toc li{break-inside:avoid;margin:.15rem 0}
+nav.toc a{text-decoration:none;color:var(--fg)}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--gold);text-decoration:underline}
+.tag{display:inline-block;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;padding:1px 6px;border-radius:3px;margin-left:.35rem;vertical-align:2px;border:1px solid currentColor}
+.t-ok{color:var(--ok)} .t-ver{color:var(--verif)} .t-pend{color:var(--pend)} .t-curso{color:var(--curso)}
+section{margin-top:2.6rem;scroll-margin-top:12px}
+.plate{display:flex;align-items:center;gap:.7rem;padding:.65rem .9rem;background:linear-gradient(180deg,#2a241d,#1d1915);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:4px}
+.plate .rivet{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f2d18c,#7a5a24);flex:none}
+.plate .num{font-family:var(--mono);color:var(--muted);font-size:.8rem;margin-left:auto}
+.estado{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:1rem 0}
+.estado>div{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:6px;padding:.6rem .85rem;min-width:0}
+.estado h4{margin:0 0 .3rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.estado ul{margin:0;padding-left:1.1rem;font-size:.95rem}
+.estado li{margin:.2rem 0}
+.c-ok{--c:var(--ok)} .c-ver{--c:var(--verif)} .c-pend{--c:var(--pend)} .c-curso{--c:var(--curso)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:.8rem 0}
+.gal.wide{grid-template-columns:1fr}
+.gal.two{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;min-width:0}
+figure button{all:unset;display:block;cursor:zoom-in;width:100%}
+figure button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+figure img{display:block;width:100%;height:auto;max-width:100%}
+figcaption{font-size:.84rem;color:var(--muted);padding:.45rem .6rem;line-height:1.4}
+.tbl{overflow-x:auto;margin:.8rem 0;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:520px}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--panel-2);font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hueco{border:1px dashed var(--ember);border-radius:6px;padding:.8rem 1rem;color:var(--muted);background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(224,102,44,.05) 10px 20px);margin:.8rem 0}
+.hueco b{color:var(--ember)}
+.note{border-left:3px solid var(--verif);background:var(--panel);padding:.6rem .9rem;border-radius:0 6px 6px 0;margin:.8rem 0;font-size:.95rem}
+ul.plain{padding-left:1.1rem}
+.top{position:fixed;right:calc(14px + env(safe-area-inset-right, 0px));bottom:calc(14px + env(safe-area-inset-bottom, 0px));background:var(--panel-2);color:var(--gold);border:1px solid var(--gold);border-radius:20px;padding:.4rem .8rem;font-family:var(--mono);font-size:.75rem;text-decoration:none;z-index:5}
+#lb{position:fixed;inset:0;background:rgba(6,5,4,.94);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:calc(12px + env(safe-area-inset-top, 0px)) calc(8px + env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) calc(8px + env(safe-area-inset-left, 0px))}
+#lb .scroller{overflow:auto;max-width:100%;max-height:calc(100% - 3.5rem);touch-action:pinch-zoom pan-x pan-y}
+#lb img{display:block;max-width:100%;height:auto}
+#lb.zoom img{max-width:none;width:200%}
+#lb p{color:var(--fg);font-size:.9rem;margin:.6rem 0 0;text-align:center;max-width:70ch}
+#lb .bar{display:flex;gap:8px;margin-top:.5rem}
+#lb button{background:var(--panel-2);color:var(--gold);border:1px solid var(--gold);border-radius:4px;padding:.35rem .8rem;font:inherit;font-size:.85rem;cursor:pointer}
+.star .plate{border-left-color:var(--ember);background:linear-gradient(180deg,#3a2112,#1d1915)}
+.star{border:1px solid #5a3420;border-radius:8px;padding:12px;background:#16120e}
+.kicker{margin:.6rem 0}
+nav.toc li.hot{column-span:all;margin-bottom:.4rem}
+nav.toc li.hot a{color:var(--ember);font-weight:700}
+.mono-note{color:var(--muted);font-size:.85rem}
+.banner{background:#2a1a0f;border:1px solid var(--ember);border-radius:6px;padding:.7rem .9rem;margin:.4rem 0 .8rem;max-width:70ch}
+footer{margin-top:3rem;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:1rem}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+.barra{height:10px;background:var(--panel-2);border:1px solid var(--line);border-radius:5px;overflow:hidden;margin:.8rem 0}
+.barra>div{height:100%;width:0;background:linear-gradient(90deg,var(--ember),var(--gold))}
+td.dur{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+
+</style>
+<style>
+.fh-nav{margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)))}
+.fh-nav .fh-in,.fh-foot .fh-in{max-width:1120px;margin:0 auto;padding:0 18px}
+.fh-nav .fh-in{display:flex;align-items:center;gap:14px;height:100%}
+.fh-foot{margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));margin-top:3rem}
+body{background-image:none}
+[hidden]:not([hidden=until-found i]){display:none!important}
+img{max-width:100%}
+</style>
+</head><body>
+<div class="fh-nav"><div class="fh-in">
+  <a class="fh-brand" href="/"><img src="/assets/img/icon-192.png?v=2" alt="" width="38" height="38"><span>Forjaz</span></a>
+  <button class="fh-burger" aria-expanded="false" aria-controls="menu">MENÚ</button>
+  <nav class="fh-links" id="menu" aria-label="Principal">
+    <a href="/#juego">El juego</a><a href="/clases/">Clases</a><a href="/#mundo">Mundo</a><a href="/#arena">Arena</a><a href="/#oficios">Oficios y comercio</a><a href="/#descargar">Descargar</a><a href="/#galeria">Galería</a><a href="/avances/" aria-current="page">Avances</a><a href="/changelog/">Changelog</a>
+  </nav>
+</div></div>
+<header class="hero"><div class="wrap"><div class="eyebrow">Forjaz · informe de la sesión · 4-dic-2026, noche</div><h1>Iconos nuevos, misiones revisadas y más fluidez</h1><div class="banner">Informe anterior: <a href="https://forjaz.app/avances/tarde-03/">Tarde del 3</a>.</div><p class="lead">Una noche dedicada a pulir el juego antes de llegar a la tienda de Android. Todo sale con la próxima versión.</p><div class="summary"><div><b>16</b><span>arreglos pedidos, hechos</span></div><div><b>234</b><span>misiones jugadas enteras</span></div><div><b>176</b><span>iconos nuevos</span></div></div></div></header><div class="wrap"><nav class="toc" aria-label="Índice"><h2>Índice</h2><ol><li><a href="#t1">Más fluido en el teléfono</a> <span class="tag t-ver">verificado</span></li><li><a href="#t2">La bolsa vuelve a aparecer al entrar</a> <span class="tag t-ver">verificado</span></li><li><a href="#t3">Todas las misiones, jugadas de principio a fin</a> <span class="tag t-ver">verificado</span></li><li><a href="#t4">176 iconos nuevos</a> <span class="tag t-ver">verificado</span></li><li><a href="#t5">Mascotas y demonios que obedecen</a> <span class="tag t-ver">verificado</span></li><li><a href="#t6">Un mundo que se mueve</a> <span class="tag t-ver">verificado</span></li><li><a href="#t7">Pantalla más limpia</a> <span class="tag t-ver">verificado</span></li><li><a href="#t8">Servidor a prueba de trampas</a> <span class="tag t-ver">verificado</span></li></ol></nav>
+<section id="t1"><div class="plate"><span class="rivet"></span><h2>Más fluido en el teléfono</h2><span class="num">rendimiento</span></div><p>En calidad Media, un teléfono plegable de 2021 pasa a moverse entre 47 y 53 fotogramas por segundo cuando está fresco. Si se calienta, baja a entre 28 y 38. La meta son 60 y seguimos trabajando en ello.</p><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Personajes lejanos con modelos más ligeros.</li><li>El juego baja el ritmo solo si el teléfono se calienta.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Medido en un teléfono de 2021.</li></ul></div><div class="c-pend"><h4>Pendiente</h4><ul><li>Probar en más modelos de Android.</li></ul></div></div></section>
+<section id="t2"><div class="plate"><span class="rivet"></span><h2>La bolsa vuelve a aparecer al entrar</h2><span class="num">arreglo</span></div><p>Al volver a entrar, la bolsa podía verse vacía y sin espacios. Las piezas nunca se perdieron: estaban a salvo en el servidor, pero no llegaban a tu pantalla.</p><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>La bolsa se carga siempre al entrar.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Con varios personajes que salen y vuelven a entrar.</li></ul></div></div></section>
+<section id="t3"><div class="plate"><span class="rivet"></span><h2>Todas las misiones, jugadas de principio a fin</h2><span class="num">misiones</span></div><p>Las 234 misiones se han completado una a una: aceptar, cumplir el objetivo, entregar y recibir la recompensa. Ninguna se queda atascada.</p><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Símbolo de misión amarillo en los diálogos.</li><li>Solo brilla lo que tu misión te pide.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>234 de 234 completadas.</li></ul></div></div></section>
+<section id="t4"><div class="plate"><span class="rivet"></span><h2>176 iconos nuevos</h2><span class="num">iconos</span></div><p>Los hechizos y talentos del Mago, el Guerrero y el Cazador tienen dibujo nuevo, con el mismo estilo que las otras clases. El Guerrero estrena emblema: un yelmo que se reconoce incluso en pequeño.</p><div class="gal two"><figure><img src="img/iconos.jpg" alt="Los iconos nuevos de las tres clases." loading="lazy"><figcaption>Los iconos nuevos de las tres clases.</figcaption></figure><figure><img src="img/clases.jpg" alt="Los seis emblemas de clase." loading="lazy"><figcaption>Los seis emblemas de clase.</figcaption></figure></div><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Iconos de hechizos y talentos.</li><li>Emblema del Guerrero.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>A tamaño real, en la barra y en los menús.</li></ul></div></div></section>
+<section id="t5"><div class="plate"><span class="rivet"></span><h2>Mascotas y demonios que obedecen</h2><span class="num">combate</span></div><p>Tu mascota tiene tres actitudes (agresiva, defensiva y pasiva) y órdenes de atacar, seguir y quedarse. Ya no cambia de rival con cada golpe ni se queda atrapada tras una pared.</p><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Actitudes y órdenes.</li><li>Vuelve a tu lado si se atasca.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Con demonios y con bestias.</li></ul></div></div></section>
+<section id="t6"><div class="plate"><span class="rivet"></span><h2>Un mundo que se mueve</h2><span class="num">mundo</span></div><p>Las criaturas pasean por su zona y los humanoides se paran a charlar. El grifo y el dragón mueven patas, cuello y cola al volar.</p><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Paseos y charlas.</li><li>Vuelo con más vida.</li><li>El marco del objetivo dice su tipo.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>En partida, sin criaturas atascadas.</li></ul></div></div></section>
+<section id="t7"><div class="plate"><span class="rivet"></span><h2>Pantalla más limpia</h2><span class="num">interfaz</span></div><p>En PC, la barra de comida y pociones solo aparece cuando llevas algo. En móvil, lo que compras va directo a un hueco libre junto al joystick.</p><div class="gal two"><figure><img src="img/pc.jpg" alt="La pantalla de PC, con las pociones a un lado." loading="lazy"><figcaption>La pantalla de PC, con las pociones a un lado.</figcaption></figure></div><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Disposición nueva de serie en PC y en móvil.</li><li>Barra de personalizar que se puede mover.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>En PC y en pantallas de móvil y plegable.</li></ul></div></div></section>
+<section id="t8"><div class="plate"><span class="rivet"></span><h2>Servidor a prueba de trampas</h2><span class="num">seguridad</span></div><p>El servidor comprueba cada compra, venta, intercambio y recompensa. Vender dos veces lo mismo, inventar objetos o pedir cantidades imposibles no sirve de nada.</p><div class="estado"><div class="c-ok"><h4>Hecho</h4><ul><li>Un cierre brusco del juego ya no puede afectar a los demás.</li></ul></div><div class="c-ver"><h4>Verificado</h4><ul><li>Intentos de duplicar objetos, oro y recompensas.</li></ul></div></div></section></div>
+<div class="fh-foot"><div class="fh-in">
+  <b>FORJAZ</b>
+  <p>Juego en desarrollo. Las capturas y textos son del propio proyecto.<br><a href="/avances/">← Todos los avances</a> · <a href="/">Inicio</a></p>
+</div></div>
+<script src="/assets/js/site.js" defer></script>
+</body></html>

@@ -196,5 +196,16 @@
     "summary": "Una ronda de arreglos para quien empieza: crear personaje, misiones, avisos y barras. Además llegan el bloqueo y la denuncia de jugadores, las normas y el borrado de cuenta. Todo sale con la próxima versión.",
     "cover": "img/aviso.jpg",
     "chips": []
+  },
+  {
+    "slug": "noche-04",
+    "short": "Noche del 4",
+    "title": "Iconos nuevos, misiones revisadas y más fluidez",
+    "date": "4 dic 2026 · noche",
+    "order": "2026-12-04T06",
+    "status": "cerrado",
+    "summary": "176 iconos nuevos, 234 misiones jugadas enteras y un juego más fluido en el teléfono.",
+    "cover": "img/clases.jpg",
+    "chips": []
   }
 ]
