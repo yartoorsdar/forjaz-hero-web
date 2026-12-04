@@ -60,7 +60,7 @@ CLASES = [
     {
         "slug": "guerrero", "nombre": "Guerrero", "pill": "war", "tipo": "Cuerpo a cuerpo",
         "foto": "/assets/img/juego/clase-guerrero.webp?v=1", "fondo": "/assets/img/juego/fondo-guerrero.webp",
-        "accion": ("/assets/img/juego/accion-guerrero.webp", "Un guerrero carga contra su rival en la arena", 1600, 900),
+        "accion": ("/assets/img/juego/accion-guerrero.webp?v=2", "Un guerrero aguanta el fuego de un mago en pleno duelo", 1600, 900),
         "lema": "Acero, placas y Furia. Se lanza sobre su objetivo, no lo deja escapar y lo castiga golpe a golpe.",
         "stats": [("Recurso", "Furia"), ("Armadura", "placas"), ("Alcance", "cuerpo a cuerpo"), ("Dificultad", "baja")],
         "papel": [
@@ -337,7 +337,7 @@ CLASES = [
     {
         "slug": "picaro", "nombre": "Pícaro", "pill": "pic", "tipo": "Sigilo y dagas",
         "foto": "/assets/img/juego/clase-picaro.webp?v=1", "fondo": "/assets/img/juego/fondo-picaro.webp",
-        "accion": ("/assets/img/juego/accion-picaro.webp", "Un pícaro sale de las sombras a la espalda de su rival", 1600, 900),
+        "accion": ("/assets/img/juego/accion-picaro.webp?v=2", "Un pícaro se enfrenta a un mago ante el palacio de Ellandor", 1600, 900),
         "lema": "Sombras, dagas y veneno. Aparece por la espalda, aturde, remata con sus puntos de combo y desaparece.",
         "stats": [("Recurso", "Vigor"), ("Armadura", "cuero"), ("Alcance", "cuerpo a cuerpo"), ("Dificultad", "alta")],
         "papel": [
@@ -437,7 +437,7 @@ CLASES = [
     {
         "slug": "brujo", "nombre": "Brujo", "pill": "bru", "tipo": "Males y demonios",
         "foto": "/assets/img/juego/clase-brujo.webp?v=1", "fondo": "/assets/img/juego/fondo-brujo.webp",
-        "accion": ("/assets/img/juego/accion-brujo.webp", "Un brujo invoca a su demonio en medio del combate", 1600, 900),
+        "accion": ("/assets/img/juego/accion-brujo.webp?v=2", "Un brujo pelea junto a su demonio contra un druida en forma de gato", 1600, 900),
         "lema": "Males que consumen, fuego vil y un demonio a su lado. Se queda lejos y deja que el daño haga el trabajo.",
         "stats": [("Recurso", "Maná"), ("Armadura", "tela"), ("Alcance", "a distancia"), ("Dificultad", "media")],
         "papel": [
@@ -693,11 +693,11 @@ def pagina_clase(c):
 
 <section class="sec" id="caminos"><div class="wrap">
   <div class="sec-head reveal"><div class="eyebrow">Talentos</div><h2>Sus tres caminos</h2><div class="orn"><b></b></div>
-    <p>Hasta el nivel máximo, el 25, tienes 21 puntos: trece llegan al talento final de un camino y ocho quedan para probar los otros dos. Cada camino cambia hechizos de tu barra y añade otros nuevos.</p></div>""")
+    <p>Los talentos empiezan en el nivel 5. En el nivel máximo, el 25, tienes 21 puntos: trece llegan al talento final de un camino y ocho quedan para probar los otros dos. Cada camino cambia hechizos de tu barra y añade otros nuevos.</p></div>""")
     for w in c["caminos"]:
         p.append(f"""  <article class="frame stone fh-way reveal">
-    <div class="fh-way-top" style="background-image:url(/assets/img/rutas/tb_{w['img']}.webp)">
-      <img src="/assets/img/rutas/te_{w['img']}.webp" alt="Emblema del camino {w['nombre']}" loading="lazy" width="92" height="92">
+    <div class="fh-way-top" style="background-image:url(/assets/img/rutas/tb_{w['img']}.webp?v=2)">
+      <img src="/assets/img/rutas/te_{w['img']}.webp?v=2" alt="Emblema del camino {w['nombre']}" loading="lazy" width="92" height="92">
       <div><small>{w['lema']}</small><h3>{w['nombre']}</h3></div>
     </div>
     <div class="fh-way-body">
@@ -742,7 +742,7 @@ def pagina_clase(c):
 
 def pagina_indice():
     desc = "Guías de las seis clases de Forjaz: Guerrero, Mago, Cazador, Pícaro, Brujo y Druida. Qué papel cumple cada una, sus caminos de talentos y consejos para empezar."
-    p = [head("Clases y guías · Forjaz", desc, "/clases/", "/assets/img/juego/ui-creador.webp")]
+    p = [head("Clases y guías · Forjaz", desc, "/clases/", "/assets/img/juego/ui-razas.webp")]
     p.append("""<header class="pagehead"><div class="wrap">
   <div class="crumbs"><a href="/">Inicio</a> · Clases</div>
   <h1>Clases y guías</h1>
@@ -755,7 +755,7 @@ def pagina_indice():
   <div class="fh-classcards">""")
     for c in CLASES:
         ways = "".join(
-            f'<figure><img src="/assets/img/rutas/te_{w["img"]}.webp" alt="" loading="lazy" width="58" height="58">{w["nombre"]}</figure>'
+            f'<figure><img src="/assets/img/rutas/te_{w["img"]}.webp?v=2" alt="" loading="lazy" width="58" height="58">{w["nombre"]}</figure>'
             for w in c["caminos"])
         p.append(f"""    <article class="frame stone fh-classcard reveal">
       <div class="portrait"><img src="{c['foto']}" alt="{c['nombre']} de Forjaz" width="1024" height="1024"></div>
@@ -793,7 +793,7 @@ def pagina_indice():
       </ul>
     </div>
   </div>
-  <figure class="shot reveal" data-gallery style="margin-top:30px"><img src="/assets/img/juego/ui-creador.webp" alt="Crear personaje: seis razas, seis clases y tu aspecto" loading="lazy" width="1600" height="900"><figcaption>Cada raza tiene sus clases: no todas pueden con todo</figcaption></figure>
+  <figure class="shot reveal" data-gallery style="margin-top:30px"><img src="/assets/img/juego/ui-razas.webp?v=1" alt="Seis razas en dos bandos y seis clases" loading="lazy" width="1600" height="900"><figcaption>Cada raza tiene sus clases: no todas pueden con todo</figcaption></figure>
 </div></section>
 
 </main>
